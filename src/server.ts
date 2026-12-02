@@ -8,7 +8,7 @@ import { createYoga, createSchema } from "graphql-yoga"
 import { Hono } from "hono"
 import { cors } from "hono/cors"
 import { typeDefs } from "./schema.js"
-import { setEngineKind } from "./engine.js"
+import { setEngineKind, engineHeaders, type EngineTrace } from "./engine.js"
 import { rest } from "./rest.js"
 import {
   detectResolver,
@@ -26,7 +26,10 @@ const yoga = createYoga({
       Query: {
         info: () => info(),
         systemCodes: () => systemCodesResolver(),
-        transliterate: (_parent, args) => transliterateResolver(args.systemCode, args.input),
+        transliterate: (_parent, args, context: { trace?: EngineTrace } | undefined) =>
+          // The per-request trace (set on the yoga context below) records
+          // which engine served the request, for the response headers.
+          transliterateResolver(args.systemCode, args.input, context?.trace),
         detect: (_parent, args) => detectResolver(args.input, args.output),
       },
     },
@@ -91,11 +94,24 @@ app.all("*", async (c) => {
       })
     }
   }
-  return yoga.fetch(
+  // One trace per request, handed to the resolvers as yoga's context
+  // value (yoga prototypes the resolver context on it) and read back
+  // for the engine headers.
+  const trace: EngineTrace = {}
+  const response = await yoga.fetch(
     request as unknown as Parameters<typeof yoga.fetch>[0],
-    c.env as never,
+    { ...(env as Record<string, unknown> | undefined), trace } as never,
     executionCtx as never,
   )
+  const headers = engineHeaders(trace)
+  if (!headers["x-interscript-engine"]) return response
+  const merged = new Headers(response.headers)
+  for (const [name, value] of Object.entries(headers)) merged.set(name, value)
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: merged,
+  })
 })
 
 export default app

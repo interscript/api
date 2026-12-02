@@ -20,7 +20,7 @@ import { Hono } from "hono";
 import { API_VERSION, detectResolver, setAssets, transliterateResolver } from "./resolvers.js";
 import { EngineMemoryBudgetError, InputTooLongError, MapNotFoundError } from "./errors.js";
 import { INFER_TIMEOUT_MS, LIMITS } from "./limits.js";
-import { bundledSystemCodes, engineName } from "./engine.js";
+import { bundledSystemCodes, engineHeaders, engineReport } from "./engine.js";
 import { getModel, listModels, MODELS_INDEX_VERSION } from "./models.js";
 import { isEdgeIneligible, MlError, runModel } from "./ml.js";
 import { OPENAPI } from "./openapi.js";
@@ -52,15 +52,24 @@ rest.get("/", (c) => wantsHtml(c.req.header("accept"))
         ],
     }));
 rest.get("/openapi.json", (c) => c.json(OPENAPI));
-rest.get("/v1/info", (c) => c.json({
-    api_version: "1.0.0",
-    engine_version: API_VERSION,
-    engine: engineName(),
-    maps: bundledSystemCodes().length,
-    models: listModels().length,
-    models_index_version: MODELS_INDEX_VERSION,
-    limits: LIMITS,
-}));
+rest.get("/v1/info", (c) => {
+    const report = engineReport();
+    return c.json({
+        api_version: "1.0.0",
+        engine_version: API_VERSION,
+        engine: report.engine,
+        // Which systems run on the host engine rather than the wasm engine
+        // under the committed memory budget, and which this isolate has
+        // actually served there (docs/WASM-ENGINE.md).
+        host_fallback: report.hostFallback,
+        host_fallback_observed: report.observed,
+        memory: report.memory,
+        maps: bundledSystemCodes().length,
+        models: listModels().length,
+        models_index_version: MODELS_INDEX_VERSION,
+        limits: LIMITS,
+    });
+});
 rest.get("/v1/maps", (c) => c.json({ count: bundledSystemCodes().length, maps: bundledSystemCodes() }));
 rest.get("/v1/maps/:code", async (c) => {
     const assets = c.env?.ASSETS;
@@ -93,9 +102,11 @@ rest.post("/v1/transliterate", async (c) => {
     if (typeof system !== "string" || typeof input !== "string") {
         return errorResponse(400, "bad_request", "system and input must be strings");
     }
+    const trace = {};
     try {
-        const output = await transliterateResolver(system, input);
-        return c.json({ system, input, output });
+        const output = await transliterateResolver(system, input, trace);
+        // x-interscript-engine: wasm | host (+ the reason for host).
+        return c.json({ system, input, output }, 200, engineHeaders(trace));
     }
     catch (e) {
         if (e instanceof InputTooLongError) {
@@ -105,9 +116,8 @@ rest.post("/v1/transliterate", async (c) => {
             return errorResponse(404, "map_not_found", e.message);
         }
         if (e instanceof EngineMemoryBudgetError) {
-            // Deterministic for the deployment (docs/WASM-ENGINE.md): the
-            // system's maps do not fit the wasm memory budget; a retry
-            // changes nothing.
+            // Neither engine can hold the system in this isolate
+            // (docs/WASM-ENGINE.md): deterministic, a retry changes nothing.
             return errorResponse(500, "engine_memory_budget", e.message);
         }
         return errorResponse(500, "engine_error", String(e));

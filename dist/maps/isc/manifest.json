@@ -8,1177 +8,1763 @@
         "node": "v24.14.0",
         "platform": "darwin arm64 23.1.0"
     },
-    "note": "linearBytes: wasm linear memory after loading the system's closure into a fresh engine (the high-water mark the worker's memory gate admits against). loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
+    "note": "linearBytes: wasm linear memory after loading the system's closure into a fresh engine. irBytes: JS heap the host engine keeps resident for the system's normalised JSON IR (warm process, fresh per system); hostBytes: the same summed over its IR dependency closure (what the host path needs for a root). The worker's memory gate (src/engine.ts) admits against all three. loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
     "footprint": {
-        "var-kor": {
-            "linearBytes": 4063232,
-            "maps": 1
-        },
         "var-Cyrl": {
             "linearBytes": 4063232,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "var-kor": {
+            "linearBytes": 4063232,
+            "maps": 1,
+            "irBytes": 0,
+            "hostBytes": 0
         },
         "posix": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 100336,
+            "hostBytes": 100336
         },
         "alalc-amh-Ethi-Latn-1997": {
             "linearBytes": 5963776,
-            "maps": 1
-        },
-        "alalc-asm-Deva-Latn-1997": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 76880,
+            "hostBytes": 76880
         },
         "alalc-amh-Ethi-Latn-2011": {
             "linearBytes": 5701632,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 76880
         },
-        "alalc-asm-Deva-Latn-2012": {
-            "linearBytes": 4915200,
-            "maps": 2
+        "alalc-asm-Deva-Latn-1997": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 30880,
+            "hostBytes": 30880
         },
         "unicode": {
             "linearBytes": 13500416,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 1117752,
+            "hostBytes": 1117752
+        },
+        "alalc-asm-Deva-Latn-2012": {
+            "linearBytes": 4915200,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 30880
         },
         "alalc-ara-Arab-Latn-1997": {
             "linearBytes": 9437184,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 147832,
+            "hostBytes": 147832
         },
         "alalc-aze-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 9904,
+            "hostBytes": 9904
         },
         "alalc-aze-Arab-Latn-1997": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 53968,
+            "hostBytes": 53968
         },
         "alalc-bel-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 10264,
+            "hostBytes": 10264
         },
         "alalc-ben-Beng-Latn-1997": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 31904,
+            "hostBytes": 31904
         },
         "alalc-ben-Beng-Latn-2017": {
             "linearBytes": 6619136,
-            "maps": 2
-        },
-        "alalc-bul-Cyrl-Latn-1997": {
-            "linearBytes": 4259840,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 9240,
+            "hostBytes": 100768
         },
         "alalc-div-Thaa-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 23344,
+            "hostBytes": 23344
+        },
+        "alalc-bul-Cyrl-Latn-1997": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 10728,
+            "hostBytes": 10728
         },
         "alalc-div-Thaa-Latn-2012": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 23344
         },
         "alalc-ell-Grek-Latn-1997": {
             "linearBytes": 6750208,
-            "maps": 1
-        },
-        "alalc-guj-Gujr-Latn-2011": {
-            "linearBytes": 5242880,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 44688,
+            "hostBytes": 44688
         },
         "alalc-guj-Gujr-Latn-1997": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 30808,
+            "hostBytes": 30808
         },
         "alalc-fas-Arab-Latn-1997": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 53336,
+            "hostBytes": 53336
+        },
+        "alalc-guj-Gujr-Latn-2011": {
+            "linearBytes": 5242880,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 30808
         },
         "alalc-hin-Deva-Latn-1997": {
             "linearBytes": 5963776,
-            "maps": 1
-        },
-        "alalc-ell-Grek-Latn-2010": {
-            "linearBytes": 13565952,
-            "maps": 3
-        },
-        "alalc-kan-Kana-Latn-1997": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "alalc-kat-Geok-Latn-1997": {
-            "linearBytes": 4259840,
-            "maps": 1
-        },
-        "alalc-kan-Kana-Latn-2011": {
-            "linearBytes": 4915200,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 55432,
+            "hostBytes": 55432
         },
         "alalc-hin-Deva-Latn-2011": {
             "linearBytes": 5308416,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 55432
         },
-        "alalc-kat-Geok-Latn-2011": {
-            "linearBytes": 4259840,
-            "maps": 2
+        "alalc-kan-Kana-Latn-1997": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 32032,
+            "hostBytes": 32032
         },
-        "alalc-kat-Geor-Latn-1997": {
+        "alalc-ell-Grek-Latn-2010": {
+            "linearBytes": 13565952,
+            "maps": 3,
+            "irBytes": 39392,
+            "hostBytes": 1157144
+        },
+        "alalc-kan-Kana-Latn-2011": {
+            "linearBytes": 4915200,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 32032
+        },
+        "alalc-kat-Geok-Latn-1997": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 11512,
+            "hostBytes": 11512
         },
         "alalc-kat-Geor-Latn-2011": {
             "linearBytes": 4259840,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 1464
+        },
+        "alalc-kat-Geok-Latn-2011": {
+            "linearBytes": 4259840,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 11512
+        },
+        "alalc-kat-Geor-Latn-1997": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 1464,
+            "hostBytes": 1464
         },
         "alalc-mal-Mlym-Latn-1997": {
             "linearBytes": 5963776,
-            "maps": 1
-        },
-        "alalc-mal-Mlym-Latn-2012": {
-            "linearBytes": 5308416,
-            "maps": 2
-        },
-        "alalc-mar-Deva-Latn-1997": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 37328,
+            "hostBytes": 37328
         },
         "alalc-mar-Deva-Latn-2011": {
             "linearBytes": 5373952,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 14856
+        },
+        "alalc-mar-Deva-Latn-1997": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 14856,
+            "hostBytes": 14856
+        },
+        "alalc-mal-Mlym-Latn-2012": {
+            "linearBytes": 5308416,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 37328
         },
         "alalc-mkd-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 3
-        },
-        "alalc-mon-Cyrl-Latn-1997": {
-            "linearBytes": 4653056,
-            "maps": 1
-        },
-        "alalc-ori-Orya-Latn-1997": {
-            "linearBytes": 5963776,
-            "maps": 1
+            "maps": 3,
+            "irBytes": 11784,
+            "hostBytes": 112120
         },
         "alalc-mkd-Cyrl-Latn-2013": {
             "linearBytes": 4653056,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 10496,
+            "hostBytes": 110832
         },
-        "alalc-ori-Orya-Latn-2011": {
-            "linearBytes": 5308416,
-            "maps": 2
+        "alalc-ori-Orya-Latn-1997": {
+            "linearBytes": 5963776,
+            "maps": 1,
+            "irBytes": 35936,
+            "hostBytes": 35936
         },
-        "alalc-pli-Deva-Latn-2012": {
+        "alalc-mon-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "alalc-pan-Guru-Latn-2011": {
-            "linearBytes": 4849664,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 10120,
+            "hostBytes": 10120
         },
         "alalc-pan-Guru-Latn-1997": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 29208,
+            "hostBytes": 29208
+        },
+        "alalc-ori-Orya-Latn-2011": {
+            "linearBytes": 5308416,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 35936
+        },
+        "alalc-pli-Deva-Latn-2012": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 11424,
+            "hostBytes": 11424
+        },
+        "alalc-pan-Guru-Latn-2011": {
+            "linearBytes": 4849664,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 29208
         },
         "alalc-pra-Deva-Latn-2012": {
             "linearBytes": 5373952,
-            "maps": 2
-        },
-        "alalc-rus-Cyrl-Latn-1997": {
-            "linearBytes": 4653056,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 27736
         },
         "alalc-rus-Cyrl-Latn-2012": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 10072
+        },
+        "alalc-rus-Cyrl-Latn-1997": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 10072,
+            "hostBytes": 10072
         },
         "alalc-san-Deva-Latn-2012": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 27736,
+            "hostBytes": 27736
         },
         "alalc-sin-Sinh-Latn-1997": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 35448,
+            "hostBytes": 35448
         },
         "alalc-sin-Sinh-Latn-2011": {
             "linearBytes": 5308416,
-            "maps": 2
-        },
-        "alalc-srp-Cyrl-Latn-2013": {
-            "linearBytes": 4259840,
-            "maps": 1
-        },
-        "alalc-tam-Taml-Latn-1997": {
-            "linearBytes": 4915200,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 35448
         },
         "alalc-srp-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 11744,
+            "hostBytes": 112080
+        },
+        "alalc-srp-Cyrl-Latn-2013": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 10424,
+            "hostBytes": 10424
         },
         "alalc-tam-Taml-Latn-2011": {
             "linearBytes": 4915200,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 23288
+        },
+        "alalc-tam-Taml-Latn-1997": {
+            "linearBytes": 4915200,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 23288
         },
         "alalc-tel-Telu-Latn-1997": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 36424,
+            "hostBytes": 36424
         },
         "alalc-tel-Telu-Latn-2011": {
             "linearBytes": 4915200,
-            "maps": 2
-        },
-        "alalc-tir-Ethi-Latn-1997": {
-            "linearBytes": 5963776,
-            "maps": 1
-        },
-        "alalc-ukr-Cyrl-Latn-2011": {
-            "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 36424
         },
         "alalc-ukr-Cyrl-Latn-1997": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "alalc-tir-Ethi-Latn-2011": {
-            "linearBytes": 5439488,
-            "maps": 2
-        },
-        "apcbg-bul-Cyrl-Latn-1995": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "az-aze-Cyrl-Latn-1958": {
-            "linearBytes": 4259840,
-            "maps": 2
-        },
-        "az-aze-Cyrl-Latn-1939": {
-            "linearBytes": 4259840,
-            "maps": 1
-        },
-        "bas-rus-Cyrl-Latn-2017-oss": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "bas-rus-Cyrl-Latn-2017-bss": {
-            "linearBytes": 5373952,
-            "maps": 3
-        },
-        "bgn-jpn-Hrkt-Latn-1962": {
-            "linearBytes": 5963776,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 9904,
+            "hostBytes": 9904
         },
         "alalc-kor-Hang-Latn-1997": {
             "linearBytes": 75497472,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 3105424
+        },
+        "alalc-tir-Ethi-Latn-1997": {
+            "linearBytes": 5963776,
+            "maps": 1,
+            "irBytes": 73344,
+            "hostBytes": 73344
+        },
+        "alalc-ukr-Cyrl-Latn-2011": {
+            "linearBytes": 4653056,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 9904
+        },
+        "alalc-tir-Ethi-Latn-2011": {
+            "linearBytes": 5439488,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 73344
+        },
+        "apcbg-bul-Cyrl-Latn-1995": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 8816,
+            "hostBytes": 8816
+        },
+        "az-aze-Cyrl-Latn-1939": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 10728,
+            "hostBytes": 10728
+        },
+        "az-aze-Cyrl-Latn-1958": {
+            "linearBytes": 4259840,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 10728
+        },
+        "bas-rus-Cyrl-Latn-2017-bss": {
+            "linearBytes": 5373952,
+            "maps": 3,
+            "irBytes": 47120,
+            "hostBytes": 147456
+        },
+        "bas-rus-Cyrl-Latn-2017-oss": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 54872,
+            "hostBytes": 54872
+        },
+        "bgn-jpn-Hrkt-Latn-1962": {
+            "linearBytes": 5963776,
+            "maps": 2,
+            "irBytes": 11440,
+            "hostBytes": 84040
         },
         "bgna-bul-Cyrl-Latn-2006": {
             "linearBytes": 5373952,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 8816
         },
         "bgna-bul-Cyrl-Latn-2009": {
             "linearBytes": 5373952,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 8816
         },
         "bgnpcgn-amh-Ethi-Latn-1967": {
             "linearBytes": 6750208,
-            "maps": 1
-        },
-        "bgnpcgn-ara-Arab-Latn-1956": {
-            "linearBytes": 9437184,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 77840,
+            "hostBytes": 77840
         },
         "bgnpcgn-arm-Armn-Latn-1981": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14352,
+            "hostBytes": 14352
         },
         "bgnpcgn-aze-Cyrl-Latn-1993": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 11248,
+            "hostBytes": 11248
+        },
+        "bgnpcgn-ara-Arab-Latn-1956": {
+            "linearBytes": 9437184,
+            "maps": 1,
+            "irBytes": 98744,
+            "hostBytes": 98744
         },
         "bgnpcgn-bak-Cyrl-Latn-2007": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 31360,
+            "hostBytes": 31360
         },
         "bgnpcgn-bal-Arab-Latn-2008": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 30984,
+            "hostBytes": 30984
         },
         "bgnpcgn-bel-Cyrl-Latn-1979": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 13816,
+            "hostBytes": 13816
         },
         "bgnpcgn-bul-Cyrl-Latn-1952": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bgnpcgn-bul-Cyrl-Latn-2013": {
-            "linearBytes": 4653056,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 54000,
+            "hostBytes": 54000
         },
         "bgnpcgn-che-Cyrl-Latn-2008": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 24432,
+            "hostBytes": 24432
+        },
+        "bgnpcgn-bul-Cyrl-Latn-2013": {
+            "linearBytes": 4653056,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 54000
         },
         "bgnpcgn-deu-Latn-Latn-2000": {
             "linearBytes": 4653056,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 100336
         },
         "bgnpcgn-div-Thaa-Latn-1972": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 7168,
+            "hostBytes": 7168
         },
         "bgnpcgn-div-Thaa-Latn-1988": {
             "linearBytes": 4653056,
-            "maps": 2
-        },
-        "bgnpcgn-ell-Grek-Latn-1962": {
-            "linearBytes": 6750208,
-            "maps": 1
-        },
-        "bgnpcgn-fao-Latn-Latn-1964": {
-            "linearBytes": 4259840,
-            "maps": 2
-        },
-        "bgnpcgn-ell-Grek-Latn-1996": {
-            "linearBytes": 6750208,
-            "maps": 2
-        },
-        "bgnpcgn-isl-Latn-Latn-1964": {
-            "linearBytes": 4259840,
-            "maps": 1
-        },
-        "bgnpcgn-fao-Latn-Latn-1968": {
-            "linearBytes": 4259840,
-            "maps": 3
-        },
-        "bgnpcgn-fas-Arab-Latn-1956": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "bgnpcgn-isl-Latn-Latn-1968": {
-            "linearBytes": 4259840,
-            "maps": 2
-        },
-        "bgnpcgn-kat-Geor-Latn-1981": {
-            "linearBytes": 4259840,
-            "maps": 1
-        },
-        "bgn-kor-Hang-Latn-1943": {
-            "linearBytes": 75497472,
-            "maps": 3
-        },
-        "bgnpcgn-jpn-Hrkt-Latn-1976": {
-            "linearBytes": 5963776,
-            "maps": 2
-        },
-        "bgnpcgn-kat-Geor-Latn-2009": {
-            "linearBytes": 4259840,
-            "maps": 2
-        },
-        "bgnpcgn-kir-Cyrl-Latn-1979": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "bgnpcgn-kaz-Cyrl-Latn-1979": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "bgnpcgn-kur-Arab-Latn-2007": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 128,
+            "hostBytes": 26248
         },
         "acadsin-zho-Hani-Latn-2002": {
             "linearBytes": 128712704,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 8237224,
+            "hostBytes": 8237224
+        },
+        "bgnpcgn-ell-Grek-Latn-1962": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 117384,
+            "hostBytes": 117384
+        },
+        "bgnpcgn-fao-Latn-Latn-1964": {
+            "linearBytes": 4259840,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "bgnpcgn-ell-Grek-Latn-1996": {
+            "linearBytes": 6750208,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 49024
+        },
+        "bgnpcgn-fas-Arab-Latn-1956": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 11408,
+            "hostBytes": 11408
+        },
+        "bgnpcgn-fao-Latn-Latn-1968": {
+            "linearBytes": 4259840,
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "bgn-kor-Hang-Latn-1943": {
+            "linearBytes": 75497472,
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 3105424
+        },
+        "bgnpcgn-isl-Latn-Latn-1964": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "bgnpcgn-isl-Latn-Latn-1968": {
+            "linearBytes": 4259840,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "bgnpcgn-kat-Geor-Latn-1981": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 2048,
+            "hostBytes": 2048
+        },
+        "bgnpcgn-kat-Geor-Latn-2009": {
+            "linearBytes": 4259840,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 1720
+        },
+        "bgnpcgn-jpn-Hrkt-Latn-1976": {
+            "linearBytes": 5963776,
+            "maps": 2,
+            "irBytes": 14784,
+            "hostBytes": 87384
+        },
+        "bgnpcgn-kaz-Cyrl-Latn-1979": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 16016,
+            "hostBytes": 16016
+        },
+        "bgnpcgn-kir-Cyrl-Latn-1979": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 12408,
+            "hostBytes": 12408
+        },
+        "bgnpcgn-kur-Arab-Latn-2007": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 33448,
+            "hostBytes": 33448
         },
         "bgnpcgn-mkd-Cyrl-Latn-1981": {
             "linearBytes": 4653056,
-            "maps": 3
-        },
-        "bgnpcgn-mkd-Cyrl-Latn-2013": {
-            "linearBytes": 5373952,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 12960,
+            "hostBytes": 12960
         },
         "bgnpcgn-mon-Cyrl-Latn-1964": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15416,
+            "hostBytes": 15416
+        },
+        "bgnpcgn-mkd-Cyrl-Latn-2013": {
+            "linearBytes": 5373952,
+            "maps": 3,
+            "irBytes": 13616,
+            "hostBytes": 113952
         },
         "bgnpcgn-nep-Deva-Latn-2011": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 18640,
+            "hostBytes": 18640
         },
         "bgnpcgn-per-Arab-Latn-1958": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 44968,
+            "hostBytes": 44968
         },
         "bgnpcgn-prs-Arab-Latn-2007": {
             "linearBytes": 9437184,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 73408,
+            "hostBytes": 73408
         },
         "bgnpcgn-prs-Arab-Latn-yaghoubi": {
             "linearBytes": 6750208,
-            "maps": 1
-        },
-        "bgnpcgn-pus-Arab-Latn-1968": {
-            "linearBytes": 9437184,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 71816,
+            "hostBytes": 71816
         },
         "bgnpcgn-ron-Cyrl-Latn-2002": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 20864,
+            "hostBytes": 20864
         },
-        "bgnpcgn-kor-Hang-Latn-rok-2011": {
-            "linearBytes": 52035584,
-            "maps": 4
-        },
-        "bgnpcgn-kor-Hang-Latn-kn-1945": {
-            "linearBytes": 74907648,
-            "maps": 3
+        "bgnpcgn-pus-Arab-Latn-1968": {
+            "linearBytes": 9437184,
+            "maps": 2,
+            "irBytes": 19992,
+            "hostBytes": 93400
         },
         "bgnpcgn-rue-Cyrl-Latn-2016": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 12056,
+            "hostBytes": 12056
         },
         "bgnpcgn-rus-Cyrl-Latn-1947": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 36936,
+            "hostBytes": 36936
         },
-        "bgnpcgn-srp-Cyrl-Latn-1962": {
-            "linearBytes": 4653056,
-            "maps": 2
+        "bgnpcgn-kor-Hang-Latn-kn-1945": {
+            "linearBytes": 74907648,
+            "maps": 3,
+            "irBytes": 15376,
+            "hostBytes": 3120800
+        },
+        "bgnpcgn-kor-Hang-Latn-rok-2011": {
+            "linearBytes": 52035584,
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 2956080
         },
         "bgnpcgn-sme-Latn-Latn-1984": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "bgnpcgn-srp-Cyrl-Latn-1962": {
+            "linearBytes": 4653056,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 13536
         },
         "bgnpcgn-srp-Cyrl-Latn-2005": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bgnpcgn-tat-Cyrl-Latn-2007": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 13536,
+            "hostBytes": 13536
         },
         "bgnpcgn-tgk-Cyrl-Latn-1994": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 21696,
+            "hostBytes": 21696
+        },
+        "bgnpcgn-tat-Cyrl-Latn-2007": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 42552,
+            "hostBytes": 42552
         },
         "bgnpcgn-tuk-Cyrl-Latn-1979": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bgnpcgn-tir-Ethi-Latn-2007": {
-            "linearBytes": 6750208,
-            "maps": 1
-        },
-        "bgnpcgn-tuk-Cyrl-Latn-1993": {
-            "linearBytes": 4653056,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 18680,
+            "hostBytes": 18680
         },
         "bgnpcgn-ukr-Cyrl-Latn-1965": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 11712,
+            "hostBytes": 11712
         },
-        "bgnpcgn-ukr-Cyrl-Latn-2019": {
+        "bgnpcgn-tir-Ethi-Latn-2007": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 86120,
+            "hostBytes": 86120
+        },
+        "bgnpcgn-tuk-Cyrl-Latn-1993": {
             "linearBytes": 4653056,
-            "maps": 4
+            "maps": 2,
+            "irBytes": 11064,
+            "hostBytes": 29744
         },
         "bgnpcgn-uzb-Cyrl-Latn-1979": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 63016,
+            "hostBytes": 63016
+        },
+        "bgnpcgn-ukr-Cyrl-Latn-2019": {
+            "linearBytes": 4653056,
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 19320
         },
         "bgnpcgn-urd-Arab-Latn-2007": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 59840,
+            "hostBytes": 59840
         },
         "bgnpcgn-uzb-Cyrl-Latn-2000": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 3528,
+            "hostBytes": 66544
         },
         "bis-asm-Beng-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bis-ben-Beng-Latn-13194-1991": {
-            "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bis-guj-Gujr-Latn-13194-1991": {
-            "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14736,
+            "hostBytes": 14736
         },
         "bis-dev-Deva-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 18216,
+            "hostBytes": 18216
+        },
+        "bis-ben-Beng-Latn-13194-1991": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 14504,
+            "hostBytes": 14504
+        },
+        "bis-guj-Gujr-Latn-13194-1991": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 16560,
+            "hostBytes": 16560
         },
         "bis-kan-Kana-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "bis-ori-Orya-Latn-13194-1991": {
-            "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15472,
+            "hostBytes": 15472
         },
         "bis-mlm-Mlym-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 16984,
+            "hostBytes": 16984
+        },
+        "bis-ori-Orya-Latn-13194-1991": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 15496,
+            "hostBytes": 15496
         },
         "bis-pnj-Guru-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15256,
+            "hostBytes": 15256
         },
         "bis-tel-Telu-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15888,
+            "hostBytes": 15888
         },
         "bis-tml-Taml-Latn-13194-1991": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 11072,
+            "hostBytes": 11072
         },
         "by-bel-Cyrl-Latn-1998": {
             "linearBytes": 4718592,
-            "maps": 4
-        },
-        "bgnpcgn-zho-Hans-Latn-1979": {
-            "linearBytes": 29818880,
-            "maps": 1
+            "maps": 4,
+            "irBytes": 6280,
+            "hostBytes": 21424
         },
         "by-bel-Cyrl-Latn-2007": {
             "linearBytes": 4718592,
-            "maps": 5
+            "maps": 5,
+            "irBytes": 0,
+            "hostBytes": 21424
         },
         "din-hin-Deva-Latn-33904-2018": {
             "linearBytes": 5308416,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 1408,
+            "hostBytes": 44584
+        },
+        "bgnpcgn-zho-Hans-Latn-1979": {
+            "linearBytes": 29818880,
+            "maps": 1,
+            "irBytes": 1875440,
+            "hostBytes": 1875440
         },
         "din-grc-Grek-Latn-31634-2011-t1": {
             "linearBytes": 7274496,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 94568,
+            "hostBytes": 94568
         },
         "din-kat-Geor-Latn-32707-2010": {
             "linearBytes": 4259840,
-            "maps": 1
-        },
-        "din-nep-Deva-Latn-33904-2018": {
-            "linearBytes": 5308416,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 3184,
+            "hostBytes": 3184
         },
         "din-mar-Deva-Latn-33904-2018": {
             "linearBytes": 5308416,
-            "maps": 2
-        },
-        "din-pli-Deva-Latn-33904-2018": {
-            "linearBytes": 5308416,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 43176
         },
         "din-pra-Deva-Latn-33904-2018": {
             "linearBytes": 5963776,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 43176
         },
-        "din-tam-Taml-Latn-33903-2016": {
-            "linearBytes": 5373952,
-            "maps": 1
+        "din-nep-Deva-Latn-33904-2018": {
+            "linearBytes": 5308416,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 43176
         },
-        "dos-nep-Deva-Latn-1997": {
-            "linearBytes": 5373952,
-            "maps": 2
+        "din-pli-Deva-Latn-33904-2018": {
+            "linearBytes": 5308416,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 43176
         },
         "din-san-Deva-Latn-33904-2018": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 43176,
+            "hostBytes": 43176
+        },
+        "dos-nep-Deva-Latn-1997": {
+            "linearBytes": 5373952,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 18640
+        },
+        "din-tam-Taml-Latn-33903-2016": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 23288,
+            "hostBytes": 23288
         },
         "elot-ell-Grek-Latn-743-1982-tl": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 64144,
+            "hostBytes": 64144
         },
         "elot-ell-Grek-Latn-743-1982-ts": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 49024,
+            "hostBytes": 49024
         },
         "elot-ell-Grek-Latn-743-2001-tl": {
             "linearBytes": 6750208,
-            "maps": 2
-        },
-        "elot-ell-Grek-Latn-743-2001-ts": {
-            "linearBytes": 6750208,
-            "maps": 3
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 17568
         },
         "ggg-kat-Geor-Latn-2002": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 1720,
+            "hostBytes": 1720
+        },
+        "elot-ell-Grek-Latn-743-2001-ts": {
+            "linearBytes": 6750208,
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 49024
         },
         "gki-bel-Cyrl-Latn-1992": {
             "linearBytes": 5373952,
-            "maps": 4
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 15144
         },
         "gki-bel-Cyrl-Latn-2000": {
             "linearBytes": 4653056,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 10792,
+            "hostBytes": 10792
         },
         "gost-rus-Cyrl-Latn-16876-71-1983": {
             "linearBytes": 5373952,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 15144,
+            "hostBytes": 15144
         },
         "gost-rus-Cyrl-Latn-7.79-2000-2002": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "icao-bel-Cyrl-Latn-9303": {
-            "linearBytes": 4653056,
-            "maps": 1
-        },
-        "icao-bul-Cyrl-Latn-9303": {
-            "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 10856,
+            "hostBytes": 10856
         },
         "icao-fas-Arab-Latn-9303": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 10944,
+            "hostBytes": 10944
         },
-        "icao-heb-Hebr-Latn-9303": {
+        "icao-bel-Cyrl-Latn-9303": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15336,
+            "hostBytes": 15336
+        },
+        "icao-bul-Cyrl-Latn-9303": {
+            "linearBytes": 4259840,
+            "maps": 1,
+            "irBytes": 15024,
+            "hostBytes": 15024
         },
         "icao-mkd-Cyrl-Latn-9303": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14816,
+            "hostBytes": 14816
         },
         "icao-rus-Cyrl-Latn-9303": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14840,
+            "hostBytes": 14840
+        },
+        "icao-heb-Hebr-Latn-9303": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 21344,
+            "hostBytes": 21344
         },
         "icao-srp-Cyrl-Latn-9303": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14576,
+            "hostBytes": 14576
         },
         "icao-ukr-Cyrl-Latn-9303": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15048,
+            "hostBytes": 15048
         },
         "iso-ara-Arab-Latn-233-1984": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 48136,
+            "hostBytes": 48136
         },
         "iso-ara-Arab-Latn-233-2-1993": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 40000,
+            "hostBytes": 40000
         },
         "iso-asm-Beng-Latn-15919-2001": {
             "linearBytes": 4718592,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 17664
         },
         "iso-ben-Beng-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 17664,
+            "hostBytes": 17664
         },
         "iso-ell-Grek-Latn-843-1997-t1": {
             "linearBytes": 6750208,
-            "maps": 1
-        },
-        "iso-ell-Grek-Latn-843-1997-t2": {
-            "linearBytes": 6619136,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 17568,
+            "hostBytes": 17568
         },
         "iso-guj-Gujr-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 20376,
+            "hostBytes": 20376
+        },
+        "iso-ell-Grek-Latn-843-1997-t2": {
+            "linearBytes": 6619136,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 49024
         },
         "iso-hin-Deva-Latn-15919-2001": {
             "linearBytes": 4849664,
-            "maps": 2
-        },
-        "iso-inc-Deva-Latn-15919-2001": {
-            "linearBytes": 4849664,
-            "maps": 2
-        },
-        "iso-kan-Kana-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
         },
         "iso-jpn-Hrkt-Latn-3602-1989": {
             "linearBytes": 5963776,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 74104
+        },
+        "iso-inc-Deva-Latn-15919-2001": {
+            "linearBytes": 4849664,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
+        },
+        "iso-kan-Kana-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 21184,
+            "hostBytes": 21184
         },
         "iso-kat-Geor-Latn-9984-1996": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 2800,
+            "hostBytes": 2800
         },
         "iso-mal-Mlym-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 33984,
+            "hostBytes": 33984
         },
         "iso-mar-Deva-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
         },
         "iso-nep-Deva-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
         },
         "iso-ori-Orya-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "iso-pan-Guru-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "iso-pli-Beng-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 3
-        },
-        "iso-kor-Hang-Latn-1996-method2": {
-            "linearBytes": 52625408,
-            "maps": 3
-        },
-        "iso-kor-Hang-Latn-1996-method1": {
-            "linearBytes": 52625408,
-            "maps": 3
-        },
-        "iso-pli-Sinh-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "iso-pli-Deva-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 2
-        },
-        "iso-pli-Thai-Latn-15919-2001": {
-            "linearBytes": 4653056,
-            "maps": 2
-        },
-        "iso-pra-Deva-Latn-15919-2001": {
-            "linearBytes": 4849664,
-            "maps": 2
-        },
-        "iso-prs-Arab-Latn-233-3-1999": {
-            "linearBytes": 6750208,
-            "maps": 1
-        },
-        "iso-rus-Cyrl-Latn-9-1995": {
-            "linearBytes": 4915200,
-            "maps": 1
-        },
-        "iso-san-Deva-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 18024,
+            "hostBytes": 18024
         },
         "bgn-kor-Kore-Latn-1943": {
             "linearBytes": 234225664,
-            "maps": 5
+            "maps": 5,
+            "irBytes": 0,
+            "hostBytes": 17750560
+        },
+        "iso-pan-Guru-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 21792,
+            "hostBytes": 21792
+        },
+        "iso-pli-Deva-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
+        },
+        "iso-pli-Beng-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 17664
+        },
+        "iso-kor-Hang-Latn-1996-method1": {
+            "linearBytes": 52625408,
+            "maps": 3,
+            "irBytes": 15536,
+            "hostBytes": 2868848
+        },
+        "iso-kor-Hang-Latn-1996-method2": {
+            "linearBytes": 52625408,
+            "maps": 3,
+            "irBytes": 16712,
+            "hostBytes": 2870024
+        },
+        "iso-pli-Sinh-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 21440,
+            "hostBytes": 21440
+        },
+        "iso-pli-Thai-Latn-15919-2001": {
+            "linearBytes": 4653056,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 14816
+        },
+        "iso-pra-Deva-Latn-15919-2001": {
+            "linearBytes": 4849664,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 21944
+        },
+        "iso-prs-Arab-Latn-233-3-1999": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 58696,
+            "hostBytes": 58696
+        },
+        "iso-rus-Cyrl-Latn-9-1995": {
+            "linearBytes": 4915200,
+            "maps": 1,
+            "irBytes": 55208,
+            "hostBytes": 55208
+        },
+        "iso-san-Deva-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 21944,
+            "hostBytes": 21944
         },
         "iso-tam-Taml-Latn-15919-2001": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "iso-tel-Telu-Latn-15919-2001": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 12768,
+            "hostBytes": 12768
         },
         "iso-tha-Thai-Latn-11940-1998": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14816,
+            "hostBytes": 14816
+        },
+        "iso-tel-Telu-Latn-15919-2001": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 20192,
+            "hostBytes": 20192
         },
         "masm-mon-Cyrl-Latn-5217-2012": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 10184,
+            "hostBytes": 10184
         },
         "masm-mon-Latn-Cyrl-5217-2012": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 15024,
+            "hostBytes": 15024
         },
         "mext-jpn-Hrkt-Latn-1954": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 74104,
+            "hostBytes": 74104
         },
         "mofa-jpn-Hrkt-Latn-1989": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 91088,
+            "hostBytes": 91088
         },
         "bgnpcgn-kor-Kore-Latn-rok-2011": {
             "linearBytes": 234422272,
-            "maps": 5
+            "maps": 5,
+            "irBytes": 0,
+            "hostBytes": 17601216
         },
         "mv-div-Thaa-Latn-1987": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 26120,
+            "hostBytes": 26120
         },
         "mvd-bel-Cyrl-Latn-2008": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 100072,
+            "hostBytes": 100072
         },
         "mvd-bel-Cyrl-Latn-2010": {
             "linearBytes": 5963776,
-            "maps": 2
-        },
-        "hk-yue-Hani-Latn-1888": {
-            "linearBytes": 129695744,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 100072
         },
         "mvd-rus-Cyrl-Latn-2008": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 16120,
+            "hostBytes": 16120
         },
         "mvd-rus-Cyrl-Latn-2010": {
             "linearBytes": 4259840,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 16120
         },
-        "odni-aze-Cyrl-Latn-2015": {
-            "linearBytes": 5373952,
-            "maps": 1
-        },
-        "odni-ara-Arab-Latn-2015": {
-            "linearBytes": 6750208,
-            "maps": 1
+        "hk-yue-Hani-Latn-1888": {
+            "linearBytes": 129695744,
+            "maps": 1,
+            "irBytes": 8442280,
+            "hostBytes": 8442280
         },
         "odni-ara-Arab-Latn-2004": {
             "linearBytes": 6750208,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 50688
         },
-        "moct-kor-Hang-Latn-2000": {
-            "linearBytes": 52035584,
-            "maps": 3
+        "odni-ara-Arab-Latn-2015": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 50688,
+            "hostBytes": 50688
         },
         "odni-bel-Cyrl-Latn-2015": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14744,
+            "hostBytes": 14744
+        },
+        "odni-aze-Cyrl-Latn-2015": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 26664,
+            "hostBytes": 26664
         },
         "odni-bul-Cyrl-Latn-2005": {
             "linearBytes": 4259840,
-            "maps": 1
-        },
-        "kp-kor-Hang-Latn-2002": {
-            "linearBytes": 55443456,
-            "maps": 4
+            "maps": 1,
+            "irBytes": 7080,
+            "hostBytes": 7080
         },
         "odni-bul-Cyrl-Latn-2015": {
             "linearBytes": 4653056,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 4448,
+            "hostBytes": 58448
+        },
+        "kp-kor-Hang-Latn-2002": {
+            "linearBytes": 55443456,
+            "maps": 4,
+            "irBytes": 144384,
+            "hostBytes": 4115448
         },
         "odni-che-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 25888,
+            "hostBytes": 25888
+        },
+        "moct-kor-Hang-Latn-2000": {
+            "linearBytes": 52035584,
+            "maps": 3,
+            "irBytes": 102768,
+            "hostBytes": 2956080
         },
         "odni-fas-Arab-Latn-2004": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 35344,
+            "hostBytes": 35344
         },
         "odni-hin-Deva-Latn-2004": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "odni-hin-Deva-Latn-2015": {
-            "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 13112,
+            "hostBytes": 13112
         },
         "odni-fas-Arab-Latn-2015": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 46768,
+            "hostBytes": 46768
+        },
+        "odni-hin-Deva-Latn-2015": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 24360,
+            "hostBytes": 24360
         },
         "odni-kat-Geor-Latn-2015": {
             "linearBytes": 4259840,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 1888,
+            "hostBytes": 1888
         },
         "odni-kaz-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "odni-mkd-Cyrl-Latn-2005": {
-            "linearBytes": 4653056,
-            "maps": 2
+            "maps": 1,
+            "irBytes": 29448,
+            "hostBytes": 29448
         },
         "odni-kir-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 24824,
+            "hostBytes": 24824
         },
         "odni-mkd-Cyrl-Latn-2015": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 13704,
+            "hostBytes": 13704
         },
         "odni-prs-Arab-Latn-2004": {
-            "error": "ISC load error: odni-prs-Arab-Latn-2004: parse failed in  at offset 3316 (expected one of: [ ], [\\x09], [\\x0a], [\\x0b], [\\x0c], [\\x0d], '#', 'sub', 'use', '}')"
+            "error": "ISC load error: odni-prs-Arab-Latn-2004: parse failed in  at offset 3316 (expected one of: [ ], [\\x09], [\\x0a], [\\x0b], [\\x0c], [\\x0d], '#', 'sub', 'use', '}')",
+            "irBytes": 1248,
+            "hostBytes": 36592
         },
-        "odni-pus-Arab-Latn-2011": {
-            "linearBytes": 6750208,
-            "maps": 1
-        },
-        "odni-prs-Arab-Latn-2015": {
-            "linearBytes": 6750208,
-            "maps": 2
-        },
-        "odni-rus-Cyrl-Latn-2015": {
-            "linearBytes": 6619136,
-            "maps": 2
+        "odni-mkd-Cyrl-Latn-2005": {
+            "linearBytes": 4653056,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 13704
         },
         "odni-srp-Cyrl-Latn-2005": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 13112
+        },
+        "odni-rus-Cyrl-Latn-2015": {
+            "linearBytes": 6619136,
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 36936
+        },
+        "odni-pus-Arab-Latn-2011": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 36008,
+            "hostBytes": 36008
+        },
+        "odni-prs-Arab-Latn-2015": {
+            "linearBytes": 6750208,
+            "maps": 2,
+            "irBytes": 10240,
+            "hostBytes": 57008
         },
         "odni-srp-Cyrl-Latn-2015": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "odni-tat-Cyrl-Latn-2015": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 13112,
+            "hostBytes": 13112
         },
         "odni-tgk-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 28344,
+            "hostBytes": 28344
         },
         "odni-tuk-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 18504,
+            "hostBytes": 18504
         },
-        "odni-uig-Cyrl-Latn-2015": {
+        "odni-tat-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 27136,
+            "hostBytes": 27136
         },
         "odni-ukr-Cyrl-Latn-2015": {
             "linearBytes": 4653056,
-            "maps": 1
-        },
-        "odni-urd-Arab-Latn-2015": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 10240,
+            "hostBytes": 10240
         },
         "odni-uzb-Cyrl-Latn-2015": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 22976,
+            "hostBytes": 22976
         },
-        "sasm-mon-Mong-Latn-general-1978": {
-            "linearBytes": 6750208,
-            "maps": 1
+        "odni-uig-Cyrl-Latn-2015": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 22672,
+            "hostBytes": 22672
+        },
+        "odni-urd-Arab-Latn-2015": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 19448,
+            "hostBytes": 19448
         },
         "sasm-mon-Mong-Latn-phonetic-1978": {
             "linearBytes": 6750208,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 4896,
+            "hostBytes": 16232
+        },
+        "sasm-mon-Mong-Latn-general-1978": {
+            "linearBytes": 6750208,
+            "maps": 1,
+            "irBytes": 11336,
+            "hostBytes": 11336
         },
         "ses-ara-Arab-Latn-1930": {
             "linearBytes": 7340032,
-            "maps": 2
-        },
-        "stategeocadastre-ukr-Cyrl-Latn-1993": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 2,
+            "irBytes": 47720,
+            "hostBytes": 122296
         },
         "ua-ukr-Cyrl-Latn-1996": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 19320,
+            "hostBytes": 19320
+        },
+        "stategeocadastre-ukr-Cyrl-Latn-1993": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 16776,
+            "hostBytes": 16776
         },
         "ua-ukr-Cyrl-Latn-2007": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 2240,
+            "hostBytes": 21560
         },
         "ua-ukr-Cyrl-Latn-2010": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 19320
         },
         "un-amh-Ethi-Latn-2016": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 76056,
+            "hostBytes": 76056
         },
         "un-ara-Arab-Latn-1971": {
             "linearBytes": 7995392,
-            "maps": 2
-        },
-        "un-ara-Arab-Latn-1972": {
-            "linearBytes": 6750208,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 10928,
+            "hostBytes": 85504
         },
         "odni-kor-Hang-Latn-2015": {
             "linearBytes": 55246848,
-            "maps": 4
+            "maps": 4,
+            "irBytes": 30208,
+            "hostBytes": 4001272
+        },
+        "un-ara-Arab-Latn-1972": {
+            "linearBytes": 6750208,
+            "maps": 2,
+            "irBytes": 144,
+            "hostBytes": 74720
         },
         "un-ara-Arab-Latn-2017": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 74576,
+            "hostBytes": 74576
         },
         "un-asm-Beng-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "un-bel-Cyrl-Latn-2007": {
-            "linearBytes": 4718592,
-            "maps": 6
+            "maps": 1,
+            "irBytes": 28024,
+            "hostBytes": 28024
         },
         "un-ben-Beng-Latn-2016": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 91528,
+            "hostBytes": 91528
+        },
+        "un-bel-Cyrl-Latn-2007": {
+            "linearBytes": 4718592,
+            "maps": 6,
+            "irBytes": 0,
+            "hostBytes": 21424
         },
         "un-bul-Cyrl-Latn-1977": {
             "linearBytes": 5373952,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 7344,
+            "hostBytes": 107680
         },
         "un-ell-Grek-Latn-1987-phonetic": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 66360,
+            "hostBytes": 66360
         },
         "un-ell-Grek-Latn-1987-tl": {
             "linearBytes": 6619136,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 64144
         },
         "un-ell-Grek-Latn-1987-ts": {
             "linearBytes": 6750208,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 49024
         },
         "un-guj-Gujr-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "un-kan-Kana-Latn-2016": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 29136,
+            "hostBytes": 29136
         },
         "un-hin-Deva-Latn-2016": {
             "linearBytes": 5636096,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 63184,
+            "hostBytes": 63184
+        },
+        "un-kan-Kana-Latn-2016": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 27432,
+            "hostBytes": 27432
         },
         "un-mal-Mlym-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "un-mkd-Cyrl-Latn-1977": {
-            "linearBytes": 4653056,
-            "maps": 3
+            "maps": 1,
+            "irBytes": 34296,
+            "hostBytes": 34296
         },
         "un-mar-Deva-Latn-2016": {
             "linearBytes": 5636096,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 728,
+            "hostBytes": 63912
+        },
+        "un-mkd-Cyrl-Latn-1977": {
+            "linearBytes": 4653056,
+            "maps": 3,
+            "irBytes": 15304,
+            "hostBytes": 115640
         },
         "un-mon-Mong-Latn-general-2013": {
             "linearBytes": 6750208,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 11336
         },
         "un-nep-Deva-Latn-1972": {
             "linearBytes": 5636096,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 51864,
+            "hostBytes": 51864
         },
         "un-nep-Deva-Latn-2013": {
             "linearBytes": 5636096,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 51864
         },
         "un-mon-Mong-Latn-phonetic-2013": {
             "linearBytes": 8126464,
-            "maps": 3
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 16232
         },
         "un-ori-Orya-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
-        },
-        "un-rus-Cyrl-Latn-1987": {
-            "linearBytes": 4718592,
-            "maps": 4
-        },
-        "un-prs-Arab-Latn-1967": {
-            "linearBytes": 5636096,
-            "maps": 1
-        },
-        "un-sin-Sinh-Latn-1972": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 28928,
+            "hostBytes": 28928
         },
         "un-pan-Guru-Latn-1972": {
             "linearBytes": 6750208,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 129176,
+            "hostBytes": 129176
+        },
+        "un-prs-Arab-Latn-1967": {
+            "linearBytes": 5636096,
+            "maps": 1,
+            "irBytes": 55840,
+            "hostBytes": 55840
+        },
+        "un-rus-Cyrl-Latn-1987": {
+            "linearBytes": 4718592,
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 15144
+        },
+        "un-sin-Sinh-Latn-1972": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 31968,
+            "hostBytes": 31968
         },
         "un-srp-Cyrl-Latn-1997": {
             "linearBytes": 4259840,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 10424
         },
         "un-tam-Taml-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 21440,
+            "hostBytes": 21440
         },
         "un-tel-Telu-Latn-1972": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 30480,
+            "hostBytes": 30480
         },
         "un-ukr-Cyrl-Latn-1998": {
             "linearBytes": 5373952,
-            "maps": 4
-        },
-        "un-ukr-Cyrl-Latn-2012": {
-            "linearBytes": 4653056,
-            "maps": 3
-        },
-        "var-amh-Ethi-Latn-eae-2003": {
-            "linearBytes": 5963776,
-            "maps": 1
-        },
-        "un-urd-Arab-Latn-1972": {
-            "linearBytes": 5963776,
-            "maps": 1
-        },
-        "var-ara-Arab-Arab-rababa": {
-            "error": "ISC load error: var-ara-Arab-Arab-rababa: unsupported: funcall \"rababa\" (rababa/secryst need external ML engines; not in slice 1)"
-        },
-        "var-hin-Deva-Latn-hunterian-1872": {
-            "linearBytes": 4653056,
-            "maps": 1
-        },
-        "var-jpn-Hrkt-Latn-hepburn-1886": {
-            "linearBytes": 5963776,
-            "maps": 1
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 15144
         },
         "lshk-yue-Hani-Latn-jyutping-1993": {
             "linearBytes": 152043520,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 9086208,
+            "hostBytes": 9086208
         },
-        "var-jpn-Hrkt-Latn-hepburn-1954": {
+        "un-ukr-Cyrl-Latn-2012": {
+            "linearBytes": 4653056,
+            "maps": 3,
+            "irBytes": 0,
+            "hostBytes": 19320
+        },
+        "var-ara-Arab-Arab-rababa": {
+            "error": "ISC load error: var-ara-Arab-Arab-rababa: unsupported: funcall \"rababa\" (rababa/secryst need external ML engines; not in slice 1)",
+            "irBytes": 0,
+            "hostBytes": 0
+        },
+        "un-urd-Arab-Latn-1972": {
             "linearBytes": 5963776,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 62696,
+            "hostBytes": 62696
+        },
+        "var-amh-Ethi-Latn-eae-2003": {
+            "linearBytes": 5963776,
+            "maps": 1,
+            "irBytes": 67144,
+            "hostBytes": 67144
         },
         "var-gez-Ethi-Latn-eae-2003": {
             "linearBytes": 5636096,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 67144
+        },
+        "var-hin-Deva-Latn-hunterian-1872": {
+            "linearBytes": 4653056,
+            "maps": 1,
+            "irBytes": 22312,
+            "hostBytes": 22312
+        },
+        "var-jpn-Hrkt-Latn-hepburn-1886": {
+            "linearBytes": 5963776,
+            "maps": 1,
+            "irBytes": 76960,
+            "hostBytes": 76960
+        },
+        "var-jpn-Hrkt-Latn-hepburn-1954": {
+            "linearBytes": 5963776,
+            "maps": 1,
+            "irBytes": 72600,
+            "hostBytes": 72600
         },
         "var-mar-Deva-Latn-hunterian-1872": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 22312
         },
         "var-mon-Mong-Latn-1930": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 5816,
+            "hostBytes": 5816
         },
         "sac-zho-Hans-Latn-1979": {
             "linearBytes": 104792064,
-            "maps": 1
-        },
-        "var-mon-Mong-Latn-lessing": {
-            "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 5746000,
+            "hostBytes": 5746000
         },
         "var-mon-Mong-Latn-vpmc": {
             "linearBytes": 5373952,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 6264,
+            "hostBytes": 6264
+        },
+        "var-mon-Mong-Latn-lessing": {
+            "linearBytes": 5373952,
+            "maps": 1,
+            "irBytes": 7288,
+            "hostBytes": 7288
         },
         "var-pra-Deva-Latn-iast-1912": {
             "linearBytes": 4653056,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 0,
+            "hostBytes": 11640
         },
         "var-san-Deva-Latn-iast-1912": {
             "linearBytes": 4653056,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 11640,
+            "hostBytes": 11640
         },
         "var-kor-Hang-Hang-jamo": {
             "linearBytes": 52690944,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 2853312,
+            "hostBytes": 2853312
         },
         "var-kor-Hang-Latn-mr-1939": {
             "linearBytes": 75497472,
-            "maps": 2
+            "maps": 2,
+            "irBytes": 252112,
+            "hostBytes": 3105424
         },
         "var-zho-Hani-Latn-wd-1979": {
             "linearBytes": 133955584,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 8275104,
+            "hostBytes": 8275104
         },
         "var-kor-Kore-Hang-2013": {
             "linearBytes": 240910336,
-            "maps": 1
+            "maps": 1,
+            "irBytes": 14645136,
+            "hostBytes": 14645136
         },
         "var-kor-Kore-Latn-mr-1939": {
             "linearBytes": 234225664,
-            "maps": 4
+            "maps": 4,
+            "irBytes": 0,
+            "hostBytes": 17750560
         }
     },
     "files": {

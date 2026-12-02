@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { detect, setEngineKind } from "../src/engine.js";
+import { detect, engineStatus, setEngineKind } from "../src/engine.js";
 import { detectInputScript } from "../src/scripts.js";
 import { assetsDouble } from "./support/assets.js";
 const assets = assetsDouble();
@@ -40,24 +40,28 @@ describe("detect prefilter", () => {
         expect(results[0].distance).toBe(0);
         expect(results.map((r) => r.mapName)).toContain("var-kor-Hang-Latn-mr-1939");
     });
-    it("skips the over-budget Han-source systems (all four) and still ranks the rest", async () => {
+    // The four Han-source systems are over budget on the wasm engine; the
+    // detect walk takes the host fallback for them (their IR is fetched,
+    // never the ISC source) and they rank exactly as before.
+    it("ranks the over-budget Han-source systems through the host fallback", { timeout: 180_000 }, async () => {
         assets.fetched.length = 0;
         const results = await detect(assets, "阜康", "Fukang");
-        const ranked = results.map((r) => r.mapName);
-        for (const refused of [
+        expect(results[0]).toMatchObject({ mapName: "acadsin-zho-Hani-Latn-2002" });
+        for (const fallback of [
             "acadsin-zho-Hani-Latn-2002",
             "hk-yue-Hani-Latn-1888",
             "lshk-yue-Hani-Latn-jyutping-1993",
             "var-zho-Hani-Latn-wd-1979",
         ]) {
-            expect(ranked).not.toContain(refused);
-            // Refused before anything is fetched or parsed.
-            expect(assets.fetched).not.toContain(`/isc/${refused}.isc`);
+            expect(engineStatus().fallbacks.get(fallback)).toBe("memory-budget");
+            // Refused on the wasm side before anything was fetched or parsed.
+            expect(assets.fetched).not.toContain(`/isc/${fallback}.isc`);
+            expect(assets.fetched).toContain(`/${fallback}.json`);
         }
-        // The Japanese systems accept Han input and fit the budget.
-        expect(ranked).toContain("mext-jpn-Hrkt-Latn-1954");
+        // The Japanese systems accept Han input and are served on wasm.
+        expect(results.map((r) => r.mapName)).toContain("mext-jpn-Hrkt-Latn-1954");
     });
-    it("ranks Han-source systems for Han input on the host engine", { timeout: 180_000 }, async () => {
+    it("ranks Han-source systems for Han input on the host engine alone", { timeout: 180_000 }, async () => {
         setEngineKind("host");
         const results = await detect(assets, "阜康", "Fukang");
         expect(results[0]).toMatchObject({ mapName: "acadsin-zho-Hani-Latn-2002" });

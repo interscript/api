@@ -2,11 +2,12 @@
 
 The worker runs the **wasm engine** — the interscript-rs core behind
 `@interscript/engine-wasm`, through the `interscript` package's engine
-contract (`configure({ engine: wasmEngine(...) })`) — by default. The
-host engine (the TypeScript interpreter over JSON IR) stays selectable
-per deployment with `INTERSCRIPT_ENGINE=host`. This page records how the
-engine is wired, why the memory policy is what it is, the measured
-workerd budgets, and how to reproduce every number.
+contract (`configure({ engine: wasmEngine(...) })`) — first, with the
+**host engine** (the TypeScript interpreter over JSON IR) as a
+per-request fallback. `INTERSCRIPT_ENGINE=host` selects the host engine
+alone. This page records how the engine is wired, why the memory policy
+is what it is, the measured workerd budgets, and how to reproduce every
+number.
 
 Tracking: interscript/interscript-api#40. Upstream context:
 interscript-ts#167 (dual-engine adapter), interscript-ts#168 (host
@@ -39,137 +40,198 @@ imports `@interscript/engine-wasm/engine_bg.wasm` as a module and the
 `WebAssembly.Module`. `initSync({ module })` instantiates it: under 1 ms
 and 1.7 MiB, once per isolate, at first use.
 
+### The fallback: every system is served
+
+When the wasm engine cannot take a system, that request runs on the host
+engine instead. There is no wasm-only production mode that answers an
+error for a map the host engine serves.
+
+| trigger on the wasm engine                                     | reason recorded  |
+| -------------------------------------------------------------- | ---------------- |
+| the memory gate refuses the closure before anything is parsed   | `memory-budget`  |
+| the maps fail to load or run (a parse error, an unsupported construct, a missing asset, a runtime failure) | `load-error`    |
+| `INTERSCRIPT_ENGINE=host`                                      | `configuration` |
+
+The fallback is **per system and deterministic** (the committed footprint
+table decides it before any request) and **recorded**:
+
+- every response that reached an engine carries `x-interscript-engine:
+  wasm|host`, and for the host engine `x-interscript-engine-reason` with
+  the reason above — GraphQL and REST alike;
+- `GET /v1/info` lists the deterministic fallback set (`host_fallback`,
+  count + systems) and what the isolate has actually served on the host
+  engine (`host_fallback_observed`), plus the live memory state;
+- one `console.warn` line per system per isolate marks the first
+  fallback; a system in `host_fallback_observed` but not in
+  `host_fallback` is a deployment problem (a missing or corrupt ISC
+  asset) — the signal to look for.
+
+Only when **both** engines fail does the request fail, with the host
+engine's real error (REST `404 map_not_found` for a map neither engine
+can locate, `500 engine_memory_budget` when neither can hold it,
+`500 engine_error` otherwise).
+
+**289 of 289 systems are served: 278 on wasm, 11 on the host fallback**
+(maps v2.5.2, `@interscript/engine-wasm` 0.4.2, budget §2):
+
+| system | wasm closure | why not wasm | host IR |
+| --- | ---: | --- | ---: |
+| `var-kor-Kore-Hang-2013` | 229.8 MiB | over budget | 14.0 MiB |
+| `bgnpcgn-kor-Kore-Latn-rok-2011` | 223.6 MiB | over budget | 16.8 MiB |
+| `bgn-kor-Kore-Latn-1943` | 223.4 MiB | over budget | 16.9 MiB |
+| `var-kor-Kore-Latn-mr-1939` | 223.4 MiB | over budget | 16.9 MiB |
+| `lshk-yue-Hani-Latn-jyutping-1993` | 145.0 MiB | over budget | 8.7 MiB |
+| `var-zho-Hani-Latn-wd-1979` | 127.8 MiB | over budget | 7.9 MiB |
+| `hk-yue-Hani-Latn-1888` | 123.7 MiB | over budget | 8.1 MiB |
+| `acadsin-zho-Hani-Latn-2002` | 122.8 MiB | over budget | 7.9 MiB |
+| `sac-zho-Hans-Latn-1979` | 99.9 MiB | over budget | 5.5 MiB |
+| `odni-prs-Arab-Latn-2004` | — | load error: a stray character in the 2.5.2 source (fixed upstream in 3.x) | 0.0 MiB |
+| `var-ara-Arab-Arab-rababa` | — | load error: an ML funcall (the API routes it to the ML surface before the engine) | 0.0 MiB |
+
+"host IR" is the system's IR dependency closure as the host engine keeps
+it resident (§2). The Korean romanization closures share the
+`var-kor-Kore-Hang-2013` library.
+
 ### Bundle granularity: per-closure assets, not a bundle
 
 A single pre-packed `iscrs bundle` of the corpus was rejected on the
 numbers: the whole corpus needs ~380 MiB of linear memory (the ts
-package's measurement), and the nine heaviest closures exceed the
-128 MiB isolate cap on their own (section 2). So the granularity is
-**one ISC source per map as a static asset** (293 files, 8.0 MB, the
-deployed set's closure at the pinned maps release) and the engine
-assembles each closure's bundle at load time. No closure is ever held
-that was not asked for.
+package's measurement), and the heaviest closures exceed the 128 MiB
+isolate cap on their own. So the granularity is **one ISC source per map
+as a static asset** (293 files, 8.0 MB, the deployed set's closure at the
+pinned maps release) and the engine assembles each closure's bundle at
+load time. No closure is ever held that was not asked for.
 
 The footprint table (`maps/isc/manifest.json`, generated by
 `scripts/gen-isc.mjs`: release tag + commit, per-file sha256, every
-system's measured linear-memory footprint) is inlined into the bundle at
-build time — the gate admits against it.
+system's measured footprint on both engines) is inlined into the bundle
+at build time — the gate admits against it.
 
 ## 2. The memory envelope
 
-**Wasm linear memory never shrinks.** An isolate's arena grows to the
-high-water mark of everything it ever parsed, and the core's per-map
-state lives in it until the Rust `Engine` is dropped (and even then the
-mark stays; only the pages become reusable). Workers cap an isolate at
+Two resident sets share one isolate, and Workers cap the isolate at
 **128 MB including the JavaScript heap and WebAssembly allocations**
-(Cloudflare docs, "Limits", 2026-11-25). The envelope is therefore set
-by the heaviest closure an isolate ever loads, not by how many systems it
-serves.
+(Cloudflare docs, "Limits", 2026-11-25):
 
-### Measured footprint per closure
+- the **wasm arena**: linear memory never shrinks. It grows to the
+  high-water mark of everything the isolate ever parsed; the core's
+  per-map state lives in it until the Rust `Engine` is dropped (and even
+  then the mark stays — only the pages become reusable).
+- the **host engine's IR**: each loaded map's normalised JSON IR stays on
+  the JavaScript heap (the worker's cache and the engine's loader cache
+  share the objects), ~2.5–3× the JSON file's size, until the runtime is
+  re-configured (the loader cache is private; re-configuring IS the
+  eviction).
 
-Fresh engine per system, at maps v2.5.2 / `@interscript/engine-wasm`
-0.4.2 (`maps/isc/manifest.json`; 293 systems):
+### Measured footprint per closure (both engines)
 
-| closure footprint | systems |                                   |
-| ----------------- | ------: | --------------------------------- |
-| 2–5 MiB           |     117 |                                   |
-| 5–10 MiB          |     151 |                                   |
-| 10–40 MiB         |       3 |                                   |
-| 40–60 MiB         |       7 | Korean Hangul→Latin family, small |
-| 60–80 MiB         |       4 | the jamo family (72.0 MiB)        |
-| 80–100 MiB        |       1 | `sac-zho-Hans-Latn-1979` 99.9     |
-| ≥ 100 MiB         |       8 | up to 229.8 MiB (`var-kor-Kore-Hang-2013`) |
+Fresh process per system, at maps v2.5.2 / engine 0.4.2
+(`maps/isc/manifest.json`; 293 systems):
 
-Median 5.1 MiB. The footprint is ~150–250 B of arena per byte of the
-largest source in the closure, plus the grammar (~2 MiB once); the
-largest sources are the Han and composed-jamo tables.
+| wasm closure footprint | systems |                                   |
+| --------------------- | ------: | --------------------------------- |
+| 2–5 MiB               |     117 |                                   |
+| 5–10 MiB              |     151 |                                   |
+| 10–40 MiB             |       3 |                                   |
+| 40–60 MiB             |       7 | Korean Hangul→Latin family, small |
+| 60–80 MiB              |       4 | the jamo family (72.0 MiB)        |
+| 80–100 MiB            |       1 | `sac-zho-Hans-Latn-1979` 99.9     |
+| ≥ 100 MiB             |       8 | up to 229.8 MiB                   |
+
+Median 5.1 MiB. The wasm footprint is ~150–250 B of arena per byte of the
+largest source in the closure, plus the grammar (~2 MiB once) — mostly a
+fixed base: 45 of the smallest closures coexist in one arena at 8.5 MiB.
+
+The host side is the opposite shape: under 0.2 MiB for 282 systems, and
+5.5–16.9 MiB for exactly the systems wasm cannot take (the table in §1)
+— the big Han and Korean tables. Their sum, all eleven resident at once,
+is ~55 MiB.
 
 ### The gate (`src/engine.ts`)
 
-- **Budget** `WASM_MEMORY_BUDGET_BYTES = 96 MiB` — the 128 MiB isolate
-  cap less what the JavaScript heap (hono + yoga, request bodies up to
-  the 1 MB input cap, the runtime) needs. A constant, not a var: it
-  encodes the platform cap.
+- **Budget** `MEMORY_BUDGET_BYTES = 108 MiB` for BOTH resident sets
+  together — the 128 MiB isolate cap less 20 MiB for the runtime, the
+  request bodies (input cap 1 MB) and the engine's working memory. A
+  constant, not a var: it encodes the platform cap.
 - **Headroom** ×1.3 on a measured footprint. A closure reloaded into an
   arena with a fragmented history was measured up to +25 % over its
   fresh figure (one-off, after a long mixed sequence); a clean
-  dispose → reload cycle reproduces the fresh figure within 5 %.
-- **Admission**: a system is loaded only if
-  `footprint × 1.3 ≤ budget`, i.e. footprint ≤ 73.8 MiB. Everything
-  above is refused with `EngineMemoryBudgetError` before anything is
-  fetched or parsed (REST: `500 engine_memory_budget`; GraphQL: the
-  message). A bundled system without a footprint record is refused the
-  same way — the gate admits nothing it has no number for; an unknown
-  system code still raises the engine's `MapNotFoundError`.
-- **Warm path**: a system already resident (as a root or as a
-  dependency) costs nothing and never evicts.
-- **Eviction**: when `mark + footprint × 1.3 > budget`, the live Rust
-  engine is disposed and a fresh one configured before the load, so the
-  new closure reuses the freed pages. The mark itself does not go down.
-  Evicted systems reload on their next request.
-- **Serialisation**: every load+run takes one turn (a promise chain), so
-  an eviction never disposes an engine another request is mid-load on.
+  dispose → reload cycle reproduces the fresh figure within 5 %. The
+  host figure is a V8 reading (reproducible to 0.01 MiB) with the
+  normalised IR's compiled rule programs (~0.3 MiB) inside the headroom.
+- **Admission (wasm, before anything is fetched or parsed):** a closure
+  loads only if `footprint × 1.3` fits the budget next to the host
+  engine's resident IR — ≤ 83 MiB on an empty isolate. Everything above
+  falls back to the host engine. A bundled system without a footprint
+  record is treated the same way (the gate admits nothing it has no
+  number for); an unknown system code raises the engine's
+  `MapNotFoundError` without a fallback.
+- **Admission (host):** a root loads only if its IR closure
+  (`hostBytes × 1.3`) fits next to the wasm mark and the resident IR.
+- **Eviction — the cheaper set goes first.** A system already resident
+  on the same engine costs nothing (the warm path). When a wasm closure
+  overflows only because of the host IR, the host set is dropped (a fresh
+  runtime; it reloads in tens of ms). When the new wasm closure cannot
+  fit beside the live wasm set, the Rust engine is disposed and a fresh
+  one configured before the load, so the new closure reuses its pages
+  (the mark itself stays). The wasm mark can never be lowered: if a host
+  closure does not fit beside it even after the host set is dropped,
+  neither engine can hold the system in this isolate and the request
+  fails with `engine_memory_budget` — unreachable at the committed table
+  (the largest host closure, 16.9 MiB × 1.3, fits beside the heaviest
+  admitted mark, 72 MiB, at 94 MiB).
+- **Serialisation**: every wasm load+run takes one turn (a promise
+  chain), so an eviction never disposes an engine another request is
+  mid-load on; the host engine holds its own runtime for the duration of
+  a call, so a host eviction never disturbs an in-flight request.
 
-**Refused under this budget (9 of 289 user-addressable systems):**
-`var-kor-Kore-Hang-2013`, `bgnpcgn-kor-Kore-Latn-rok-2011`,
-`bgn-kor-Kore-Latn-1943`, `var-kor-Kore-Latn-mr-1939`,
-`lshk-yue-Hani-Latn-jyutping-1993`, `var-zho-Hani-Latn-wd-1979`,
-`hk-yue-Hani-Latn-1888`, `acadsin-zho-Hani-Latn-2002`,
-`sac-zho-Hans-Latn-1979`. These are the Korean romanization and the
-Han/Cantonese romanization systems. **Two systems do not load in wasm at
-all** (the engine's own error, passed through by name):
-`odni-prs-Arab-Latn-2004` (a stray character in the 2.5.2 source, fixed
-upstream in 3.x — the Ruby-built IR the host engine runs is fine) and
-`var-ara-Arab-Arab-rababa` (an ML funcall; the API routes it to the ML
-surface before the engine). **278 systems are served by wasm.** A
-deployment that needs every system sets `INTERSCRIPT_ENGINE=host`.
-
-### Steady state with N distinct closures
-
-Whatever N (the number of distinct systems an isolate serves between
-evictions), the mark never exceeds `max(footprint of every closure ever
-loaded in the current engine) + creep ≤ budget` — by the admission rule,
-inductively: the mark before each load is ≤ budget, and the load either
-fits alongside the live set or evicts first. In practice the mark is the
-heaviest admitted closure's footprint: 72 MiB for the jamo family, 4–10
-MiB for the median corpus. Two heavy closures never coexist (a second
-72 MiB closure always evicts); small ones stack cheaply: 45 of the
-smallest closures loaded into one engine measured 8.5 MiB, because a
-fresh-process footprint is mostly the ~3.9 MiB fixed base (module +
-grammar), paid once per engine, not per closure. The gate compares whole
-fresh footprints, so it is conservative — it may evict sooner than
-strictly necessary, never later. Nothing else bounds N, and nothing
-needs to: an evicted system reloads at its cold cost (below).
+**Steady state with N distinct closures:** whatever N, `wasm mark +
+host resident IR ≤ 108 MiB` holds inductively — the sum before each load
+is within budget, and the load either fits beside both sets or evicts
+first. In practice the mark is the heaviest admitted closure's footprint
+(72 MiB after any jamo-family request, 4–10 MiB otherwise), and the host
+set is whatever fitted beside it: one Korean romanization closure
+(16.9 MiB) or several Han ones (~55 MiB after a Han detect with a small
+mark). Nothing else bounds N, and nothing needs to: an evicted closure
+reloads at its cold cost (§3).
 
 ## 3. workerd budgets (measured)
 
 Reproduce with `npm run measure` (`scripts/measure-workerd.mjs`: the
 real app under `wrangler dev` through a probe entry,
 `scripts/measure/worker.ts`; every scenario a fresh isolate). Recorded
-2026-12-02, `wrangler dev` (local workerd), Apple M-series laptop, maps
+2026-12-03, `wrangler dev` (local workerd), Apple M-series laptop, maps
 v2.5.2, engine 0.4.2:
 
-| scenario | system | cold handler ms | warm handler ms | linear memory | note |
-| --- | --- | ---: | ---: | ---: | --- |
-| boot (first request) | `alalc-kat-Geor-Latn-1997` (4.1 MiB) | 49 | 0.00 | 4.1 MiB | `wrangler dev` spawn → first 200: 1.0 s (wrangler's own boot included) |
-| cold load, small | `alalc-bul-Cyrl-Latn-1997` | 52 | 0.00 | 4.1 MiB | module init + grammar + one map |
-| cold load, mid | `bgnpcgn-kor-Hang-Latn-rok-2011` (4 maps) | 791 | 0.00 | 49.6 MiB | |
-| cold load, large | `bgnpcgn-kor-Hang-Latn-kn-1945` (3 maps) | 854 | 0.00 | 71.4 MiB | the heaviest admitted class |
-| refusal | `sac-zho-Hans-Latn-1979` | 3 | — | 1.7 MiB (module only) | nothing booted, nothing fetched |
-| eviction | 72 MiB closure → another 72 MiB closure | 824 → 775 | — | 72.0 MiB | 1 eviction; the mark stays at the first closure's |
-| detect, Georgian input | 8 candidates | 95 | — | 4.1 MiB | |
-| detect, Han input | 8 Japanese candidates (the 4 Han-source systems refused) | 616 | — | 28.7 MiB | |
-| detect, Hangul input | 11 candidates of 50–72 MiB each | 7,704 | — | 74.1 MiB | 10 evictions; the mark is the last (72 MiB) closure's, +3 % creep — under the 96 MiB budget throughout |
+| scenario | system | cold handler ms | warm handler ms | wasm mark | host IR | note |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| boot (first request) | `alalc-kat-Geor-Latn-1997` | 68 | 0.00 | 4.1 MiB | 0 | `wrangler dev` spawn → first 200: 1.2 s (wrangler's own boot included) |
+| cold load, small | `alalc-bul-Cyrl-Latn-1997` | 50 | 0.00 | 4.1 MiB | 0 | module init + grammar + one map |
+| cold load, mid | `bgnpcgn-kor-Hang-Latn-rok-2011` (4 maps) | 778 | 0.00 | 49.6 MiB | 0 | |
+| cold load, large | `bgnpcgn-kor-Hang-Latn-kn-1945` (3 maps) | 871 | 1.00 | 71.4 MiB | 0 | the heaviest admitted class |
+| fallback, memory-budget | `sac-zho-Hans-Latn-1979` | 42 | 6.0 | 1.7 MiB (module only) | 5.5 MiB | `host/memory-budget`; nothing parsed on wasm |
+| fallback, memory-budget | `acadsin-zho-Hani-Latn-2002` ("阜康" → "Fukang") | 49 | 9.0 | 1.7 MiB | 7.9 MiB | `host/memory-budget` |
+| fallback, load-error | `odni-prs-Arab-Latn-2004` | 102 | 4.0 | 4.4 MiB | 0.0 MiB | `host/load-error`; the failed wasm parse is part of the cold cost |
+| eviction + fallback | 72 MiB → another 72 MiB → `acadsin` on host | 838 → 782 → 48 | — | 72.0 MiB | 7.9 MiB | 1 wasm eviction; the mark stays; **sum 79.9 MiB** |
+| detect, Georgian input | 8 candidates | 92 | — | 4.1 MiB | 0 | |
+| detect, Han input | 17 candidates, 9 of them fallbacks | 1,040 | — | 28.7 MiB | 55.0 MiB | **sum 83.7 MiB**; top result `acadsin`, as recorded |
+| detect, Hangul input | 15 candidates of 50–72 MiB | 7,952 | — | 59.9 MiB | 16.9 MiB | 10 wasm + 3 host evictions; the sum stayed ≤ 108 MiB |
 
 Handler ms is wall time measured inside the isolate
-(`performance.now()` around the app's fetch): the transliteration path
-is CPU-bound — the only wait is the asset fetch, served locally by the
-ASSETS binding — so it stands in for CPU time per request. Across runs
-on a loaded machine the cold loads varied up to 2× (795 → 1,553 ms);
-the ratios held. Warm runs are microseconds per document (0.00 ms is
-below the header's 10 µs resolution for a 20-character Georgian input;
-the jamo family runs ~40 µs per document).
+(`performance.now()` around the app's fetch): the path is CPU-bound — the
+only wait is the asset fetch, served locally by the ASSETS binding — so
+it stands in for CPU time per request. Across runs on a loaded machine
+the cold wasm loads varied up to 2× (≈ 800 → 1,553 ms); the ratios held.
+The host IR column is the committed per-map measurement summed over the
+resident maps (workerd exposes no heap reading; the figure is V8's from
+the generator, reproducible to 0.01 MiB per map).
+
+**The fallback's cost.** A host-served request pays the IR compile once
+(42–49 ms cold for the Han maps) and then 4–9 ms warm per request — the
+interpreter's per-request work — against microseconds on wasm. The host
+engine is created lazily on the first fallback and reused; its resident
+IR counts in the same budget, and it is the first set to go when a wasm
+closure needs the room.
 
 **What this measurement cannot see, and the owner reads from the
 platform after deploy:**
@@ -177,9 +239,10 @@ platform after deploy:**
 - **CPU time per request** — `wrangler dev` does not report it. After a
   deploy: Workers Logs (invocation CPU/wall time), or
   `npx wrangler tail --format json` (`cpuTime`, `wallTime` per event).
-  The Free plan allows 10 ms CPU per request: a cold wasm load (53 ms
-  for the smallest closure) never fits it; the Paid plan's default
-  30 s covers every measured scenario including the Hangul detect.
+  The Free plan allows 10 ms CPU per request: a cold wasm load (50 ms for
+  the smallest closure) and a host-served request (4–9 ms warm, more
+  cold) do not reliably fit it; the Paid plan's default 30 s covers every
+  measured scenario including the Hangul detect.
 - **The 128 MB cap as an OOM** — local workerd does not enforce it (a
   150 MiB closure loaded fine in a calibration harness). The gate is a
   design constraint derived from the documented cap, not an observed
@@ -222,13 +285,23 @@ Whenever `maps/` is rebuilt from a new maps release:
     npm run gen:isc -- /path/to/interscript/maps v<release>   # ISC + footprint
 
 `gen-isc.mjs` extracts the deployed set's closure **at the tag from
-git** (never from a working tree), measures every system's footprint in
-a fresh node process, and rewrites `maps/isc/manifest.json`. A system
-whose map changed size gets a new footprint on the next run; a map that
-left the release is reported, not deleted. The tests assert the table
-covers every bundled system — a map present in `maps/manifest.js` but
-absent from the table means the two were generated from different
-releases.
+git** (never from a working tree), measures every system's footprint on
+both engines in a fresh node process (`--expose-gc`; the host figure is
+`normaliseMap` over `Response.json()`, after a warm-up call), and
+rewrites `maps/isc/manifest.json`. The tests assert the table covers
+every bundled system — a map present in `maps/manifest.js` but absent
+from the table means the two were generated from different releases.
+
+**Maps release pin.** The committed JSON IR (`maps/*.json`, built by
+`build-maps.mjs`) and the vendored ISC sources (`maps/isc/`) are both at
+maps **v2.5.2** (2026-09-28, commit `126b56f5`), the release the
+production parity fixtures were recorded against; that release shipped
+only the IR tarball, so the ISC sources are generated from the tag. The
+current maps release is v3.3.2 (2026-11-20), which ships both
+`interscript-maps-ir-3.3.2.tar.gz` and `interscript-maps-isc-3.3.2.tar.gz`
+and fixes the `odni-prs` source. The upgrade — IR and ISC from the same
+v3.3.2 artifacts, fixtures re-recorded — is tracked separately and is
+deliberately not part of this change.
 
 ## 6. Deploying (owner-held)
 
@@ -239,28 +312,28 @@ JSON-IR artifact it already fetches:
 1. **The ISC assets** next to the JSON IR in the assets directory, from
    the SAME maps release as the IR and as the footprint table inlined in
    the package bundle. The v2.5.2 release predates the ISC release
-   artifact (`interscript-maps-isc-<v>.tar.gz` exists from maps 3.x on),
-   so for 2.5.2 either run `scripts/gen-isc.mjs` from this repo's
-   checkout at the pinned commit and ship its `maps/isc/` (293 files;
-   `manifest.json` carries the per-file sha256s to verify against), or
-   move the corpus to a release that ships the ISC artifact and fetch it
-   the way `fetch-maps-artifact.mjs` fetches the IR.
+   artifact (3.x on ships one), so for 2.5.2 lay down this repo's
+   `maps/isc/` at the pinned commit (293 files; `manifest.json` carries
+   the per-file sha256s to verify against). Without them the wasm engine
+   cannot load anything and every request takes the host fallback with
+   `load-error` — `/v1/info`'s `host_fallback_observed` shows it.
 2. **The `CompiledWasm` rule** in the deployment's `wrangler.jsonc`:
 
        "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }]
 
    Without it the deploy fails at runtime with "Wasm code generation
    disallowed by embedder".
-3. **`INTERSCRIPT_ENGINE`** (optional var): unset/`wasm` serves 278
-   systems with the budgets above; `host` serves all 289 through the
-   interpreter at a higher CPU cost per request.
+3. **`INTERSCRIPT_ENGINE`** (optional var): unset or `wasm` is
+   wasm-first with the host fallback (289/289 systems served); `host`
+   serves everything through the interpreter at a higher CPU cost per
+   request.
 
 Verify after deploy (owner-run):
 
-    curl -s https://<host>/v1/info | jq .engine        # "interscript-ts@wasm/interscript-rs@0.4.2"
+    curl -s https://<host>/v1/info | jq '.engine, .host_fallback.count'   # "interscript-ts@wasm/interscript-rs@0.4.2", 11
     curl -s -X POST https://<host>/v1/transliterate -H 'content-type: application/json' \
-      -d '{"system":"alalc-kat-Geor-Latn-1997","input":"ქართული"}'    # {"output":"kʻartʻuli"}
+      -d '{"system":"alalc-kat-Geor-Latn-1997","input":"ქართული"}' -D -   # x-interscript-engine: wasm; "kʻartʻuli"
     curl -s -X POST https://<host>/v1/transliterate -H 'content-type: application/json' \
-      -d '{"system":"acadsin-zho-Hani-Latn-2002","input":"阜康"}'      # 500 engine_memory_budget (expected)
+      -d '{"system":"acadsin-zho-Hani-Latn-2002","input":"阜康"}' -D -    # x-interscript-engine: host / memory-budget; "Fukang"
     npx wrangler tail --format json                     # cpuTime / wallTime per invocation
-    node scripts/e2e.mjs E2E_BASE_URL=https://<host>    # the v1 smoke (Georgian fixtures; served by wasm)
+    node scripts/e2e.mjs E2E_BASE_URL=https://<host>    # the v1 smoke

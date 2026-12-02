@@ -20,10 +20,11 @@ Field-for-field identical to the long-running Ruby API:
 | `transliterate(systemCode!, input!)` | transliterate (1MB input cap)   |
 | `detect(input!, output!)`            | ranked `[{mapName, distance}]`  |
 
-Error strings match byte-for-byte (`Couldn't locate <code>`). By default
-the wasm engine serves 278 of the 289 systems; the nine whose maps exceed
-the runtime's memory budget answer with a named error, and
-`INTERSCRIPT_ENGINE=host` serves all 289 through the host interpreter
+Error strings match byte-for-byte (`Couldn't locate <code>`). All 289
+systems are served: 278 run on the wasm engine and 11 on the host
+interpreter as a per-request fallback (every response says which served
+it in `x-interscript-engine`; `GET /v1/info` lists the set).
+`INTERSCRIPT_ENGINE=host` serves everything through the interpreter
 ([docs/WASM-ENGINE.md](docs/WASM-ENGINE.md)).
 
 ## Architecture
@@ -33,10 +34,13 @@ the runtime's memory budget answer with a named error, and
   behind `@interscript/engine-wasm`, through
   [`interscript-ts`](https://github.com/interscript/interscript-ts)'s
   engine contract — no regex compilation. The host interpreter over JSON
-  IR stays selectable per deployment (`INTERSCRIPT_ENGINE=host`). A
-  measured memory gate keeps the wasm arena under Workers' 128 MB
-  isolate cap: per-closure footprints are committed with the assets and
-  over-budget systems are refused, never OOM'd.
+  IR is the per-request fallback for the systems the wasm engine cannot
+  hold, and selectable alone per deployment (`INTERSCRIPT_ENGINE=host`).
+  A measured memory gate keeps both resident sets — the wasm arena and
+  the host engine's IR — under one budget inside Workers' 128 MB isolate
+  cap: per-closure footprints are committed with the assets, a closure
+  that does not fit falls back to the host engine, and nothing is
+  ever OOM'd for a map the host engine serves.
 - **Maps**: the full corpus (289 systems + 4 dependency libraries from
   interscript-maps, at one pinned release) is a deploy-time asset in two
   forms — JSON IR (`maps/<code>.json`, served by `GET /v1/maps/:code`
@@ -83,8 +87,9 @@ alias. If you edit the config, regenerate the ambient runtime types
 with `npm run gen:types` (writes `worker-configuration.d.ts`).
 Deployment-supplied bindings that `wrangler types` cannot see — the
 `ML_ENDPOINT` var, the `ML_TOKEN` secret and the optional
-`INTERSCRIPT_ENGINE` var (`"host"` selects the host interpreter; unset
-means the wasm engine) — are typed in `src/env.d.ts` (declaration merging
+`INTERSCRIPT_ENGINE` var (`"host"` selects the host interpreter for
+every request; unset or `"wasm"` is the wasm engine first with the host
+fallback) — are typed in `src/env.d.ts` (declaration merging
 into the generated `Env`); point `ML_ENDPOINT` at your inference service
 and set the token as a secret. The v2.5.2 maps release predates the ISC
 release artifact (3.x on ships one), so a deployment at 2.5.2 lays the

@@ -9,17 +9,17 @@
 import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import { parseIsc, engine as runtimeEngine } from "interscript";
-import { setEngineKind, transliterate } from "../src/engine.js";
+import { MEMORY_BUDGET_BYTES, setEngineKind, transliterate } from "../src/engine.js";
 import { detectableSystemCodes, wasmFootprint } from "../src/maps.js";
 import { assetsDouble } from "./support/assets.js";
 const assets = assetsDouble();
-const BUDGET = 96 * 1048576;
+const BUDGET = MEMORY_BUDGET_BYTES;
 const HEADROOM = 1.3;
 const rows = [];
 for (const code of detectableSystemCodes()) {
     const footprint = wasmFootprint(code);
     // Only what the wasm engine admits is comparable on both engines.
-    if (!footprint || "error" in footprint)
+    if (!footprint || footprint.error || footprint.linearBytes === undefined)
         continue;
     if (footprint.linearBytes * HEADROOM > BUDGET)
         continue;

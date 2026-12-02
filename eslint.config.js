@@ -34,11 +34,11 @@ export default [
     // ADR 0001: the map-data path compiles no regexes. New src/ modules
     // inherit the invariant by default; the two blessed exceptions below
     // are the August-2026 request handlers (input validation, output
-    // escaping) — adding to that list is an ADR decision. The default
+    // escaping) — adding to that list is an ADR decision. The first
     // (wasm) engine constructs no RegExp at all; the host engine's
-    // internal per-rule RegExp (behind INTERSCRIPT_ENGINE=host, until
-    // interscript-ts#168 removes it) is a dependency-pinned architecture
-    // outside this rule's reach entirely.
+    // internal per-rule RegExp (the per-request fallback, and behind
+    // INTERSCRIPT_ENGINE=host, until interscript-ts#168 removes it) is a
+    // dependency-pinned architecture outside this rule's reach entirely.
     files: ["src/**/*.ts"],
     rules: {
       "no-restricted-syntax": [

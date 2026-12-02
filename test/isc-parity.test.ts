@@ -9,12 +9,12 @@
 import { readFileSync } from "node:fs"
 import { afterAll, describe, expect, it } from "vitest"
 import { parseIsc, engine as runtimeEngine } from "interscript"
-import { setEngineKind, transliterate } from "../src/engine.js"
+import { MEMORY_BUDGET_BYTES, setEngineKind, transliterate } from "../src/engine.js"
 import { detectableSystemCodes, wasmFootprint } from "../src/maps.js"
 import { assetsDouble } from "./support/assets.js"
 
 const assets = assetsDouble()
-const BUDGET = 96 * 1048576
+const BUDGET = MEMORY_BUDGET_BYTES
 const HEADROOM = 1.3
 
 interface Row {
@@ -26,7 +26,7 @@ const rows: Row[] = []
 for (const code of detectableSystemCodes()) {
   const footprint = wasmFootprint(code)
   // Only what the wasm engine admits is comparable on both engines.
-  if (!footprint || "error" in footprint) continue
+  if (!footprint || footprint.error || footprint.linearBytes === undefined) continue
   if (footprint.linearBytes * HEADROOM > BUDGET) continue
   for (const test of parseIsc(readFileSync(`maps/isc/${code}.isc`, "utf8")).tests ?? []) {
     rows.push({ code, input: test.input })

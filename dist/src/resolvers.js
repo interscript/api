@@ -3,7 +3,7 @@
  * arrives via the Yoga context (yoga.fetch(request, env, ctx)).
  */
 import { MapNotFoundError as EngineMapNotFoundError } from "interscript";
-import { detect, engineName, transliterate, bundledSystemCodes } from "./engine.js";
+import { detect, engineReport, transliterate, bundledSystemCodes, } from "./engine.js";
 import { InputTooLongError, MapNotFoundError } from "./errors.js";
 import { INFER_TIMEOUT_MS, LIMITS } from "./limits.js";
 export const API_VERSION = "3.0.0-cloudflare.1";
@@ -55,15 +55,19 @@ export function requireAssets() {
     return assets;
 }
 export async function info() {
+    const report = engineReport();
     return JSON.stringify({
         version: API_VERSION,
-        engine: engineName(),
+        engine: report.engine,
+        // The systems the wasm engine does not take under the committed
+        // budget; the API serves them on the host engine.
+        host_fallback: report.hostFallback,
     });
 }
 export function systemCodesResolver() {
     return [...bundledSystemCodes()];
 }
-export async function transliterateResolver(systemCode, input) {
+export async function transliterateResolver(systemCode, input, trace) {
     if (input.length > LIMITS.input_max_size) {
         throw new InputTooLongError(LIMITS.input_max_size);
     }
@@ -72,7 +76,7 @@ export async function transliterateResolver(systemCode, input) {
         return infer(rababaModel, input);
     }
     try {
-        return await transliterate(requireAssets(), systemCode, input);
+        return await transliterate(requireAssets(), systemCode, input, trace);
     }
     catch (e) {
         // Engine convention is "Map not found: X"; the public API has
