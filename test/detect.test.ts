@@ -1,22 +1,10 @@
-import { readFileSync } from "node:fs"
-import { describe, expect, it } from "vitest"
-import { detect } from "../src/engine.js"
+import { afterEach, describe, expect, it } from "vitest"
+import { detect, setEngineKind } from "../src/engine.js"
 import { detectInputScript } from "../src/scripts.js"
-import type { MapAssets } from "../src/maps.js"
+import { assetsDouble } from "./support/assets.js"
 
-const fetched: string[] = []
-const env: MapAssets = {
-  fetch: async (url) => {
-    const path = typeof url === "string" ? url : url.url
-    const code = path.substring(path.lastIndexOf("/") + 1).replace(".json", "")
-    fetched.push(code)
-    try {
-      return new Response(readFileSync(`maps/${code}.json`), { status: 200 })
-    } catch {
-      return new Response(null, { status: 404 })
-    }
-  },
-}
+const assets = assetsDouble()
+afterEach(() => setEngineKind(undefined))
 
 describe("detectInputScript", () => {
   it("detects the majority script of the input", () => {
@@ -43,29 +31,55 @@ describe("detectInputScript", () => {
 
 describe("detect prefilter", () => {
   it("only loads maps whose source script matches the input", async () => {
-    fetched.length = 0
-    const results = await detect(env, "ქართული", "kʻartʻuli")
-    // 8 Georgian-source systems, not the full 288-map walk.
-    expect(fetched.length).toBeLessThanOrEqual(10)
+    assets.fetched.length = 0
+    const results = await detect(assets, "ქართული", "kʻartʻuli")
+    // 8 Georgian-source systems, not the full 288-map walk. The wasm
+    // engine reads one ISC source per system (no dependencies here).
+    expect(assets.fetched.length).toBeLessThanOrEqual(10)
+    expect(assets.fetched.every((path) => path.startsWith("/isc/"))).toBe(true)
     expect(results[0]).toMatchObject({ mapName: "alalc-kat-Geor-Latn-1997", distance: 0 })
   })
 
-  it("matches Korean-family sources for Hangul input", async () => {
-    fetched.length = 0
-    const results = await detect(env, "한국", "Hanguk")
+  // Every Hangul-source system is admitted but each is a 50-72 MiB
+  // closure (docs/WASM-ENGINE.md): a Korean detect walks 11 cold loads.
+  it("matches Korean-family sources for Hangul input", { timeout: 180_000 }, async () => {
+    const results = await detect(assets, "한국", "Hanguk")
     expect(results[0]!.distance).toBe(0)
-    expect(results.map((r) => r.mapName)).toContain("var-kor-Kore-Latn-mr-1939")
+    expect(results.map((r) => r.mapName)).toContain("var-kor-Hang-Latn-mr-1939")
   })
 
-  it("ranks Han-source systems for Han input", async () => {
-    const results = await detect(env, "阜康", "Fukang")
-    expect(results[0]).toMatchObject({ mapName: "acadsin-zho-Hani-Latn-2002" })
+  it("skips the over-budget Han-source systems (all four) and still ranks the rest", async () => {
+    assets.fetched.length = 0
+    const results = await detect(assets, "阜康", "Fukang")
+    const ranked = results.map((r) => r.mapName)
+    for (const refused of [
+      "acadsin-zho-Hani-Latn-2002",
+      "hk-yue-Hani-Latn-1888",
+      "lshk-yue-Hani-Latn-jyutping-1993",
+      "var-zho-Hani-Latn-wd-1979",
+    ]) {
+      expect(ranked).not.toContain(refused)
+      // Refused before anything is fetched or parsed.
+      expect(assets.fetched).not.toContain(`/isc/${refused}.isc`)
+    }
+    // The Japanese systems accept Han input and fit the budget.
+    expect(ranked).toContain("mext-jpn-Hrkt-Latn-1954")
   })
+
+  it(
+    "ranks Han-source systems for Han input on the host engine",
+    { timeout: 180_000 },
+    async () => {
+      setEngineKind("host")
+      const results = await detect(assets, "阜康", "Fukang")
+      expect(results[0]).toMatchObject({ mapName: "acadsin-zho-Hani-Latn-2002" })
+    },
+  )
 
   it("returns an empty ranking for script-less input", async () => {
-    fetched.length = 0
-    const results = await detect(env, "123 !?", "x")
+    assets.fetched.length = 0
+    const results = await detect(assets, "123 !?", "x")
     expect(results).toEqual([])
-    expect(fetched).toEqual([])
+    expect(assets.fetched).toEqual([])
   })
 })

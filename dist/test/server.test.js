@@ -3,30 +3,12 @@
  * the same code path wrangler runs. Schema contract is asserted against
  * fixtures recorded from the production Ruby API (test/fixtures).
  */
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { app } from "../src/server.js";
-// Test double of the Workers ASSETS binding: the same maps directory the
-// deployer ships as static assets, served from the local filesystem.
-// Shaped like the real binding's Fetcher (fetch + connect); the tests
-// exercise fetch only.
-const assets = {
-    fetch: async (url) => {
-        const path = typeof url === "string" ? url : url.url;
-        const name = path.substring(path.lastIndexOf("/") + 1);
-        const code = name.replace(".json", "");
-        try {
-            const body = readFileSync(`maps/${code}.json`);
-            return new Response(body, { status: 200 });
-        }
-        catch {
-            return new Response(null, { status: 404 });
-        }
-    },
-    connect: () => {
-        throw new Error("connect is unsupported by the filesystem ASSETS double");
-    },
-};
+import { assetsDouble } from "./support/assets.js";
+// The Workers ASSETS binding, doubled over the maps/ directory the
+// deployer ships as static assets (test/support/assets.ts).
+const assets = assetsDouble();
 const env = { ASSETS: assets };
 const GRAPHQL = { "content-type": "application/json" };
 async function query(body) {

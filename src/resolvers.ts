@@ -3,7 +3,7 @@
  * arrives via the Yoga context (yoga.fetch(request, env, ctx)).
  */
 import { MapNotFoundError as EngineMapNotFoundError } from "interscript"
-import { detect, transliterate, bundledSystemCodes } from "./engine.js"
+import { detect, engineName, transliterate, bundledSystemCodes } from "./engine.js"
 import { InputTooLongError, MapNotFoundError } from "./errors.js"
 import { INFER_TIMEOUT_MS, LIMITS } from "./limits.js"
 import type { MapAssets } from "./maps.js"
@@ -68,7 +68,7 @@ export function requireAssets(): MapAssets {
 export async function info(): Promise<string> {
   return JSON.stringify({
     version: API_VERSION,
-    engine: "interscript-ts@native-interpreter",
+    engine: engineName(),
   })
 }
 

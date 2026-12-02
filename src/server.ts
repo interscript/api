@@ -8,6 +8,7 @@ import { createYoga, createSchema } from "graphql-yoga"
 import { Hono } from "hono"
 import { cors } from "hono/cors"
 import { typeDefs } from "./schema.js"
+import { setEngineKind } from "./engine.js"
 import { rest } from "./rest.js"
 import {
   detectResolver,
@@ -40,6 +41,15 @@ const yoga = createYoga({
 export const app = new Hono()
 
 app.use("*", cors({ origin: "*", allowMethods: ["GET", "POST", "OPTIONS"] }))
+
+// The engine (wasm, or host behind INTERSCRIPT_ENGINE) is an
+// isolate-wide selection, constant for a deployment; read per request
+// so REST and GraphQL both see it. It costs nothing.
+app.use("*", async (c, next) => {
+  const env = c.env as Env | undefined
+  setEngineKind(env?.INTERSCRIPT_ENGINE)
+  await next()
+})
 
 // REST v1 (OpenAPI: GET /openapi.json) — mounted before the GraphQL
 // catch-all so /v1/* and / serve REST; everything else stays GraphQL.
