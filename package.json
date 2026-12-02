@@ -1,7 +1,7 @@
 {
   "name": "@interscript/api-worker",
   "version": "1.1.1",
-  "description": "Interscript API software \u2014 GraphQL API for transliteration on Cloudflare Workers (or any Workers-compatible runtime). Deploy your own endpoint: see README.",
+  "description": "Interscript API software — GraphQL API for transliteration on Cloudflare Workers (or any Workers-compatible runtime). Deploy your own endpoint: see README.",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -24,7 +24,7 @@
     "stubs/onnxruntime-node.js"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=neutral --format=esm --minify --outfile=dist/src/index.js --external:node:* --external:hono --external:graphql-yoga --external:@whatwg-node/fetch --external:onnxruntime-node",
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=neutral --format=esm --minify --outfile=dist/src/index.js --external:node:* --external:hono --external:graphql-yoga --external:@whatwg-node/fetch --external:onnxruntime-node --external:@interscript/engine-wasm/engine_bg.wasm",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint src test",
@@ -34,12 +34,15 @@
     "gen:types": "wrangler types",
     "fixtures:record": "node scripts/record-fixtures.mjs",
     "gen:models": "node scripts/gen-models.mjs && prettier --write src/generated/models.json",
-    "e2e": "node scripts/e2e.mjs"
+    "gen:isc": "node scripts/gen-isc.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "measure": "node scripts/measure-workerd.mjs"
   },
   "dependencies": {
+    "@interscript/engine-wasm": "file:vendor/interscript-engine-wasm-0.4.2.tgz",
     "graphql-yoga": "^5.0.0",
     "hono": "^4.13.7",
-    "interscript": "^5.14.0"
+    "interscript": "file:vendor/interscript-6.0.0.tgz"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
@@ -68,6 +71,7 @@
     "interscript"
   ],
   "overrides": {
+    "@interscript/engine-wasm": "file:vendor/interscript-engine-wasm-0.4.2.tgz",
     "sharp": "^0.35.4"
   }
 }

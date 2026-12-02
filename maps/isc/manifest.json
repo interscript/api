@@ -1,0 +1,2358 @@
+{
+ "format": "interscript-api-isc-assets",
+ "version": 1,
+ "maps_release": "v2.5.2",
+ "maps_commit": "126b56f5e1d4471c8785a9211af60265dee3be89",
+ "engine": "0.4.2",
+ "measured": {
+  "node": "v24.14.0",
+  "platform": "darwin arm64 23.1.0"
+ },
+ "note": "linearBytes: wasm linear memory after loading the system's closure into a fresh engine (the high-water mark the worker's memory gate admits against). loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
+ "footprint": {
+  "var-kor": {
+   "linearBytes": 4063232,
+   "maps": 1
+  },
+  "var-Cyrl": {
+   "linearBytes": 4063232,
+   "maps": 1
+  },
+  "posix": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-amh-Ethi-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-asm-Deva-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-amh-Ethi-Latn-2011": {
+   "linearBytes": 5701632,
+   "maps": 2
+  },
+  "alalc-asm-Deva-Latn-2012": {
+   "linearBytes": 4915200,
+   "maps": 2
+  },
+  "unicode": {
+   "linearBytes": 13500416,
+   "maps": 1
+  },
+  "alalc-ara-Arab-Latn-1997": {
+   "linearBytes": 9437184,
+   "maps": 1
+  },
+  "alalc-aze-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-aze-Arab-Latn-1997": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "alalc-bel-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-ben-Beng-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-ben-Beng-Latn-2017": {
+   "linearBytes": 6619136,
+   "maps": 2
+  },
+  "alalc-bul-Cyrl-Latn-1997": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "alalc-div-Thaa-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-div-Thaa-Latn-2012": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "alalc-ell-Grek-Latn-1997": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "alalc-guj-Gujr-Latn-2011": {
+   "linearBytes": 5242880,
+   "maps": 2
+  },
+  "alalc-guj-Gujr-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-fas-Arab-Latn-1997": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "alalc-hin-Deva-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-ell-Grek-Latn-2010": {
+   "linearBytes": 13565952,
+   "maps": 3
+  },
+  "alalc-kan-Kana-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-kat-Geok-Latn-1997": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "alalc-kan-Kana-Latn-2011": {
+   "linearBytes": 4915200,
+   "maps": 2
+  },
+  "alalc-hin-Deva-Latn-2011": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "alalc-kat-Geok-Latn-2011": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "alalc-kat-Geor-Latn-1997": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "alalc-kat-Geor-Latn-2011": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "alalc-mal-Mlym-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-mal-Mlym-Latn-2012": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "alalc-mar-Deva-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-mar-Deva-Latn-2011": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "alalc-mkd-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "alalc-mon-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-ori-Orya-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-mkd-Cyrl-Latn-2013": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "alalc-ori-Orya-Latn-2011": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "alalc-pli-Deva-Latn-2012": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-pan-Guru-Latn-2011": {
+   "linearBytes": 4849664,
+   "maps": 2
+  },
+  "alalc-pan-Guru-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-pra-Deva-Latn-2012": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "alalc-rus-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-rus-Cyrl-Latn-2012": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "alalc-san-Deva-Latn-2012": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-sin-Sinh-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-sin-Sinh-Latn-2011": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "alalc-srp-Cyrl-Latn-2013": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "alalc-tam-Taml-Latn-1997": {
+   "linearBytes": 4915200,
+   "maps": 2
+  },
+  "alalc-srp-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "alalc-tam-Taml-Latn-2011": {
+   "linearBytes": 4915200,
+   "maps": 3
+  },
+  "alalc-tel-Telu-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "alalc-tel-Telu-Latn-2011": {
+   "linearBytes": 4915200,
+   "maps": 2
+  },
+  "alalc-tir-Ethi-Latn-1997": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "alalc-ukr-Cyrl-Latn-2011": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "alalc-ukr-Cyrl-Latn-1997": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "alalc-tir-Ethi-Latn-2011": {
+   "linearBytes": 5439488,
+   "maps": 2
+  },
+  "apcbg-bul-Cyrl-Latn-1995": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "az-aze-Cyrl-Latn-1958": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "az-aze-Cyrl-Latn-1939": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "bas-rus-Cyrl-Latn-2017-oss": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bas-rus-Cyrl-Latn-2017-bss": {
+   "linearBytes": 5373952,
+   "maps": 3
+  },
+  "bgn-jpn-Hrkt-Latn-1962": {
+   "linearBytes": 5963776,
+   "maps": 2
+  },
+  "alalc-kor-Hang-Latn-1997": {
+   "linearBytes": 75497472,
+   "maps": 3
+  },
+  "bgna-bul-Cyrl-Latn-2006": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "bgna-bul-Cyrl-Latn-2009": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "bgnpcgn-amh-Ethi-Latn-1967": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-ara-Arab-Latn-1956": {
+   "linearBytes": 9437184,
+   "maps": 1
+  },
+  "bgnpcgn-arm-Armn-Latn-1981": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-aze-Cyrl-Latn-1993": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-bak-Cyrl-Latn-2007": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-bal-Arab-Latn-2008": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-bel-Cyrl-Latn-1979": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-bul-Cyrl-Latn-1952": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-bul-Cyrl-Latn-2013": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "bgnpcgn-che-Cyrl-Latn-2008": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-deu-Latn-Latn-2000": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "bgnpcgn-div-Thaa-Latn-1972": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "bgnpcgn-div-Thaa-Latn-1988": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "bgnpcgn-ell-Grek-Latn-1962": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-fao-Latn-Latn-1964": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "bgnpcgn-ell-Grek-Latn-1996": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "bgnpcgn-isl-Latn-Latn-1964": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "bgnpcgn-fao-Latn-Latn-1968": {
+   "linearBytes": 4259840,
+   "maps": 3
+  },
+  "bgnpcgn-fas-Arab-Latn-1956": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-isl-Latn-Latn-1968": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "bgnpcgn-kat-Geor-Latn-1981": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "bgn-kor-Hang-Latn-1943": {
+   "linearBytes": 75497472,
+   "maps": 3
+  },
+  "bgnpcgn-jpn-Hrkt-Latn-1976": {
+   "linearBytes": 5963776,
+   "maps": 2
+  },
+  "bgnpcgn-kat-Geor-Latn-2009": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "bgnpcgn-kir-Cyrl-Latn-1979": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-kaz-Cyrl-Latn-1979": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-kur-Arab-Latn-2007": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "acadsin-zho-Hani-Latn-2002": {
+   "linearBytes": 128712704,
+   "maps": 1
+  },
+  "bgnpcgn-mkd-Cyrl-Latn-1981": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "bgnpcgn-mkd-Cyrl-Latn-2013": {
+   "linearBytes": 5373952,
+   "maps": 3
+  },
+  "bgnpcgn-mon-Cyrl-Latn-1964": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-nep-Deva-Latn-2011": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-per-Arab-Latn-1958": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-prs-Arab-Latn-2007": {
+   "linearBytes": 9437184,
+   "maps": 1
+  },
+  "bgnpcgn-prs-Arab-Latn-yaghoubi": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-pus-Arab-Latn-1968": {
+   "linearBytes": 9437184,
+   "maps": 2
+  },
+  "bgnpcgn-ron-Cyrl-Latn-2002": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-kor-Hang-Latn-rok-2011": {
+   "linearBytes": 52035584,
+   "maps": 4
+  },
+  "bgnpcgn-kor-Hang-Latn-kn-1945": {
+   "linearBytes": 74907648,
+   "maps": 3
+  },
+  "bgnpcgn-rue-Cyrl-Latn-2016": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-rus-Cyrl-Latn-1947": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-srp-Cyrl-Latn-1962": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "bgnpcgn-sme-Latn-Latn-1984": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "bgnpcgn-srp-Cyrl-Latn-2005": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-tat-Cyrl-Latn-2007": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-tgk-Cyrl-Latn-1994": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgnpcgn-tuk-Cyrl-Latn-1979": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-tir-Ethi-Latn-2007": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-tuk-Cyrl-Latn-1993": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "bgnpcgn-ukr-Cyrl-Latn-1965": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-ukr-Cyrl-Latn-2019": {
+   "linearBytes": 4653056,
+   "maps": 4
+  },
+  "bgnpcgn-uzb-Cyrl-Latn-1979": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bgnpcgn-urd-Arab-Latn-2007": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "bgnpcgn-uzb-Cyrl-Latn-2000": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "bis-asm-Beng-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-ben-Beng-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-guj-Gujr-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-dev-Deva-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-kan-Kana-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-ori-Orya-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-mlm-Mlym-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-pnj-Guru-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-tel-Telu-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "bis-tml-Taml-Latn-13194-1991": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "by-bel-Cyrl-Latn-1998": {
+   "linearBytes": 4718592,
+   "maps": 4
+  },
+  "bgnpcgn-zho-Hans-Latn-1979": {
+   "linearBytes": 29818880,
+   "maps": 1
+  },
+  "by-bel-Cyrl-Latn-2007": {
+   "linearBytes": 4718592,
+   "maps": 5
+  },
+  "din-hin-Deva-Latn-33904-2018": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "din-grc-Grek-Latn-31634-2011-t1": {
+   "linearBytes": 7274496,
+   "maps": 1
+  },
+  "din-kat-Geor-Latn-32707-2010": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "din-nep-Deva-Latn-33904-2018": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "din-mar-Deva-Latn-33904-2018": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "din-pli-Deva-Latn-33904-2018": {
+   "linearBytes": 5308416,
+   "maps": 2
+  },
+  "din-pra-Deva-Latn-33904-2018": {
+   "linearBytes": 5963776,
+   "maps": 2
+  },
+  "din-tam-Taml-Latn-33903-2016": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "dos-nep-Deva-Latn-1997": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "din-san-Deva-Latn-33904-2018": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "elot-ell-Grek-Latn-743-1982-tl": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "elot-ell-Grek-Latn-743-1982-ts": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "elot-ell-Grek-Latn-743-2001-tl": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "elot-ell-Grek-Latn-743-2001-ts": {
+   "linearBytes": 6750208,
+   "maps": 3
+  },
+  "ggg-kat-Geor-Latn-2002": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "gki-bel-Cyrl-Latn-1992": {
+   "linearBytes": 5373952,
+   "maps": 4
+  },
+  "gki-bel-Cyrl-Latn-2000": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "gost-rus-Cyrl-Latn-16876-71-1983": {
+   "linearBytes": 5373952,
+   "maps": 3
+  },
+  "gost-rus-Cyrl-Latn-7.79-2000-2002": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "icao-bel-Cyrl-Latn-9303": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "icao-bul-Cyrl-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "icao-fas-Arab-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "icao-heb-Hebr-Latn-9303": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "icao-mkd-Cyrl-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "icao-rus-Cyrl-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "icao-srp-Cyrl-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "icao-ukr-Cyrl-Latn-9303": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "iso-ara-Arab-Latn-233-1984": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "iso-ara-Arab-Latn-233-2-1993": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "iso-asm-Beng-Latn-15919-2001": {
+   "linearBytes": 4718592,
+   "maps": 2
+  },
+  "iso-ben-Beng-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-ell-Grek-Latn-843-1997-t1": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "iso-ell-Grek-Latn-843-1997-t2": {
+   "linearBytes": 6619136,
+   "maps": 2
+  },
+  "iso-guj-Gujr-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-hin-Deva-Latn-15919-2001": {
+   "linearBytes": 4849664,
+   "maps": 2
+  },
+  "iso-inc-Deva-Latn-15919-2001": {
+   "linearBytes": 4849664,
+   "maps": 2
+  },
+  "iso-kan-Kana-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-jpn-Hrkt-Latn-3602-1989": {
+   "linearBytes": 5963776,
+   "maps": 2
+  },
+  "iso-kat-Geor-Latn-9984-1996": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "iso-mal-Mlym-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-mar-Deva-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "iso-nep-Deva-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "iso-ori-Orya-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-pan-Guru-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-pli-Beng-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 3
+  },
+  "iso-kor-Hang-Latn-1996-method2": {
+   "linearBytes": 52625408,
+   "maps": 3
+  },
+  "iso-kor-Hang-Latn-1996-method1": {
+   "linearBytes": 52625408,
+   "maps": 3
+  },
+  "iso-pli-Sinh-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-pli-Deva-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 2
+  },
+  "iso-pli-Thai-Latn-15919-2001": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "iso-pra-Deva-Latn-15919-2001": {
+   "linearBytes": 4849664,
+   "maps": 2
+  },
+  "iso-prs-Arab-Latn-233-3-1999": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "iso-rus-Cyrl-Latn-9-1995": {
+   "linearBytes": 4915200,
+   "maps": 1
+  },
+  "iso-san-Deva-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "bgn-kor-Kore-Latn-1943": {
+   "linearBytes": 234225664,
+   "maps": 5
+  },
+  "iso-tam-Taml-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-tel-Telu-Latn-15919-2001": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "iso-tha-Thai-Latn-11940-1998": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "masm-mon-Cyrl-Latn-5217-2012": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "masm-mon-Latn-Cyrl-5217-2012": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "mext-jpn-Hrkt-Latn-1954": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "mofa-jpn-Hrkt-Latn-1989": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "bgnpcgn-kor-Kore-Latn-rok-2011": {
+   "linearBytes": 234422272,
+   "maps": 5
+  },
+  "mv-div-Thaa-Latn-1987": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "mvd-bel-Cyrl-Latn-2008": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "mvd-bel-Cyrl-Latn-2010": {
+   "linearBytes": 5963776,
+   "maps": 2
+  },
+  "hk-yue-Hani-Latn-1888": {
+   "linearBytes": 129695744,
+   "maps": 1
+  },
+  "mvd-rus-Cyrl-Latn-2008": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "mvd-rus-Cyrl-Latn-2010": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "odni-aze-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-ara-Arab-Latn-2015": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "odni-ara-Arab-Latn-2004": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "moct-kor-Hang-Latn-2000": {
+   "linearBytes": 52035584,
+   "maps": 3
+  },
+  "odni-bel-Cyrl-Latn-2015": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "odni-bul-Cyrl-Latn-2005": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "kp-kor-Hang-Latn-2002": {
+   "linearBytes": 55443456,
+   "maps": 4
+  },
+  "odni-bul-Cyrl-Latn-2015": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "odni-che-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-fas-Arab-Latn-2004": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-hin-Deva-Latn-2004": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "odni-hin-Deva-Latn-2015": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "odni-fas-Arab-Latn-2015": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "odni-kat-Geor-Latn-2015": {
+   "linearBytes": 4259840,
+   "maps": 1
+  },
+  "odni-kaz-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-mkd-Cyrl-Latn-2005": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "odni-kir-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-mkd-Cyrl-Latn-2015": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "odni-prs-Arab-Latn-2004": {
+   "error": "ISC load error: odni-prs-Arab-Latn-2004: parse failed in  at offset 3316 (expected one of: [ ], [\\x09], [\\x0a], [\\x0b], [\\x0c], [\\x0d], '#', 'sub', 'use', '}')"
+  },
+  "odni-pus-Arab-Latn-2011": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "odni-prs-Arab-Latn-2015": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "odni-rus-Cyrl-Latn-2015": {
+   "linearBytes": 6619136,
+   "maps": 2
+  },
+  "odni-srp-Cyrl-Latn-2005": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "odni-srp-Cyrl-Latn-2015": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "odni-tat-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-tgk-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-tuk-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-uig-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-ukr-Cyrl-Latn-2015": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "odni-urd-Arab-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "odni-uzb-Cyrl-Latn-2015": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "sasm-mon-Mong-Latn-general-1978": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "sasm-mon-Mong-Latn-phonetic-1978": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "ses-ara-Arab-Latn-1930": {
+   "linearBytes": 7340032,
+   "maps": 2
+  },
+  "stategeocadastre-ukr-Cyrl-Latn-1993": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "ua-ukr-Cyrl-Latn-1996": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "ua-ukr-Cyrl-Latn-2007": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "ua-ukr-Cyrl-Latn-2010": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "un-amh-Ethi-Latn-2016": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "un-ara-Arab-Latn-1971": {
+   "linearBytes": 7995392,
+   "maps": 2
+  },
+  "un-ara-Arab-Latn-1972": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "odni-kor-Hang-Latn-2015": {
+   "linearBytes": 55246848,
+   "maps": 4
+  },
+  "un-ara-Arab-Latn-2017": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "un-asm-Beng-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-bel-Cyrl-Latn-2007": {
+   "linearBytes": 4718592,
+   "maps": 6
+  },
+  "un-ben-Beng-Latn-2016": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "un-bul-Cyrl-Latn-1977": {
+   "linearBytes": 5373952,
+   "maps": 3
+  },
+  "un-ell-Grek-Latn-1987-phonetic": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "un-ell-Grek-Latn-1987-tl": {
+   "linearBytes": 6619136,
+   "maps": 2
+  },
+  "un-ell-Grek-Latn-1987-ts": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "un-guj-Gujr-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-kan-Kana-Latn-2016": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-hin-Deva-Latn-2016": {
+   "linearBytes": 5636096,
+   "maps": 1
+  },
+  "un-mal-Mlym-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-mkd-Cyrl-Latn-1977": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "un-mar-Deva-Latn-2016": {
+   "linearBytes": 5636096,
+   "maps": 2
+  },
+  "un-mon-Mong-Latn-general-2013": {
+   "linearBytes": 6750208,
+   "maps": 2
+  },
+  "un-nep-Deva-Latn-1972": {
+   "linearBytes": 5636096,
+   "maps": 1
+  },
+  "un-nep-Deva-Latn-2013": {
+   "linearBytes": 5636096,
+   "maps": 2
+  },
+  "un-mon-Mong-Latn-phonetic-2013": {
+   "linearBytes": 8126464,
+   "maps": 3
+  },
+  "un-ori-Orya-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-rus-Cyrl-Latn-1987": {
+   "linearBytes": 4718592,
+   "maps": 4
+  },
+  "un-prs-Arab-Latn-1967": {
+   "linearBytes": 5636096,
+   "maps": 1
+  },
+  "un-sin-Sinh-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-pan-Guru-Latn-1972": {
+   "linearBytes": 6750208,
+   "maps": 1
+  },
+  "un-srp-Cyrl-Latn-1997": {
+   "linearBytes": 4259840,
+   "maps": 2
+  },
+  "un-tam-Taml-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-tel-Telu-Latn-1972": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "un-ukr-Cyrl-Latn-1998": {
+   "linearBytes": 5373952,
+   "maps": 4
+  },
+  "un-ukr-Cyrl-Latn-2012": {
+   "linearBytes": 4653056,
+   "maps": 3
+  },
+  "var-amh-Ethi-Latn-eae-2003": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "un-urd-Arab-Latn-1972": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "var-ara-Arab-Arab-rababa": {
+   "error": "ISC load error: var-ara-Arab-Arab-rababa: unsupported: funcall \"rababa\" (rababa/secryst need external ML engines; not in slice 1)"
+  },
+  "var-hin-Deva-Latn-hunterian-1872": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "var-jpn-Hrkt-Latn-hepburn-1886": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "lshk-yue-Hani-Latn-jyutping-1993": {
+   "linearBytes": 152043520,
+   "maps": 1
+  },
+  "var-jpn-Hrkt-Latn-hepburn-1954": {
+   "linearBytes": 5963776,
+   "maps": 1
+  },
+  "var-gez-Ethi-Latn-eae-2003": {
+   "linearBytes": 5636096,
+   "maps": 2
+  },
+  "var-mar-Deva-Latn-hunterian-1872": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "var-mon-Mong-Latn-1930": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "sac-zho-Hans-Latn-1979": {
+   "linearBytes": 104792064,
+   "maps": 1
+  },
+  "var-mon-Mong-Latn-lessing": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "var-mon-Mong-Latn-vpmc": {
+   "linearBytes": 5373952,
+   "maps": 1
+  },
+  "var-pra-Deva-Latn-iast-1912": {
+   "linearBytes": 4653056,
+   "maps": 2
+  },
+  "var-san-Deva-Latn-iast-1912": {
+   "linearBytes": 4653056,
+   "maps": 1
+  },
+  "var-kor-Hang-Hang-jamo": {
+   "linearBytes": 52690944,
+   "maps": 1
+  },
+  "var-kor-Hang-Latn-mr-1939": {
+   "linearBytes": 75497472,
+   "maps": 2
+  },
+  "var-zho-Hani-Latn-wd-1979": {
+   "linearBytes": 133955584,
+   "maps": 1
+  },
+  "var-kor-Kore-Hang-2013": {
+   "linearBytes": 240910336,
+   "maps": 1
+  },
+  "var-kor-Kore-Latn-mr-1939": {
+   "linearBytes": 234225664,
+   "maps": 4
+  }
+ },
+ "files": {
+  "posix.isc": {
+   "bytes": 7017,
+   "sha256": "54e8b8e026cad59dac0087baa9439caa9ab9ea82df6d2b21f2d04c0ef40c6b2f"
+  },
+  "unicode.isc": {
+   "bytes": 72717,
+   "sha256": "40e5f35024b288cbe647b43e65e22f44a5b60860cb2729bc50c7e178f110c0ea"
+  },
+  "var-Cyrl.isc": {
+   "bytes": 233,
+   "sha256": "973c5dcf9a0a00d611c44db7164380931204a5a799cead3a7a1c98abb87fee31"
+  },
+  "var-kor.isc": {
+   "bytes": 491,
+   "sha256": "c357411c34ccba37c3f7467f277d5b89a4408c2dd2cc262ea065456a08c54bcc"
+  },
+  "acadsin-zho-Hani-Latn-2002.isc": {
+   "bytes": 748362,
+   "sha256": "bbc120a605c37f40819d95c97b52e62dddfa1d9ffa91b159e91529d5f6f8a8e8"
+  },
+  "alalc-amh-Ethi-Latn-1997.isc": {
+   "bytes": 12338,
+   "sha256": "25fd397111cbad248e475207c3750e3de6e7faea1d5bfcffe72226d1b737b991"
+  },
+  "alalc-amh-Ethi-Latn-2011.isc": {
+   "bytes": 5143,
+   "sha256": "7105c72d0e282d5f8cb5615a84e6e4b282484979100fc75b3f53223e3bed92f0"
+  },
+  "alalc-ara-Arab-Latn-1997.isc": {
+   "bytes": 39006,
+   "sha256": "c457a00a27b2281876a05eaac25877750353ef2663ee7214d368f270ee3183dc"
+  },
+  "alalc-asm-Deva-Latn-1997.isc": {
+   "bytes": 7403,
+   "sha256": "ec41dcdf138f28a08115da15c18e9ce2ae6bc3ec8533631986ed8e8cbd0865d2"
+  },
+  "alalc-asm-Deva-Latn-2012.isc": {
+   "bytes": 4484,
+   "sha256": "a90c85ee9c91f96c901048c53ccc52d1eacb6ce221c0137b9a3e3047693e0ce6"
+  },
+  "alalc-aze-Arab-Latn-1997.isc": {
+   "bytes": 13079,
+   "sha256": "455c34990d9fc7db149d286954f38e68f1d353f8dace2036a9f30ffdc7ede319"
+  },
+  "alalc-aze-Cyrl-Latn-1997.isc": {
+   "bytes": 4472,
+   "sha256": "45ac83f77d3f3da2e558a07c10bf631c93151b4d4578a1ac66c3000c99c23fcd"
+  },
+  "alalc-bel-Cyrl-Latn-1997.isc": {
+   "bytes": 3217,
+   "sha256": "dfddded446cee81c1fc93525c121e13781e0fe1c996254d865753cd15a31ab2a"
+  },
+  "alalc-ben-Beng-Latn-1997.isc": {
+   "bytes": 11413,
+   "sha256": "300aa7f254cd38f07a7989b33075ff74a9e5c1b716abb03803887c751db85a32"
+  },
+  "alalc-ben-Beng-Latn-2017.isc": {
+   "bytes": 3066,
+   "sha256": "3669d14ec75774e7469bbdd601c25a21abe56f9ed760d7bc6b49ab2ec8349fd4"
+  },
+  "alalc-bul-Cyrl-Latn-1997.isc": {
+   "bytes": 2857,
+   "sha256": "9c17597b42437797a1c4c0ce64492a73e2c008d90b8a62477b61ba5d0397520d"
+  },
+  "alalc-div-Thaa-Latn-1997.isc": {
+   "bytes": 6072,
+   "sha256": "b65c5533baea84db7880655dd9441f4a3191d9d6aa64768e4a88057366e97518"
+  },
+  "alalc-div-Thaa-Latn-2012.isc": {
+   "bytes": 2426,
+   "sha256": "6891282b263f0902c0da90b2a853d2905aac17d7e0927a93d390547952068a68"
+  },
+  "alalc-ell-Grek-Latn-1997.isc": {
+   "bytes": 14517,
+   "sha256": "6a49b8dd7c0f71249d62ee62ece3a254a2dc5573f004adac09727d60f5fe6fa0"
+  },
+  "alalc-ell-Grek-Latn-2010.isc": {
+   "bytes": 14834,
+   "sha256": "34557a1c201feddce600955c4b86b0e3617f6d9b700cd5456b723b7722146207"
+  },
+  "alalc-fas-Arab-Latn-1997.isc": {
+   "bytes": 13389,
+   "sha256": "074806e54fe0bc7bd9ba6ea2d508432ad1e787ad030cf4f55cef460959ad3797"
+  },
+  "alalc-guj-Gujr-Latn-1997.isc": {
+   "bytes": 9930,
+   "sha256": "05d31ff2c8300b1922ff71433be4577a95225469dd02a4ba48f6e702a17f54f4"
+  },
+  "alalc-guj-Gujr-Latn-2011.isc": {
+   "bytes": 5692,
+   "sha256": "4d523da855e0f4de8e9f278362be68d157c878baacf4ead7e213d19bac5f9c0f"
+  },
+  "alalc-hin-Deva-Latn-1997.isc": {
+   "bytes": 10241,
+   "sha256": "0d8d37a0e304536c2282e0e865b842f127fe64bfcf9ede05df8a84faffc08d25"
+  },
+  "alalc-hin-Deva-Latn-2011.isc": {
+   "bytes": 4792,
+   "sha256": "106ec8c90d8679bcf67d9e9681f272211693f71ab543720d6ba5046acbf67dd2"
+  },
+  "alalc-kan-Kana-Latn-1997.isc": {
+   "bytes": 8496,
+   "sha256": "d95b4978cad0142b4b31119669fd587382ace543e6f3b99bfed6af636d7d3dfd"
+  },
+  "alalc-kan-Kana-Latn-2011.isc": {
+   "bytes": 4059,
+   "sha256": "8ed984c7f6fb7d8518ebcec35f4bbf7964ea38ade3cd518529729a07d8d3b77b"
+  },
+  "alalc-kat-Geok-Latn-1997.isc": {
+   "bytes": 2291,
+   "sha256": "fb037167ab29e2e2f06235988d6c3ceaa2c7dd4a7d36710d31dee6995a5a3d5f"
+  },
+  "alalc-kat-Geok-Latn-2011.isc": {
+   "bytes": 702,
+   "sha256": "130de1beb708cb3244672960a5e75626ca680612f2bd4d2551e1a9e2cc2370d0"
+  },
+  "alalc-kat-Geor-Latn-1997.isc": {
+   "bytes": 2589,
+   "sha256": "993634f830286ddc05d16e957d9d96bffe8fe646f3019716a9ba748c4e22eb8a"
+  },
+  "alalc-kat-Geor-Latn-2011.isc": {
+   "bytes": 1744,
+   "sha256": "08749b3bb1fcb045d8fd13db78bdce808cf4362ebf947289eb6c9fee4f236552"
+  },
+  "alalc-kor-Hang-Latn-1997.isc": {
+   "bytes": 2070,
+   "sha256": "d04c9a35587b1ea6a94c08afac362a46288b32461f1da917095d89908de8c513"
+  },
+  "alalc-mal-Mlym-Latn-1997.isc": {
+   "bytes": 10037,
+   "sha256": "4bbef6f84027cd6b1e2fff5a952bff9d96094c08c9adcc5863bf26561a92ddb7"
+  },
+  "alalc-mal-Mlym-Latn-2012.isc": {
+   "bytes": 5005,
+   "sha256": "d726bf41587f7da39b0aecda7e3a6310981428a17919519fa76cfa168f273b2a"
+  },
+  "alalc-mar-Deva-Latn-1997.isc": {
+   "bytes": 6561,
+   "sha256": "ce128d46baa42721efe6d8b46e656ab2c60e88d0126ae69b4432fc37057df44c"
+  },
+  "alalc-mar-Deva-Latn-2011.isc": {
+   "bytes": 1779,
+   "sha256": "cdc6169132a8019616c7f265cf4437f46a0669b9c3d987a6f0afd590b88ac4da"
+  },
+  "alalc-mkd-Cyrl-Latn-1997.isc": {
+   "bytes": 3118,
+   "sha256": "740921d447d288aa67ae88b633e1ae3a18b4b6b0a043e38978d8a46ce948f796"
+  },
+  "alalc-mkd-Cyrl-Latn-2013.isc": {
+   "bytes": 2732,
+   "sha256": "4171495819e611844bf944386ae43dc668919d4b29b793707eb41584580fdec6"
+  },
+  "alalc-mon-Cyrl-Latn-1997.isc": {
+   "bytes": 4780,
+   "sha256": "35fa9daf56ad2b13a4bd2a9508a4615fc59cb30e5c76871d29766df00cdf2093"
+  },
+  "alalc-ori-Orya-Latn-1997.isc": {
+   "bytes": 9396,
+   "sha256": "39b617c92cb52cefd438fc67ebc9dcba39a7335742155d4f46ca23e86bfaf4b3"
+  },
+  "alalc-ori-Orya-Latn-2011.isc": {
+   "bytes": 5346,
+   "sha256": "7d207eb35d0005bcba1890d5ef1aacf54c59b7e28d7f5c79ff0894d1425780c0"
+  },
+  "alalc-pan-Guru-Latn-1997.isc": {
+   "bytes": 7486,
+   "sha256": "5fca89d36ffc660984b101751cb5776c3774107e841d063297f60b3cefb41f4f"
+  },
+  "alalc-pan-Guru-Latn-2011.isc": {
+   "bytes": 4153,
+   "sha256": "8625888644a20aa427a0110e8a8614c3b183ddd9d3b94e6cb6dbe38b756c2449"
+  },
+  "alalc-pli-Deva-Latn-2012.isc": {
+   "bytes": 5678,
+   "sha256": "cc6ee8429b121e5baaee48e26b3e6b2334e761ac3f120a03363b1f1224849df8"
+  },
+  "alalc-pra-Deva-Latn-2012.isc": {
+   "bytes": 1776,
+   "sha256": "774696dd41d928b92d772253045c8fab0620586345fae4589d9fd5919eafc12e"
+  },
+  "alalc-rus-Cyrl-Latn-1997.isc": {
+   "bytes": 4647,
+   "sha256": "f9e82bb4bd061bd35bad86f5605f68dbff808762d41cf6fea57177b60b2a82e8"
+  },
+  "alalc-rus-Cyrl-Latn-2012.isc": {
+   "bytes": 3561,
+   "sha256": "6a7d4dfcdc006b8e132314e1ff1bdb5cbfa8a5a64a3bf32ea942efc6997b4b2c"
+  },
+  "alalc-san-Deva-Latn-2012.isc": {
+   "bytes": 7448,
+   "sha256": "cf58a1152231011e0abffe0fc02c89fe0e3e4db9924f4fb70017a69a2674cc0b"
+  },
+  "alalc-sin-Sinh-Latn-1997.isc": {
+   "bytes": 9349,
+   "sha256": "a136f337a7042b89920ae78e775fe2acce32c57c93eb4345334886c28f095909"
+  },
+  "alalc-sin-Sinh-Latn-2011.isc": {
+   "bytes": 4862,
+   "sha256": "82c8dd09228ab6c9355ca29df24a5982df2727fe2018bf5ebe8a4f877605527c"
+  },
+  "alalc-srp-Cyrl-Latn-1997.isc": {
+   "bytes": 3117,
+   "sha256": "cb74d5434f2620eaafd1fdd0808c9a9158c2aaac4b3d001441254b83b85b69e4"
+  },
+  "alalc-srp-Cyrl-Latn-2013.isc": {
+   "bytes": 2691,
+   "sha256": "d0fc626ff99001e495f6274929c098e2dba0d3f9a364cbe605cf407606cf5607"
+  },
+  "alalc-tam-Taml-Latn-1997.isc": {
+   "bytes": 3985,
+   "sha256": "e8cf637036a3e3ea45fcc075a77e83a458b2d3a3fd838a1fe1718fc760b3d83c"
+  },
+  "alalc-tam-Taml-Latn-2011.isc": {
+   "bytes": 4421,
+   "sha256": "aedbcf71300cc20008adaadb4d1d6e2c318ea16e3004fb86334e872b46259bea"
+  },
+  "alalc-tel-Telu-Latn-1997.isc": {
+   "bytes": 8106,
+   "sha256": "3dcecb9e6277c85f7c06075f91e5211d944b13acd079a96f75990d61f4d61d59"
+  },
+  "alalc-tel-Telu-Latn-2011.isc": {
+   "bytes": 2988,
+   "sha256": "26ebb9334368604ff1eb9e65799f07f3616fc6d44db5fcb3da7726ccef986d0a"
+  },
+  "alalc-tir-Ethi-Latn-1997.isc": {
+   "bytes": 12348,
+   "sha256": "41b687cf77df4960ea538c86e87494136e1b782fff62296cb71d42ff19d1bb9c"
+  },
+  "alalc-tir-Ethi-Latn-2011.isc": {
+   "bytes": 5032,
+   "sha256": "84ba990a1842b52663fb1c30502f9f05daab344901bbb10904be44d55bdf110f"
+  },
+  "alalc-ukr-Cyrl-Latn-1997.isc": {
+   "bytes": 3310,
+   "sha256": "f0c214a8f9795ffe7a55ee14a1e11cd9259dd6d8f928461862b5d746fdf3d277"
+  },
+  "alalc-ukr-Cyrl-Latn-2011.isc": {
+   "bytes": 1107,
+   "sha256": "2a011e52554fa67f589b194eee89b281c6df01917eadfb8e5bc15dece47bbe51"
+  },
+  "apcbg-bul-Cyrl-Latn-1995.isc": {
+   "bytes": 8032,
+   "sha256": "cb5f71e6593eeb3ef3f620ab3bb0630cfbf111d9d8efe4818e686ac234802a50"
+  },
+  "az-aze-Cyrl-Latn-1939.isc": {
+   "bytes": 2551,
+   "sha256": "58e67addc51986780b3f903e3ffbbdc0e1aa53cef7d176c2f3f0732630055dbc"
+  },
+  "az-aze-Cyrl-Latn-1958.isc": {
+   "bytes": 1696,
+   "sha256": "25ac3314af3b0f24fd07eb9f21dba841009c7bb34ec9ef47ed2566915bb1d82d"
+  },
+  "bas-rus-Cyrl-Latn-2017-bss.isc": {
+   "bytes": 7662,
+   "sha256": "ea9ceb7a6abce27d73e3e3fe778b0f1f102e07262198de560fa073150b419174"
+  },
+  "bas-rus-Cyrl-Latn-2017-oss.isc": {
+   "bytes": 7730,
+   "sha256": "f723b433400c551ecd5834aed25c3cc5406427ecef9aaff9f6daee85fc33a33d"
+  },
+  "bgn-jpn-Hrkt-Latn-1962.isc": {
+   "bytes": 8344,
+   "sha256": "7dc03f48962de2e0b10d28cd7fa3f4ddcb667f5447dbef0f75a219993dd4d49a"
+  },
+  "bgn-kor-Hang-Latn-1943.isc": {
+   "bytes": 571,
+   "sha256": "317cdeeae539fb64ceffd01ef9c9a3d25d4fb47300b5f49e4ee5fa9967a535b0"
+  },
+  "bgn-kor-Kore-Latn-1943.isc": {
+   "bytes": 647,
+   "sha256": "0289b7b12002e19154619d459b7e64dda676a35276816ed5d16ceca2f270e642"
+  },
+  "bgna-bul-Cyrl-Latn-2006.isc": {
+   "bytes": 6076,
+   "sha256": "57f796d3b6829d2116f6014aa5acd765ba344347bed956891ce3ff3fc68b2905"
+  },
+  "bgna-bul-Cyrl-Latn-2009.isc": {
+   "bytes": 6026,
+   "sha256": "5e87333f8bd61043e5a08c618e9576f38f7b2d04cd4f43bf1381e036e724c86f"
+  },
+  "bgnpcgn-amh-Ethi-Latn-1967.isc": {
+   "bytes": 13842,
+   "sha256": "4d72175c263ee75891d9031694221c1cee395317d7c1b512d1bebe908b2f21c2"
+  },
+  "bgnpcgn-ara-Arab-Latn-1956.isc": {
+   "bytes": 25784,
+   "sha256": "58c1eed74dfab0d3500bc5d0701999016ef54cf9d8a86a503f99bb774a59703e"
+  },
+  "bgnpcgn-arm-Armn-Latn-1981.isc": {
+   "bytes": 4254,
+   "sha256": "4378ef457fffc1f3cb8c6545c5c24c10f24d067358b931f83c4ba1f76b01f49f"
+  },
+  "bgnpcgn-aze-Cyrl-Latn-1993.isc": {
+   "bytes": 3992,
+   "sha256": "6e97b477427af03b7f9d6572293a1116367b764d85dc6bf4d4e1ddea2cd83c63"
+  },
+  "bgnpcgn-bak-Cyrl-Latn-2007.isc": {
+   "bytes": 5082,
+   "sha256": "79edc5bc601c975a3f89ae7ea2eaff40d702b92a492dc9a5ab6cbec72567ce3e"
+  },
+  "bgnpcgn-bal-Arab-Latn-2008.isc": {
+   "bytes": 9224,
+   "sha256": "a9fbe421e8dd261de454fa9fb075105bf4ccc0462d5dcd3aeb0d1368ddeeae2b"
+  },
+  "bgnpcgn-bel-Cyrl-Latn-1979.isc": {
+   "bytes": 5949,
+   "sha256": "10448cd7fc187ad2c74697be26b32998d586e854456da0d46cc8614a1aee66da"
+  },
+  "bgnpcgn-bul-Cyrl-Latn-1952.isc": {
+   "bytes": 5188,
+   "sha256": "a7ccfde119cef75ec19c632ebaf4bfe74bd9fea459665fca724c245f2363e3a4"
+  },
+  "bgnpcgn-bul-Cyrl-Latn-2013.isc": {
+   "bytes": 1473,
+   "sha256": "867ffc8aacbaa27742d6b3a7a40cf4c5fcdd26bd146572be72a1a5b1cfaea102"
+  },
+  "bgnpcgn-che-Cyrl-Latn-2008.isc": {
+   "bytes": 5513,
+   "sha256": "1bb0197aacd3e76149a6d36462125db63bc4e93b275106f9d814974b62318e30"
+  },
+  "bgnpcgn-deu-Latn-Latn-2000.isc": {
+   "bytes": 2137,
+   "sha256": "712549acdac811fca7326e06ebe944b0b71568fc67d62c564a5d7d093ca3296c"
+  },
+  "bgnpcgn-div-Thaa-Latn-1972.isc": {
+   "bytes": 2710,
+   "sha256": "95f144ee8ee1ce6a6fe361704c2d501f0d9b561b194a1eeded4520131acd1c97"
+  },
+  "bgnpcgn-div-Thaa-Latn-1988.isc": {
+   "bytes": 3213,
+   "sha256": "3a32338a76320e14e4071a36a34752e69e012b68aa3c60f2c4f913e74a0fd0dd"
+  },
+  "bgnpcgn-ell-Grek-Latn-1962.isc": {
+   "bytes": 19156,
+   "sha256": "ac19c93da41ce5623f66b7f1a6c3519b46fb8965b1450f9cad314b048da72fc3"
+  },
+  "bgnpcgn-ell-Grek-Latn-1996.isc": {
+   "bytes": 11279,
+   "sha256": "2886df861094a83f905770c0f82bb03c37131cd18de60f691a3d0f253d5d8cc9"
+  },
+  "bgnpcgn-fao-Latn-Latn-1964.isc": {
+   "bytes": 1150,
+   "sha256": "20dede6c8f6b69ed2516220af433b1395e834b5fe746056b8949d14ecf9d5d76"
+  },
+  "bgnpcgn-fao-Latn-Latn-1968.isc": {
+   "bytes": 832,
+   "sha256": "2fc55c41b0255eba59d936905f43ecc7f9dfe1b297440be910b833104e91ef43"
+  },
+  "bgnpcgn-fas-Arab-Latn-1956.isc": {
+   "bytes": 8218,
+   "sha256": "6c5d69a4001d9937523d462c92557ce675cfdfe7bbe39dfeaf071207cc703543"
+  },
+  "bgnpcgn-isl-Latn-Latn-1964.isc": {
+   "bytes": 1456,
+   "sha256": "ece41c82d6f92af3051060f16df5a4aa0c66a0fa83a5379f32e23d56b1fdfe8c"
+  },
+  "bgnpcgn-isl-Latn-Latn-1968.isc": {
+   "bytes": 1057,
+   "sha256": "fe4f6f27409f04db436cfd06a0c985a404cf0de6a3b89de8add3977101b8e0e0"
+  },
+  "bgnpcgn-jpn-Hrkt-Latn-1976.isc": {
+   "bytes": 5453,
+   "sha256": "586b4c17f16b500d4377e0affdb1d0fcbd75967b18b5ac42f61c7f4ed7cd322d"
+  },
+  "bgnpcgn-kat-Geor-Latn-1981.isc": {
+   "bytes": 2933,
+   "sha256": "8f026ec57994f13f84430ca6263f14d1f99288d84f914c89dab295fa5cc53c2b"
+  },
+  "bgnpcgn-kat-Geor-Latn-2009.isc": {
+   "bytes": 1591,
+   "sha256": "5d5330b9109581e16de8f31e718122d7e2f41359f3d26239d22bfb1934d6f730"
+  },
+  "bgnpcgn-kaz-Cyrl-Latn-1979.isc": {
+   "bytes": 7414,
+   "sha256": "658e4ebcd5007105ac5f4bf60742f1c7b8adafa00775ab5137597e6c33079d72"
+  },
+  "bgnpcgn-kir-Cyrl-Latn-1979.isc": {
+   "bytes": 5764,
+   "sha256": "ecb732253be551bfa0e0409a794393c3e214b24d633aa5fba8c3f32f0f4eab4f"
+  },
+  "bgnpcgn-kor-Hang-Latn-kn-1945.isc": {
+   "bytes": 6829,
+   "sha256": "7e2b76f00c04f359ede1964b32ffa521a107831216c97121d31193db2f32ff6b"
+  },
+  "bgnpcgn-kor-Hang-Latn-rok-2011.isc": {
+   "bytes": 1092,
+   "sha256": "d3f6bb67e618f1129fcb67db0be068a4b1dab7e30ab83bc8d89bade8c8b184e5"
+  },
+  "bgnpcgn-kor-Kore-Latn-rok-2011.isc": {
+   "bytes": 1353,
+   "sha256": "e084ed0161271524e5ef7e1713eb67c68eec564ba6b4bd0156b1504aae117c86"
+  },
+  "bgnpcgn-kur-Arab-Latn-2007.isc": {
+   "bytes": 9971,
+   "sha256": "90c7160ee84b8499fcf03ec889298ffe64900c35ca8ed28e8014ba53b7e5aa96"
+  },
+  "bgnpcgn-mkd-Cyrl-Latn-1981.isc": {
+   "bytes": 3479,
+   "sha256": "5a64094163826907024b23d415e2343f6544f8ef83c75b7c6d8310df2aeb0638"
+  },
+  "bgnpcgn-mkd-Cyrl-Latn-2013.isc": {
+   "bytes": 6619,
+   "sha256": "c86213644b541336c89422d2834ef0bf8ad64fec7888eb005839e5148ac9a7c5"
+  },
+  "bgnpcgn-mon-Cyrl-Latn-1964.isc": {
+   "bytes": 5341,
+   "sha256": "6c6379c68ad04ca97e801f3e3d3543928da006e59741b3bf0503a2128f4bd9de"
+  },
+  "bgnpcgn-nep-Deva-Latn-2011.isc": {
+   "bytes": 8869,
+   "sha256": "284b5194008b36f28ac44aa5e95132c3f15227f9c2589d9d9781756d80328292"
+  },
+  "bgnpcgn-per-Arab-Latn-1958.isc": {
+   "bytes": 12999,
+   "sha256": "383d4ba7fe2b243ec74337b137e20a9793733845899ae9d91f9cac43b422a240"
+  },
+  "bgnpcgn-prs-Arab-Latn-2007.isc": {
+   "bytes": 24337,
+   "sha256": "fca5ea0b63d4c479a7d2d503f80373044ece19343cc52df902cc975b3aed5693"
+  },
+  "bgnpcgn-prs-Arab-Latn-yaghoubi.isc": {
+   "bytes": 20205,
+   "sha256": "3980ed2c56b9ccb75ffc3c0cfff89c32dffe0680317ccfe648c8aa87dc08b1db"
+  },
+  "bgnpcgn-pus-Arab-Latn-1968.isc": {
+   "bytes": 12617,
+   "sha256": "c7b7f4421e0aa229aff8c13190d0f37f9c83adb337c170fa52418ba27f812c28"
+  },
+  "bgnpcgn-ron-Cyrl-Latn-2002.isc": {
+   "bytes": 5840,
+   "sha256": "72923868f65d14ef194c08e4ff705a0335cdcbeb82c43a4ef731781f78f7d1f3"
+  },
+  "bgnpcgn-rue-Cyrl-Latn-2016.isc": {
+   "bytes": 5941,
+   "sha256": "e3c7a84d4ec82c8029cc0d6623e55d1c59f8614406dfa9528263c9c4e18f752c"
+  },
+  "bgnpcgn-rus-Cyrl-Latn-1947.isc": {
+   "bytes": 15823,
+   "sha256": "0f75572bd64087e5812ed19e027abbab8d4f1479bd293a67c9b5b8a7df6817c5"
+  },
+  "bgnpcgn-sme-Latn-Latn-1984.isc": {
+   "bytes": 1534,
+   "sha256": "8a8edee8d0835cef09cf24c661c4f226c0c52437c0d09b6e0f28c59a47033d38"
+  },
+  "bgnpcgn-srp-Cyrl-Latn-1962.isc": {
+   "bytes": 1900,
+   "sha256": "5225a8ff5fd9ab5848044b08302c0005189ef4584816012710660d1a169ebfcd"
+  },
+  "bgnpcgn-srp-Cyrl-Latn-2005.isc": {
+   "bytes": 4317,
+   "sha256": "6e68f7f0da0f4f3ff73fd210bdc9008f53daa99f4bb8f1910358a207837d7935"
+  },
+  "bgnpcgn-tat-Cyrl-Latn-2007.isc": {
+   "bytes": 7645,
+   "sha256": "3cdb7ff3796a1427ffcc8c1339928f274190ac12df1d18236f1a4f42fa1d5056"
+  },
+  "bgnpcgn-tgk-Cyrl-Latn-1994.isc": {
+   "bytes": 6625,
+   "sha256": "ef4ecf6aa4e65d676e56f2e870c937369b5841f1727dc7a4c7d9465e2acc8e01"
+  },
+  "bgnpcgn-tir-Ethi-Latn-2007.isc": {
+   "bytes": 17708,
+   "sha256": "5b6a1d6d98cdca7f7f61b673a033e39ebaa8979f3bf7549d0a9b8e3be2f627e2"
+  },
+  "bgnpcgn-tuk-Cyrl-Latn-1979.isc": {
+   "bytes": 3325,
+   "sha256": "440c950a708cb9298e08f740107f2a4aba77e57df5fd7186ae94fb5a66719ddf"
+  },
+  "bgnpcgn-tuk-Cyrl-Latn-1993.isc": {
+   "bytes": 3997,
+   "sha256": "e655cd723d6907b2f7910dfdd313a3650a4c64e8ad473227ecebe67ae36fed85"
+  },
+  "bgnpcgn-ukr-Cyrl-Latn-1965.isc": {
+   "bytes": 4339,
+   "sha256": "117619c1266e478a10627b8ff677270cbaba7275c4547d8b776926fb06a727d8"
+  },
+  "bgnpcgn-ukr-Cyrl-Latn-2019.isc": {
+   "bytes": 3393,
+   "sha256": "2dac5b76ddf0ccd38137131a02fe789eab03e22c925ab8d2839807542b317872"
+  },
+  "bgnpcgn-urd-Arab-Latn-2007.isc": {
+   "bytes": 14290,
+   "sha256": "b9bd95b9b4599e6d00f96683be24a6794a8dc090b5f2e039d7a0976dfb9d1645"
+  },
+  "bgnpcgn-uzb-Cyrl-Latn-1979.isc": {
+   "bytes": 5849,
+   "sha256": "5be254b38986059073de402b478c4db23c143b1a7bd4a8ef7cb982de13b1ca94"
+  },
+  "bgnpcgn-uzb-Cyrl-Latn-2000.isc": {
+   "bytes": 3369,
+   "sha256": "87e61df576159276d0cbb9f8cd8e8752110e2c94ba2484f6553d23b1deb7a401"
+  },
+  "bgnpcgn-zho-Hans-Latn-1979.isc": {
+   "bytes": 150613,
+   "sha256": "d85014eda94a6fb927f24d1c9ea84a6ea011e78cf2a862fc0e473a8a1b0d5739"
+  },
+  "bis-asm-Beng-Latn-13194-1991.isc": {
+   "bytes": 4219,
+   "sha256": "5238444a0994de43f57bf6ac3189aa0bc3de52234c4727ac52d5774e4db03f45"
+  },
+  "bis-ben-Beng-Latn-13194-1991.isc": {
+   "bytes": 5273,
+   "sha256": "ac2b3de26535bcec8697de431eb0357da6c558d7f6c865744bf3383abea9a367"
+  },
+  "bis-dev-Deva-Latn-13194-1991.isc": {
+   "bytes": 5015,
+   "sha256": "9f29dfe8193008ef059c91b9f55455e26833feebc92cd9279925720d35face85"
+  },
+  "bis-guj-Gujr-Latn-13194-1991.isc": {
+   "bytes": 6493,
+   "sha256": "bda7a994bd311aca28acff18487261de81774e3c01a1e9524cfeba0372d0451d"
+  },
+  "bis-kan-Kana-Latn-13194-1991.isc": {
+   "bytes": 4856,
+   "sha256": "7709a61a0dac6781ab89688a500dc0c2513853d04183d0eb7adb2b1bed2b5f8c"
+  },
+  "bis-mlm-Mlym-Latn-13194-1991.isc": {
+   "bytes": 6011,
+   "sha256": "1702a479c3d80cea3bc694c2fe7fad86669d78e632ac18ee2885c502a19e6c06"
+  },
+  "bis-ori-Orya-Latn-13194-1991.isc": {
+   "bytes": 5589,
+   "sha256": "285e9a64b134b86dd350ca0bc19a4e5dc7d3dfb6761dbdd5f0cbb601e4e0a752"
+  },
+  "bis-pnj-Guru-Latn-13194-1991.isc": {
+   "bytes": 5955,
+   "sha256": "05253f097bbaaec47c3bfd8e1bf6a1e108577c93ed22da9d4aa95c7141669a26"
+  },
+  "bis-tel-Telu-Latn-13194-1991.isc": {
+   "bytes": 5957,
+   "sha256": "a5485e74990342e7c5b0a5f5287cc0e8e808861edb915fb75acd7c3c950557e0"
+  },
+  "bis-tml-Taml-Latn-13194-1991.isc": {
+   "bytes": 5348,
+   "sha256": "cab7be738480e8f038c2a2d77bac80da6da137b11a745965ed1683104a1de4d7"
+  },
+  "by-bel-Cyrl-Latn-1998.isc": {
+   "bytes": 4017,
+   "sha256": "7c50c4a1aab7aeb517abb55ed7d5a6a62816055cceaf51d333baaf5c3c58e361"
+  },
+  "by-bel-Cyrl-Latn-2007.isc": {
+   "bytes": 2808,
+   "sha256": "eb12c4410a44aa7e13bde664487db544fe018f0b09a174adc6df82b4f99dbc08"
+  },
+  "din-grc-Grek-Latn-31634-2011-t1.isc": {
+   "bytes": 23616,
+   "sha256": "eaad37886c3605e2702c641da650c2c070da0f1fd2dc29eb3f5b445bfaaaa0db"
+  },
+  "din-hin-Deva-Latn-33904-2018.isc": {
+   "bytes": 4176,
+   "sha256": "b17782a717b0a9d2be3d80e4e45eb7d846fb6eed5c6db8926d565551ea0f6490"
+  },
+  "din-kat-Geor-Latn-32707-2010.isc": {
+   "bytes": 2578,
+   "sha256": "866cd60fe7ae070b92a0fe055c95b71c1e4f1d9d5c490f4d0ae4e2640b4e033b"
+  },
+  "din-mar-Deva-Latn-33904-2018.isc": {
+   "bytes": 4861,
+   "sha256": "8fc6487499b7f8b8951819199abbbb4e2056e1e8c76c026d3e9f87f71390acf1"
+  },
+  "din-nep-Deva-Latn-33904-2018.isc": {
+   "bytes": 5578,
+   "sha256": "82a297ccd3723fdcca1ffef20899d466ffd0817a8162adfb6a962b2a9a393c15"
+  },
+  "din-pli-Deva-Latn-33904-2018.isc": {
+   "bytes": 4535,
+   "sha256": "dcc78b64b197a346a37c61fe12c2b91f646b40260ea9a11e11d87a6ead8c7180"
+  },
+  "din-pra-Deva-Latn-33904-2018.isc": {
+   "bytes": 2581,
+   "sha256": "02f3d578dff2faa66a7d4a86d259c8daeaa9dd956a946333acb9e07a26bcb7f0"
+  },
+  "din-san-Deva-Latn-33904-2018.isc": {
+   "bytes": 8570,
+   "sha256": "2c88a827fc9f6339356a7566589711614b7345e59be0fdb0f2da631f62e89709"
+  },
+  "din-tam-Taml-Latn-33903-2016.isc": {
+   "bytes": 7708,
+   "sha256": "a892c273771eb374e9fd50d025ce20d2bc5480c12c13c2e6cb07e12c05849271"
+  },
+  "dos-nep-Deva-Latn-1997.isc": {
+   "bytes": 1768,
+   "sha256": "2ff6c1f1b9986fd8d172e461a2d0bb0955a02d0e26dd4ef7b93798e2fdb0e4da"
+  },
+  "elot-ell-Grek-Latn-743-1982-tl.isc": {
+   "bytes": 17450,
+   "sha256": "f262f39ddb9907a3252ab230984d5ffec93c31adebd9e2961d21472f667f2897"
+  },
+  "elot-ell-Grek-Latn-743-1982-ts.isc": {
+   "bytes": 16079,
+   "sha256": "3b51421d7541c6c962837e84fd960625f08d22b332bd7631322a1f3c1ed7857b"
+  },
+  "elot-ell-Grek-Latn-743-2001-tl.isc": {
+   "bytes": 1190,
+   "sha256": "d462ddb464776214c7c598c46b336e8b8dca81a948476d68467463a2f32c970a"
+  },
+  "elot-ell-Grek-Latn-743-2001-ts.isc": {
+   "bytes": 8070,
+   "sha256": "3b2d033a6640d7ae364013e92741e64afd2bf306ebc8aff15c76549c4a527b6e"
+  },
+  "ggg-kat-Geor-Latn-2002.isc": {
+   "bytes": 2428,
+   "sha256": "77415d85d4d8670b15056b3cd35c2d3e9b4acdf800cd7cd296c46308fc6367d3"
+  },
+  "gki-bel-Cyrl-Latn-1992.isc": {
+   "bytes": 1144,
+   "sha256": "b746d5bed4fe231e16ab335ebf7ec00654ee04b9681dd81c04d65e7758260208"
+  },
+  "gki-bel-Cyrl-Latn-2000.isc": {
+   "bytes": 4677,
+   "sha256": "9bf53ed4a5cc93fe38eba454e0f1bdd7204cc0882951ebb9dfce8d4b0beea967"
+  },
+  "gost-rus-Cyrl-Latn-16876-71-1983.isc": {
+   "bytes": 6433,
+   "sha256": "d90cf053ee00e878e3fdab883ebe0abbfb7f32068a70168e360322ab59425df8"
+  },
+  "gost-rus-Cyrl-Latn-7.79-2000-2002.isc": {
+   "bytes": 3608,
+   "sha256": "e118bddb8482c41639fcf874e5e1d9b4517e04d0b75ec7c0e3246996b6d37f70"
+  },
+  "hk-yue-Hani-Latn-1888.isc": {
+   "bytes": 754545,
+   "sha256": "06200e6b6ef6d6981675ea5798402389355c83282f6e1f60a51a1d0d6a9ddf7b"
+  },
+  "icao-bel-Cyrl-Latn-9303.isc": {
+   "bytes": 3010,
+   "sha256": "5ce2cb77d7fe1e90d07ab71ba1dd019538a698699b8b3b6aaeb8bd309a9a2358"
+  },
+  "icao-bul-Cyrl-Latn-9303.isc": {
+   "bytes": 2651,
+   "sha256": "66f81b7c9f32083065a6d1ffea5327791beaf7cbb4103508714fcd238b9db439"
+  },
+  "icao-fas-Arab-Latn-9303.isc": {
+   "bytes": 2448,
+   "sha256": "50d1fba6e0c2944a257ce38d8866a9d0d0455ff66975749a1452d5ca1807d7f0"
+  },
+  "icao-heb-Hebr-Latn-9303.isc": {
+   "bytes": 3469,
+   "sha256": "8f7a4743a65def75b4ec739826097ef2b783006cba657bb767de6257a6ca1544"
+  },
+  "icao-mkd-Cyrl-Latn-9303.isc": {
+   "bytes": 2639,
+   "sha256": "1439cda9ceee813be80a1da1f1be93ffaf356f6dc4ccbb3ab338498edb27c7d9"
+  },
+  "icao-rus-Cyrl-Latn-9303.isc": {
+   "bytes": 2640,
+   "sha256": "18aab92767945f56fd0d061997329318f929b713659e2059589f16fe48d234b2"
+  },
+  "icao-srp-Cyrl-Latn-9303.isc": {
+   "bytes": 2626,
+   "sha256": "fc81cb5be859ec95b3466ea755774a9c62a2c6c95dfebb2cd541a0573816cb54"
+  },
+  "icao-ukr-Cyrl-Latn-9303.isc": {
+   "bytes": 2654,
+   "sha256": "1bc01c06c1ffc7fde87c1c4252cf8260e49368e10f32e2e7b978b4756e092703"
+  },
+  "iso-ara-Arab-Latn-233-1984.isc": {
+   "bytes": 8080,
+   "sha256": "d752cd1f1294172ada0b4e9037602cc5ca4d35cbd72089adb1d2cfc6474fcd02"
+  },
+  "iso-ara-Arab-Latn-233-2-1993.isc": {
+   "bytes": 8370,
+   "sha256": "d88abdcf4ae86ab808be383454ff52e86dbf014d8893d17bcd71265ca5997505"
+  },
+  "iso-asm-Beng-Latn-15919-2001.isc": {
+   "bytes": 4946,
+   "sha256": "fd7c71aaa48bc67e2c2a33d9c52d0e2ad4fb4850439a731f85191a0bbb9bc4ed"
+  },
+  "iso-ben-Beng-Latn-15919-2001.isc": {
+   "bytes": 7952,
+   "sha256": "bbe87d91d372219d5db9bbc84485b627511fa8679de83f1af9cc3a7dbe14181c"
+  },
+  "iso-ell-Grek-Latn-843-1997-t1.isc": {
+   "bytes": 13858,
+   "sha256": "99b7cdf9165993b579d09bb61bb40a04566830f74f9431bad0c3cf5bac05e3ce"
+  },
+  "iso-ell-Grek-Latn-843-1997-t2.isc": {
+   "bytes": 3252,
+   "sha256": "7786caff68180ae6fb591567ebc6939e8ae56543b82fb8e70e177baf3e50e23c"
+  },
+  "iso-guj-Gujr-Latn-15919-2001.isc": {
+   "bytes": 9608,
+   "sha256": "d34264b01143a8d0adfc452b6da9f2f82c5a9d6052a0b8a5389eab29215f313a"
+  },
+  "iso-hin-Deva-Latn-15919-2001.isc": {
+   "bytes": 5314,
+   "sha256": "286873334fe37728921c3a94a9536435132b7a3e556e6abf7f0e1e701d23d176"
+  },
+  "iso-inc-Deva-Latn-15919-2001.isc": {
+   "bytes": 4379,
+   "sha256": "6289fa5439b36be0139b2e94268f0ce5353343ae80424d1dd7a706883ff66479"
+  },
+  "iso-jpn-Hrkt-Latn-3602-1989.isc": {
+   "bytes": 1447,
+   "sha256": "7e88a98468e1f151759ce48ea7d01cc7d274afcff4c4eec0a195885a9c91cb6f"
+  },
+  "iso-kan-Kana-Latn-15919-2001.isc": {
+   "bytes": 7839,
+   "sha256": "a9c4a16d1909ad4b8c35215a4c6c918c1410bae9012b10da7e445dbfbe32f54d"
+  },
+  "iso-kat-Geor-Latn-9984-1996.isc": {
+   "bytes": 2648,
+   "sha256": "2d7b1f47c08040359d1cf3eb4600e5a824af2f07dc704665bd76de33f21d3df2"
+  },
+  "iso-kor-Hang-Latn-1996-method1.isc": {
+   "bytes": 4226,
+   "sha256": "fe28a5686419306af3f6ec78969abfe1194cbba9a81015157785b60d690ba185"
+  },
+  "iso-kor-Hang-Latn-1996-method2.isc": {
+   "bytes": 4220,
+   "sha256": "cbfc1f3ad5385e21d1b08ee6bc63f15bb688a7142b665486ae54fc56c1455980"
+  },
+  "iso-mal-Mlym-Latn-15919-2001.isc": {
+   "bytes": 10902,
+   "sha256": "87e5854afeb7e7b22611861b203a2108b28dab87854aefc9cf376e161debe5b7"
+  },
+  "iso-mar-Deva-Latn-15919-2001.isc": {
+   "bytes": 6316,
+   "sha256": "1c53eb28cc4676945a36f94d6b9f9a7a223df67817dd50bd381a56170885a43b"
+  },
+  "iso-nep-Deva-Latn-15919-2001.isc": {
+   "bytes": 6657,
+   "sha256": "21d0ca35e48858aa8522dbf3b71609731aa28b0ee3891135117e6042c5ec4980"
+  },
+  "iso-ori-Orya-Latn-15919-2001.isc": {
+   "bytes": 8270,
+   "sha256": "85dc6bb86c0b28fa36100cad8ed827592b89ad8228cf68fadd44306adb469081"
+  },
+  "iso-pan-Guru-Latn-15919-2001.isc": {
+   "bytes": 8437,
+   "sha256": "b5daa7b91ee1d65d304b9d75ae9e9b9ec916b6d262ba85b92eab49a4207b0c3b"
+  },
+  "iso-pli-Beng-Latn-15919-2001.isc": {
+   "bytes": 5926,
+   "sha256": "b2cc127035d70f4ed7c1ce93644df6b00889fb6c9ec2a80d1e609e0480866288"
+  },
+  "iso-pli-Deva-Latn-15919-2001.isc": {
+   "bytes": 6218,
+   "sha256": "9efaac9910019d3b85f8508ec17ae4bc60efd40b1b9aa35d24a3cc9ecf4a4e9d"
+  },
+  "iso-pli-Sinh-Latn-15919-2001.isc": {
+   "bytes": 7799,
+   "sha256": "ba10a003e821eb773ecef79b66b9065835825de2e2ee39b215fa48e2493d77b4"
+  },
+  "iso-pli-Thai-Latn-15919-2001.isc": {
+   "bytes": 5366,
+   "sha256": "31e9f8a1f9f769045e3a64e139761478f52f846d782877da348802d33d6f6318"
+  },
+  "iso-pra-Deva-Latn-15919-2001.isc": {
+   "bytes": 3892,
+   "sha256": "6c4bf52acbda9f30d2ec883b38776ad55041c3c21586ddea7739b00d9f7a2bc4"
+  },
+  "iso-prs-Arab-Latn-233-3-1999.isc": {
+   "bytes": 14714,
+   "sha256": "917a1cdd1756ab2b718b2e73e5b69165c9ad05cf28f9d1c713eb3caa7ad63504"
+  },
+  "iso-rus-Cyrl-Latn-9-1995.isc": {
+   "bytes": 5464,
+   "sha256": "3adbe3bb696659852dcb6c7b432e9c5311e0da7032ba587542b9348cb5c3bb3f"
+  },
+  "iso-san-Deva-Latn-15919-2001.isc": {
+   "bytes": 7674,
+   "sha256": "bcce4d3c77ddab58f845cba9417cae2270579e8460711320ad516745a1133360"
+  },
+  "iso-tam-Taml-Latn-15919-2001.isc": {
+   "bytes": 7947,
+   "sha256": "b524fbfde26ff78d05cfba60323acf3228d5d3c3a91d5ffca74221ce1d7c001c"
+  },
+  "iso-tel-Telu-Latn-15919-2001.isc": {
+   "bytes": 9208,
+   "sha256": "2e0e80f956781b3833d90ed02e195ab39507dff8b44b0d132adff76116f21733"
+  },
+  "iso-tha-Thai-Latn-11940-1998.isc": {
+   "bytes": 2450,
+   "sha256": "1d1c5ec236b8cb5e8a9510bcf754444f981b9c2ea033c5d1b77640f59e5bb48d"
+  },
+  "kp-kor-Hang-Latn-2002.isc": {
+   "bytes": 18668,
+   "sha256": "d29d17ce621a180c4f3b91892ca8b279b6f897abd5c6fcba04c00db28dba0d4d"
+  },
+  "lshk-yue-Hani-Latn-jyutping-1993.isc": {
+   "bytes": 891733,
+   "sha256": "de97c1b27498b8c8843c96b5bb6b3ca51e0c50960169847aa1ee73a141043728"
+  },
+  "masm-mon-Cyrl-Latn-5217-2012.isc": {
+   "bytes": 4154,
+   "sha256": "296463db86c9aab5471f33b098e9d83aa88f247e10c6e7592ce89690ceee3b12"
+  },
+  "masm-mon-Latn-Cyrl-5217-2012.isc": {
+   "bytes": 5726,
+   "sha256": "659ec61f47267c896ff15c853d6fe6118ef231e97d047ba4e011a92f1af632cb"
+  },
+  "mext-jpn-Hrkt-Latn-1954.isc": {
+   "bytes": 10242,
+   "sha256": "bf29fe1560b7184d00a7d6d238bf5b654724d5067c4ee783980937d1083beb2a"
+  },
+  "moct-kor-Hang-Latn-2000.isc": {
+   "bytes": 13386,
+   "sha256": "3bad8556923bfd54d41d84147746205b3f75b04a308f0a814393a36978f19239"
+  },
+  "mofa-jpn-Hrkt-Latn-1989.isc": {
+   "bytes": 12734,
+   "sha256": "c73e16793fda81068fe5ab204439e2606d775367f9a8f6b639654666b4454998"
+  },
+  "mv-div-Thaa-Latn-1987.isc": {
+   "bytes": 6239,
+   "sha256": "4300991490cf15495f2398729d500ba9a7c4d97b290318b65dd7c414207328e7"
+  },
+  "mvd-bel-Cyrl-Latn-2008.isc": {
+   "bytes": 11722,
+   "sha256": "3dca6f080fd7b8ca5c06b761013ce184ca64d097647e5662bcff450fb6f6fd82"
+  },
+  "mvd-bel-Cyrl-Latn-2010.isc": {
+   "bytes": 1926,
+   "sha256": "13797623afb0dc4fb0fe512324bdd7f9cdcbb91880f782ae6b313db158cf0cab"
+  },
+  "mvd-rus-Cyrl-Latn-2008.isc": {
+   "bytes": 2644,
+   "sha256": "f991354d58f96bef178e57c2978bb33c5375fc245f7a2e06dba8948538f1ee67"
+  },
+  "mvd-rus-Cyrl-Latn-2010.isc": {
+   "bytes": 1018,
+   "sha256": "adf5064e70b7f5ea22754bcb5dad9da60c4906a71b89cd708da7710762681984"
+  },
+  "odni-ara-Arab-Latn-2004.isc": {
+   "bytes": 4058,
+   "sha256": "941b7d90b7a7e3b35fa3a43f41e5a5a96f89a3b69a6674e0db891455c4518155"
+  },
+  "odni-ara-Arab-Latn-2015.isc": {
+   "bytes": 13714,
+   "sha256": "71c9ddbef730f951ae86dcce6bb704c7e1bf42978c2688b3c48b56e4e9ef9b59"
+  },
+  "odni-aze-Cyrl-Latn-2015.isc": {
+   "bytes": 6135,
+   "sha256": "407870ca9f45422b5206a870183141d3cb990fa9420db10e0c0f5101179a08b8"
+  },
+  "odni-bel-Cyrl-Latn-2015.isc": {
+   "bytes": 5347,
+   "sha256": "bbfa647c5d023bcb27fe10bbcc44d037068db5e523c8bf75808e744904f24ac0"
+  },
+  "odni-bul-Cyrl-Latn-2005.isc": {
+   "bytes": 1978,
+   "sha256": "adbdcf5360e9ae96ddb71ad720219ba9f8dadef14db5d017b9b7de68835fee67"
+  },
+  "odni-bul-Cyrl-Latn-2015.isc": {
+   "bytes": 4848,
+   "sha256": "a2d5bc818298ba960b47ff8652345b5f3b8c5057f861ea7022583c4baa9ff849"
+  },
+  "odni-che-Cyrl-Latn-2015.isc": {
+   "bytes": 7080,
+   "sha256": "95a56fac069a95c95c9b45bcaf121d2cff764cefafa0ceca062d78f0ee7118e2"
+  },
+  "odni-fas-Arab-Latn-2004.isc": {
+   "bytes": 8525,
+   "sha256": "7fb4fa3234d92143f688eda22c7b534e9caabd8ba2397d13344919169f3e226e"
+  },
+  "odni-fas-Arab-Latn-2015.isc": {
+   "bytes": 15181,
+   "sha256": "61c61be8fb30039030d3890c8db1ce715eab546eb678f8946ab779f00e6ba22e"
+  },
+  "odni-hin-Deva-Latn-2004.isc": {
+   "bytes": 4552,
+   "sha256": "9e3bc7ac507d2f7e9d5ac624c2b94c7580fa11b6c0f18d5d75c4ce3e2fc1dc05"
+  },
+  "odni-hin-Deva-Latn-2015.isc": {
+   "bytes": 10457,
+   "sha256": "caa4fde2df1ef1ff331ff8c07ecb7387cf9a91cdf8d94f8e29938f2e6e850b65"
+  },
+  "odni-kat-Geor-Latn-2015.isc": {
+   "bytes": 2124,
+   "sha256": "89a42c9f4cef2f13f0160361f6eb6a22c39d7bf7ff08626e505989b6166dd0af"
+  },
+  "odni-kaz-Cyrl-Latn-2015.isc": {
+   "bytes": 6403,
+   "sha256": "973ce1f4c71e4802e9ddb5555f1c22403d991090c42fa7cccd368c50350fe20d"
+  },
+  "odni-kir-Cyrl-Latn-2015.isc": {
+   "bytes": 5990,
+   "sha256": "215050639e739a30a7f13c2ef5fb501009120efa334f9e486a3e5250c992159c"
+  },
+  "odni-kor-Hang-Latn-2015.isc": {
+   "bytes": 7155,
+   "sha256": "af6e9a43c1069fa899554829465c2ca1351bd18bbba8977b528eafbb2932d985"
+  },
+  "odni-mkd-Cyrl-Latn-2005.isc": {
+   "bytes": 597,
+   "sha256": "17286c7874ff02f6c445a3d64818a87fdf3c4dde7d8fad7c5e85d951543f4b60"
+  },
+  "odni-mkd-Cyrl-Latn-2015.isc": {
+   "bytes": 4603,
+   "sha256": "34c827f50abb31544e384e1d815b395366a405b35559b3080951b8d99b6a68a8"
+  },
+  "odni-prs-Arab-Latn-2004.isc": {
+   "bytes": 3810,
+   "sha256": "b238097331e35ff46c796a4a52285a1d346d7ab6664d011e9f5a096452e01fcb"
+  },
+  "odni-prs-Arab-Latn-2015.isc": {
+   "bytes": 8478,
+   "sha256": "3909ce18956578dc4b759b71f4883dc445e2db52746b98612b1e7cbce2e25f78"
+  },
+  "odni-pus-Arab-Latn-2011.isc": {
+   "bytes": 12686,
+   "sha256": "4261219c5e2b744f5367cbe1188730824ebb4abe77986e0a181f975567281c74"
+  },
+  "odni-rus-Cyrl-Latn-2015.isc": {
+   "bytes": 4281,
+   "sha256": "cd5d2b5dbe6bb6c1beed5e1a456a2b0afc7b37a35fb293f5136bf19a36144429"
+  },
+  "odni-srp-Cyrl-Latn-2005.isc": {
+   "bytes": 909,
+   "sha256": "7271bf501028acaff1f4022208cdb8fe83ac993b14a45c102f30849ba789041d"
+  },
+  "odni-srp-Cyrl-Latn-2015.isc": {
+   "bytes": 4791,
+   "sha256": "3c6100c5b3eca25ab6bbbd899ef677ec9a2f81cb79e82c14ac2c6fcb56d07831"
+  },
+  "odni-tat-Cyrl-Latn-2015.isc": {
+   "bytes": 6193,
+   "sha256": "f09febb9109f24f32d7e8676cad464544c77e55f0f5298ce16e9c16956db9ed5"
+  },
+  "odni-tgk-Cyrl-Latn-2015.isc": {
+   "bytes": 6395,
+   "sha256": "52eb5773bb10e82f02577ba23c965467eaf804285f4201ca8121193ca2d86941"
+  },
+  "odni-tuk-Cyrl-Latn-2015.isc": {
+   "bytes": 5681,
+   "sha256": "e3a8864ad380e47a790656b77f6e6667a38f912f71c0c457242110b89f2b34d3"
+  },
+  "odni-uig-Cyrl-Latn-2015.isc": {
+   "bytes": 5965,
+   "sha256": "348f9641e62225ebd3a603a5491f6e2d4f9f7c39d30b1546bbb6c3b21c1e6e02"
+  },
+  "odni-ukr-Cyrl-Latn-2015.isc": {
+   "bytes": 3309,
+   "sha256": "811c7f2d23e84b378629cb0f683a9515d082e294e05ff402f47b356f4d25d4b0"
+  },
+  "odni-urd-Arab-Latn-2015.isc": {
+   "bytes": 9791,
+   "sha256": "71e4dd1302d18815aff75b55a07e8eed095e395c6a1a91b8bf705f938f99ad71"
+  },
+  "odni-uzb-Cyrl-Latn-2015.isc": {
+   "bytes": 6481,
+   "sha256": "86402a4a4786aad87112d168a7b40e43287d26f625cdd87452992ce8aa6c3422"
+  },
+  "sac-zho-Hans-Latn-1979.isc": {
+   "bytes": 510261,
+   "sha256": "9797938a7b30b7d14e5d79ccdcdd0411431c7b19a1fc7cb22562f03de7409d60"
+  },
+  "sasm-mon-Mong-Latn-general-1978.isc": {
+   "bytes": 18181,
+   "sha256": "94154fb1e686e9e22f46068c8cbd672f53082758f3f94ec200a62e3087a69148"
+  },
+  "sasm-mon-Mong-Latn-phonetic-1978.isc": {
+   "bytes": 17772,
+   "sha256": "4b90349f6473418591709d3d2d549ace54986f8942784d641f0cf48fe841fb38"
+  },
+  "ses-ara-Arab-Latn-1930.isc": {
+   "bytes": 9010,
+   "sha256": "fdae7a9e7980e1e40bde8f66b6b6c22a365a9b80e328f72181c7675ad6d5189f"
+  },
+  "stategeocadastre-ukr-Cyrl-Latn-1993.isc": {
+   "bytes": 5812,
+   "sha256": "b3189d1e8af19c0cab8a875963ea534d3d866fadd9eb6f14519f622eb5de014c"
+  },
+  "ua-ukr-Cyrl-Latn-1996.isc": {
+   "bytes": 4164,
+   "sha256": "3096bc0c0054d57c7fb0bcf6d29858b250e4bf64cda45be689f52e37cb5f8c1f"
+  },
+  "ua-ukr-Cyrl-Latn-2007.isc": {
+   "bytes": 2212,
+   "sha256": "04f40d4e96a6ae8136c21d2eb8fbd768df619a420ed68decdf0fee895695821b"
+  },
+  "ua-ukr-Cyrl-Latn-2010.isc": {
+   "bytes": 4507,
+   "sha256": "47d6025df38b56f6832b837dc55c946c4140b6efd7d7ac73ed4a29d9af5e5795"
+  },
+  "un-amh-Ethi-Latn-2016.isc": {
+   "bytes": 17937,
+   "sha256": "6f9c50ab29c84e099a79c1b213302e92d81f5d64879a50ee09279fec005fd479"
+  },
+  "un-ara-Arab-Latn-1971.isc": {
+   "bytes": 5058,
+   "sha256": "ef65c905d69665d39e2ff7d6fd623f6288c540fabefb98e9d011e60b8837f678"
+  },
+  "un-ara-Arab-Latn-1972.isc": {
+   "bytes": 5978,
+   "sha256": "40f25d4ec7d0e212cb358e0fb18f75b5763fa21d649674c08ac2d9a7e5d42fc1"
+  },
+  "un-ara-Arab-Latn-2017.isc": {
+   "bytes": 15108,
+   "sha256": "73e3620f76f66a717dfddde98917f49ba4db39713433cbc958a42fc183abc947"
+  },
+  "un-asm-Beng-Latn-1972.isc": {
+   "bytes": 7937,
+   "sha256": "73e9e7b47ae68826ce4867f0ee2a9f40fbfdecf0c385b74182f0d82af5c51407"
+  },
+  "un-bel-Cyrl-Latn-2007.isc": {
+   "bytes": 2613,
+   "sha256": "45c5ffd71e3af284714361c996ce03d81301904766d380f327d747730d81c546"
+  },
+  "un-ben-Beng-Latn-2016.isc": {
+   "bytes": 16348,
+   "sha256": "99a3cd90cb8decff969fbeb092091c974e082c221ccb34d7a5ad584a0409c4fc"
+  },
+  "un-bul-Cyrl-Latn-1977.isc": {
+   "bytes": 8113,
+   "sha256": "fa9b64841237fd0da9ce9f85d07abfd9689d27bb0f2d3e93aaeae0dd68e56d84"
+  },
+  "un-ell-Grek-Latn-1987-phonetic.isc": {
+   "bytes": 18211,
+   "sha256": "2fc7a8b539b1f4c21253ed7e36c38f560b014e724fc467b56a3b06c860039d44"
+  },
+  "un-ell-Grek-Latn-1987-tl.isc": {
+   "bytes": 3054,
+   "sha256": "b09bcaca6669ef52930b3a4eded4e98c517db1e8912ba32af88b2878c2afe45a"
+  },
+  "un-ell-Grek-Latn-1987-ts.isc": {
+   "bytes": 11197,
+   "sha256": "e872d1b162dd1b9c50b2c7419f21925e91c700c1f760d6931dff08f4fe691c6a"
+  },
+  "un-guj-Gujr-Latn-1972.isc": {
+   "bytes": 10126,
+   "sha256": "a765a6da57003336f67e2a6cb8b85d4431325d76ba452fd96162e17e8cb7071e"
+  },
+  "un-hin-Deva-Latn-2016.isc": {
+   "bytes": 13188,
+   "sha256": "40e00237536b2985c027961d45d0884a9f07cbc0ff457ffed5d064cdfb61c8ab"
+  },
+  "un-kan-Kana-Latn-2016.isc": {
+   "bytes": 8256,
+   "sha256": "6593ad8e2e1203649ed31faf50302f84b8d63294847290c88ae90cf3b20178e4"
+  },
+  "un-mal-Mlym-Latn-1972.isc": {
+   "bytes": 10354,
+   "sha256": "91f794ef724a2871159613f9d92e01e7202eb53bd055d76c325f6ffbf31717d3"
+  },
+  "un-mar-Deva-Latn-2016.isc": {
+   "bytes": 6124,
+   "sha256": "6e937cc2edf298171b2fd9b2a338d285ac978cf5e7451fffccd44289baf0db96"
+  },
+  "un-mkd-Cyrl-Latn-1977.isc": {
+   "bytes": 4227,
+   "sha256": "9d7fc5479c93633e4a1f7e85c6c4d53c466a5ccde2d2e17de346ee26353e6e6f"
+  },
+  "un-mon-Mong-Latn-general-2013.isc": {
+   "bytes": 13492,
+   "sha256": "60664804eea1f548c050c7cbb20b3d9353feeab3a3f367d7e8df1c4003c87edf"
+  },
+  "un-mon-Mong-Latn-phonetic-2013.isc": {
+   "bytes": 13768,
+   "sha256": "07b0d7e0fc1a514187b4162f7c1f685c6737a821c00cca91c0edb9693af00acc"
+  },
+  "un-nep-Deva-Latn-1972.isc": {
+   "bytes": 12903,
+   "sha256": "b77fab1a8dd0f1cb058a2725144b401493ef4e5de7ef76fa48b24537c0cf6a8c"
+  },
+  "un-nep-Deva-Latn-2013.isc": {
+   "bytes": 5397,
+   "sha256": "b1a1abc2ab56fac6a9f8900d52c32ae685b329aa13ca8c7bab157ba8b2b4eb7a"
+  },
+  "un-ori-Orya-Latn-1972.isc": {
+   "bytes": 8139,
+   "sha256": "b1642b589af1f838d56060e49af6df1e5577e27b1f1972ea5246479ab61ded36"
+  },
+  "un-pan-Guru-Latn-1972.isc": {
+   "bytes": 19744,
+   "sha256": "c5899e8b4bf8645c444c7c3266190ef6dcee5ed9b0e6eeddc01f16d0546cebe9"
+  },
+  "un-prs-Arab-Latn-1967.isc": {
+   "bytes": 10941,
+   "sha256": "645f2539d3f107ee21d20b05efa10bddb736d516c6630250967c64538206310a"
+  },
+  "un-rus-Cyrl-Latn-1987.isc": {
+   "bytes": 3065,
+   "sha256": "0b23525c7475c6de07510fba6a7330e77fbcbcbe91dc9f0da5c65f2e9e58b466"
+  },
+  "un-sin-Sinh-Latn-1972.isc": {
+   "bytes": 9386,
+   "sha256": "b76c279895a02cf321391112e2cb91ba482c90c66ced19fff1810772be25ec65"
+  },
+  "un-srp-Cyrl-Latn-1997.isc": {
+   "bytes": 2051,
+   "sha256": "caf693bb82cb1d54c471bc97a86360b98385a3e43315fa4ee454c1cc6585236a"
+  },
+  "un-tam-Taml-Latn-1972.isc": {
+   "bytes": 7445,
+   "sha256": "1781c83e791bd5f37206d978555364809d449dd5f83df91cee091f21706953dd"
+  },
+  "un-tel-Telu-Latn-1972.isc": {
+   "bytes": 8527,
+   "sha256": "5dc5121fa9fcf40c3b8a9890698dafd44a8c2c1904dad25357d3a7c35ad9934b"
+  },
+  "un-ukr-Cyrl-Latn-1998.isc": {
+   "bytes": 1893,
+   "sha256": "e0454daf213ffbb9cca925652aaf64e09c83dc00dedc6814b07cb7c4c4657984"
+  },
+  "un-ukr-Cyrl-Latn-2012.isc": {
+   "bytes": 3002,
+   "sha256": "3678f3d1e4511040275c478696821d223b0c42113bb04f3db62a849abe534c36"
+  },
+  "un-urd-Arab-Latn-1972.isc": {
+   "bytes": 12883,
+   "sha256": "c65a895c8f0cb5fa208c87bc4b352dd144805096ee6b63ee8a1885e78f40b677"
+  },
+  "var-amh-Ethi-Latn-eae-2003.isc": {
+   "bytes": 12715,
+   "sha256": "c76b2282815bd1ec4418a8877df16c612e77a2d5763cf905f124ee5b391b0696"
+  },
+  "var-ara-Arab-Arab-rababa.isc": {
+   "bytes": 704,
+   "sha256": "10e58f23dab2d8554a67bcbfe551fc19a2999f2ab263453e489d4505336b9f67"
+  },
+  "var-gez-Ethi-Latn-eae-2003.isc": {
+   "bytes": 12367,
+   "sha256": "0e288f274d518c537ab71c19069808f381744635a3314d800fa0bdeac6e5cd8a"
+  },
+  "var-hin-Deva-Latn-hunterian-1872.isc": {
+   "bytes": 5453,
+   "sha256": "a01f9848476671c01dc6803ccc160d550f67cd62ecf81013c027bc9ed48be78b"
+  },
+  "var-jpn-Hrkt-Latn-hepburn-1886.isc": {
+   "bytes": 9038,
+   "sha256": "620521d8a3032495b8632120a7a59664c16adfe085b93fa797a8372f25726c34"
+  },
+  "var-jpn-Hrkt-Latn-hepburn-1954.isc": {
+   "bytes": 8165,
+   "sha256": "bf7766295035445637857374de5ffa8fad2690aa381d7b81ce9a3a4a27a11ffa"
+  },
+  "var-kor-Hang-Hang-jamo.isc": {
+   "bytes": 289620,
+   "sha256": "76a37175b1eee7a4ce008eb2d261e8f8a96ea58c4bad5c075d7412c3317bd169"
+  },
+  "var-kor-Hang-Latn-mr-1939.isc": {
+   "bytes": 31406,
+   "sha256": "918b4a8740f2a922596835835a11383d1bf12e41fe04d04496f81f551c03c78e"
+  },
+  "var-kor-Kore-Hang-2013.isc": {
+   "bytes": 1521120,
+   "sha256": "9c6c2a98cebeb460053b7f7d23a77baa3132b4fa07ffc738f0b10a8ebcf76d12"
+  },
+  "var-kor-Kore-Latn-mr-1939.isc": {
+   "bytes": 1055,
+   "sha256": "c2a84f3dd3d3e9b067f430a5b128cfbeb043d6eb3d1216cfa18762e08e0de30d"
+  },
+  "var-mar-Deva-Latn-hunterian-1872.isc": {
+   "bytes": 3553,
+   "sha256": "bd3b351fe2a99c134848db640dd3b56ad55b166e305b9f4ebe256be84ad71a3c"
+  },
+  "var-mon-Mong-Latn-1930.isc": {
+   "bytes": 5314,
+   "sha256": "9b536bdb76c99397deb2478f39b0e59e5f65b14985a6f99388c8d86ad10e9071"
+  },
+  "var-mon-Mong-Latn-lessing.isc": {
+   "bytes": 12704,
+   "sha256": "d30c8d95f080ff716f3eed9cf97e5187af34d5bb42805326a53cccd025198345"
+  },
+  "var-mon-Mong-Latn-vpmc.isc": {
+   "bytes": 12817,
+   "sha256": "80285802b6f2215d6b7db77b94c24bb2272375f44728bad630b4bf0979a65bf1"
+  },
+  "var-pra-Deva-Latn-iast-1912.isc": {
+   "bytes": 1729,
+   "sha256": "62a4e2d654694af5314b03fd0432e0ee88f558596ed14bf950986655aa10286c"
+  },
+  "var-san-Deva-Latn-iast-1912.isc": {
+   "bytes": 5283,
+   "sha256": "37e0833d38ada9fb760e5f7fd251b567716bda067070626a0a68e0b080ae49ac"
+  },
+  "var-zho-Hani-Latn-wd-1979.isc": {
+   "bytes": 780474,
+   "sha256": "3800786654b7e066552d949fe8cbdf1f91460c21812401a92ecc79ca61ef530b"
+  }
+ }
+}

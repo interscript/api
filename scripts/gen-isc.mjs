@@ -1,0 +1,201 @@
+#!/usr/bin/env node
+/**
+ * Generate the wasm engine's map assets from an interscript/maps checkout:
+ *
+ *   node scripts/gen-isc.mjs <maps-checkout> <tag>
+ *
+ *   1. extracts the ISC sources of the deployed map set's dependency
+ *      closure (maps + libraries) AT THE TAG, straight from git — never
+ *      from the working tree — into maps/isc/<name>.isc;
+ *   2. measures every system's wasm linear-memory footprint in a FRESH
+ *      node process (the engine's arena never shrinks, so a fresh
+ *      process per system is the only honest per-closure number);
+ *   3. writes maps/isc/manifest.json: the release tag + commit, per-file
+ *      sha256, and the per-system footprint the worker's memory gate
+ *      admits against (src/engine.ts).
+ *
+ * The JSON-IR assets (maps/<code>.json) are unchanged: the REST map
+ * endpoint serves them and the host engine (INTERSCRIPT_ENGINE=host)
+ * executes them. This script adds the ISC channel the wasm engine needs.
+ *
+ * Re-run whenever maps/ is rebuilt from a new maps release, then redeploy
+ * (the footprint table is inlined into the bundle at build time).
+ */
+import { execFile } from "node:child_process"
+import { createHash } from "node:crypto"
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { dirname, join, resolve } from "node:path"
+import { availableParallelism, platform, arch, release } from "node:os"
+import { fileURLToPath } from "node:url"
+import { promisify } from "node:util"
+
+const execFileP = promisify(execFile)
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
+const OUT = join(ROOT, "maps", "isc")
+
+// The per-system measurement runs in a FRESH process: the engine's arena
+// never shrinks, so a shared process would report the previous systems'
+// high-water mark instead of this closure's.
+if (process.argv[2] === "--child") {
+  const systemCode = process.argv[3]
+  const { WasmEngine, iscBundledStrategy } = await import("interscript")
+  const sources = {}
+  for (const name of readdirSync(OUT).filter((n) => n.endsWith(".isc"))) {
+    sources[name.replace(/\.isc$/, "")] = readFileSync(join(OUT, name), "utf8")
+  }
+  const t0 = performance.now()
+  // `strategies`, not `sources`: iscBundledStrategy is a SourceProvidingStrategy
+  // and the adapter reads its `.source` channel (sourceOf) — the same shape
+  // the worker hands the engine.
+  const engine = new WasmEngine({ strategies: [iscBundledStrategy(sources)] })
+  let loadMs = null
+  let linearBytes = null
+  let loaded = null
+  let error = null
+  try {
+    engine.loadMap(systemCode)
+    loadMs = Math.round(performance.now() - t0)
+    linearBytes = engine.memoryBytes()
+    loaded = engine.loadedMaps().length
+  } catch (e) {
+    error = String(e?.message ?? e).slice(0, 200)
+  }
+  process.stdout.write(JSON.stringify({ systemCode, loadMs, linearBytes, loaded, error }) + "\n")
+  process.exit(0)
+}
+
+const [checkout, tag] = process.argv.slice(2)
+if (!checkout || !tag) {
+  console.error("usage: node scripts/gen-isc.mjs <maps-checkout> <tag>")
+  process.exit(2)
+}
+
+async function git(args) {
+  const { stdout } = await execFileP("git", ["-C", checkout, ...args], {
+    encoding: "utf8",
+    maxBuffer: 1 << 26,
+  })
+  return stdout
+}
+
+const commit = (await git(["rev-parse", `${tag}^{commit}`])).trim()
+const listed = (await git(["ls-tree", "--name-only", tag, "maps/", "libs/"]))
+  .split("\n")
+  .filter((p) => p.endsWith(".isc"))
+  .sort()
+console.log(`${tag} = ${commit}; ${listed.length} ISC files at the tag`)
+
+// The deployed set (maps/manifest.js) decides what ships: every map in
+// it plus the libraries its closure reaches.
+const { systemCodes } = await import(join(ROOT, "maps", "manifest.js"))
+const atTag = new Map(
+  listed.map((p) => [
+    p
+      .split("/")
+      .pop()
+      .replace(/\.isc$/, ""),
+    p,
+  ]),
+)
+const missing = systemCodes.filter((c) => !atTag.has(c))
+if (missing.length) {
+  throw new Error(`maps in maps/manifest.js absent from ${tag}: ${missing.join(", ")}`)
+}
+
+// Extract at the tag: the working tree may be anywhere.
+const tagSources = new Map()
+for (const [name, path] of atTag) {
+  if (!systemCodes.includes(name)) continue
+  tagSources.set(name, await git(["show", `${tag}:${path}`]))
+}
+
+// Closure walk with the engine's own dependency reader, so libraries the
+// deployed maps reach ship too (and nothing else does).
+const glue = await import("@interscript/engine-wasm")
+const { createRequire } = await import("node:module")
+const wasmPath = join(
+  dirname(createRequire(import.meta.url).resolve("@interscript/engine-wasm/package.json")),
+  "engine_bg.wasm",
+)
+glue.initSync({ module: readFileSync(wasmPath) })
+const queue = [...systemCodes]
+const closure = new Set()
+while (queue.length) {
+  const code = queue.shift()
+  if (closure.has(code)) continue
+  closure.add(code)
+  const path = atTag.get(code)
+  if (!path) throw new Error(`dependency ${code} of the deployed set is not in ${tag}`)
+  if (!tagSources.has(code)) tagSources.set(code, await git(["show", `${tag}:${path}`]))
+  try {
+    for (const dep of glue.mapDependencies(tagSources.get(code))) {
+      if (!closure.has(dep)) queue.push(dep)
+    }
+  } catch (e) {
+    // A source the engine cannot even walk (a 2.5.2 typo, fixed upstream)
+    // ships anyway — the footprint records the failure, the gate reports it.
+    console.warn(`dependency walk failed for ${code}: ${String(e?.message ?? e).slice(0, 120)}`)
+  }
+}
+console.log(`deployed ${systemCodes.length} maps, closure ${closure.size} members`)
+
+mkdirSync(OUT, { recursive: true })
+// A regenerated set must not keep stale members of a previous release.
+for (const stale of readdirSync(OUT).filter((n) => n.endsWith(".isc"))) {
+  if (!closure.has(stale.replace(/\.isc$/, ""))) {
+    console.warn(`removing ${stale}: not in the ${tag} closure`)
+    throw new Error(`remove ${join(OUT, stale)} by hand (this script deletes nothing)`)
+  }
+}
+const files = {}
+for (const [name, source] of tagSources) {
+  writeFileSync(join(OUT, `${name}.isc`), source)
+  files[`${name}.isc`] = {
+    bytes: Buffer.byteLength(source),
+    sha256: createHash("sha256").update(source).digest("hex"),
+  }
+}
+
+// Footprint: one fresh process per system.
+const footprint = {}
+let next = 0
+const measured = { node: process.version, platform: `${platform()} ${arch()} ${release()}` }
+async function worker() {
+  while (next < systemCodes.length) {
+    const code = systemCodes[next++]
+    const { stdout } = await execFileP(
+      process.execPath,
+      [fileURLToPath(import.meta.url), "--child", code],
+      { encoding: "utf8", maxBuffer: 1 << 24 },
+    )
+    const row = JSON.parse(stdout.trim().split("\n").pop())
+    footprint[code] = row.error
+      ? { error: row.error }
+      : { linearBytes: row.linearBytes, maps: row.loaded }
+  }
+}
+await Promise.all(Array.from({ length: Math.min(6, availableParallelism()) }, worker))
+
+const refused = Object.values(footprint).filter((f) => f.error).length
+const sizes = Object.values(footprint)
+  .map((f) => f.linearBytes ?? 0)
+  .sort((a, b) => b - a)
+console.log(
+  `footprint: ${systemCodes.length} systems, ${refused} unloadable, max ${(
+    sizes[0] / 1048576
+  ).toFixed(1)} MiB, median ${(sizes[Math.floor(sizes.length / 2)] / 1048576).toFixed(1)} MiB`,
+)
+
+const manifest = {
+  format: "interscript-api-isc-assets",
+  version: 1,
+  maps_release: tag,
+  maps_commit: commit,
+  engine: glue.version(),
+  measured,
+  note: "linearBytes: wasm linear memory after loading the system's closure into a fresh engine (the high-water mark the worker's memory gate admits against). loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
+  footprint,
+  files,
+}
+writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n")
+console.log(`wrote ${closure.size} sources + manifest.json to maps/isc`)
