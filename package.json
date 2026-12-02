@@ -16,6 +16,7 @@
     "dist/src/index.js",
     "dist/src/index.d.ts",
     "dist/src/server.d.ts",
+    "dist/src/engine.d.ts",
     "dist/src/schema.d.ts",
     "dist/src/resolvers.d.ts",
     "dist/src/maps.d.ts",

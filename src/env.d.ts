@@ -16,11 +16,12 @@
  *     `npx wrangler secret put ML_TOKEN`.
  *
  *   INTERSCRIPT_ENGINE — "wasm" (default) or "host". The wasm engine
- *     (the interscript-rs core) serves the systems whose measured
- *     footprint fits the isolate's memory budget and refuses the rest
- *     (docs/WASM-ENGINE.md); "host" selects the TypeScript interpreter
- *     over the JSON-IR assets instead, which serves every system at a
- *     higher CPU cost per request. Unset means "wasm".
+ *     (the interscript-rs core) runs first; a system it cannot hold
+ *     within the isolate's memory budget, or whose maps fail to load
+ *     there, runs on the host engine for that request (recorded in the
+ *     x-interscript-engine* headers and GET /v1/info;
+ *     docs/WASM-ENGINE.md). "host" selects the host interpreter alone
+ *     for every request. Unset means "wasm".
  */
 interface Env {
   ML_ENDPOINT?: string

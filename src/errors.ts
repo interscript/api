@@ -14,27 +14,22 @@ export class MapNotFoundError extends Error {
 }
 
 /**
- * The wasm engine cannot hold a system's maps within the isolate's
- * memory budget (docs/WASM-ENGINE.md). Deterministic for a deployment:
- * the system's measured footprint does not fit, whatever else is
- * loaded. `linearBytes` is the measured footprint — undefined when the
- * system has no measurement at all (unloadable, or the assets and the
- * footprint table come from different maps releases).
+ * Neither engine can hold a system's maps within the isolate's memory
+ * budget (docs/WASM-ENGINE.md): the wasm engine's closure does not fit,
+ * and the host engine's resident IR does not fit on top of the wasm
+ * arena already resident. Deterministic for the isolate's state — a
+ * retry changes nothing. The common case (the wasm engine refuses a
+ * closure) is not an error at all: the request falls back to the host
+ * engine.
  */
 export class EngineMemoryBudgetError extends Error {
   constructor(
     readonly systemCode: string,
     readonly budgetBytes: number,
-    readonly linearBytes?: number,
-    readonly reason?: string,
+    readonly detail: string,
   ) {
-    const budgetMiB = Math.round(budgetBytes / 1048576)
     super(
-      linearBytes === undefined
-        ? `Couldn't load ${systemCode} in the wasm engine: ${reason ?? "no footprint record"}`
-        : `Couldn't load ${systemCode} in the wasm engine: its maps need ${(
-            linearBytes / 1048576
-          ).toFixed(1)} MiB of linear memory, beyond this deployment's ${budgetMiB} MiB budget`,
+      `Couldn't load ${systemCode}: ${detail} (memory budget ${Math.round(budgetBytes / 1048576)} MiB)`,
     )
     this.name = "EngineMemoryBudgetError"
   }

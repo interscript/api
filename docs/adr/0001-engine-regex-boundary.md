@@ -24,18 +24,21 @@ debated.
    bounded, static patterns — not on map data.
 3. The `interscript` package carries two engines behind one contract.
    The **wasm engine** — the interscript-rs core compiled to
-   WebAssembly (`@interscript/engine-wasm`), the worker's default since
-   the flip of 2026-12-02 (docs/WASM-ENGINE.md) — parses ISC source and
-   executes compiled rules in its own VM; **it constructs no `RegExp`
-   at all**, in this package or in its own code. The **host engine** —
-   the package's TypeScript interpreter over JSON IR, still selected by
-   the `interscript` default and by this worker behind
-   `INTERSCRIPT_ENGINE=host` — compiles per-rule `RegExp` objects for
-   the subset of ISC rule forms whose semantics are regex-expressible.
-   That compilation is the engine's dependency-pinned architecture,
-   outside this package's code, and is slated for removal upstream
-   (interscript-ts#168, which names this worker's flip as a
-   precondition); until it lands the host engine remains in the package.
+   WebAssembly (`@interscript/engine-wasm`), the worker's first engine
+   since the flip of 2026-12-02 (docs/WASM-ENGINE.md) — parses ISC
+   source and executes compiled rules in its own VM; **it constructs no
+   `RegExp` at all**, in this package or in its own code. The **host
+   engine** — the package's TypeScript interpreter over JSON IR —
+   compiles per-rule `RegExp` objects for the subset of ISC rule forms
+   whose semantics are regex-expressible. This worker runs it as the
+   per-request fallback for the eleven systems the wasm engine cannot
+   hold under the isolate's memory budget (278 of 289 systems run on
+   wasm), and for every system when a deployment selects
+   `INTERSCRIPT_ENGINE=host`. That compilation is the engine's
+   dependency-pinned architecture, outside this package's code, and is
+   slated for removal upstream (interscript-ts#168, which names this
+   worker's flip as a precondition); until it lands the host engine
+   remains in the package.
 4. Workers' V8 supports `RegExp` natively; per-rule engine patterns are
    small and bounded by the map IR. Unbounded-input hazards are handled
    separately (streaming/windowing; detect under the paid CPU limit).
@@ -64,8 +67,9 @@ no regex compilation of map rules exists anywhere in the org.
   this ADR requires no re-litigation per release.
 - If the engine ever grows an alternative no-regex back end, adopting it
   is a dependency-pin change recorded in a new ADR. The wasm engine was
-  such a back end; its adoption as the worker's default (2026-12-02,
+  such a back end; its adoption as the worker's first engine (2026-12-02,
   docs/WASM-ENGINE.md) is recorded here rather than in a new ADR because
-  it narrows the exemption instead of widening it: the default path
-  constructs no regex, and the exempt host path is now opt-in per
-  deployment.
+  it narrows the exemption instead of widening it: the first path
+  constructs no regex, and the exempt host path runs only for the systems
+  the wasm engine cannot hold (eleven, recorded per request) or when a
+  deployment selects it.

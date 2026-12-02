@@ -7,17 +7,17 @@ export declare class MapNotFoundError extends Error {
     constructor(systemCode: string);
 }
 /**
- * The wasm engine cannot hold a system's maps within the isolate's
- * memory budget (docs/WASM-ENGINE.md). Deterministic for a deployment:
- * the system's measured footprint does not fit, whatever else is
- * loaded. `linearBytes` is the measured footprint — undefined when the
- * system has no measurement at all (unloadable, or the assets and the
- * footprint table come from different maps releases).
+ * Neither engine can hold a system's maps within the isolate's memory
+ * budget (docs/WASM-ENGINE.md): the wasm engine's closure does not fit,
+ * and the host engine's resident IR does not fit on top of the wasm
+ * arena already resident. Deterministic for the isolate's state — a
+ * retry changes nothing. The common case (the wasm engine refuses a
+ * closure) is not an error at all: the request falls back to the host
+ * engine.
  */
 export declare class EngineMemoryBudgetError extends Error {
     readonly systemCode: string;
     readonly budgetBytes: number;
-    readonly linearBytes?: number | undefined;
-    readonly reason?: string | undefined;
-    constructor(systemCode: string, budgetBytes: number, linearBytes?: number | undefined, reason?: string | undefined);
+    readonly detail: string;
+    constructor(systemCode: string, budgetBytes: number, detail: string);
 }

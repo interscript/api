@@ -7,16 +7,24 @@
  *   1. extracts the ISC sources of the deployed map set's dependency
  *      closure (maps + libraries) AT THE TAG, straight from git — never
  *      from the working tree — into maps/isc/<name>.isc;
- *   2. measures every system's wasm linear-memory footprint in a FRESH
- *      node process (the engine's arena never shrinks, so a fresh
- *      process per system is the only honest per-closure number);
+ *   2. measures every system's memory footprint in FRESH node processes
+ *      (one per system; the wasm arena never shrinks, so a shared
+ *      process would report the previous systems' high-water mark):
+ *        linearBytes  the wasm engine's linear memory after loading the
+ *                     system's closure (the host-fallback gate admits
+ *                     against it);
+ *        irBytes      the JavaScript heap the host engine keeps resident
+ *                     for the system's normalised JSON IR (after a
+ *                     warm-up, max of V8 used heap / heapUsed);
  *   3. writes maps/isc/manifest.json: the release tag + commit, per-file
- *      sha256, and the per-system footprint the worker's memory gate
- *      admits against (src/engine.ts).
+ *      sha256, and the per-system footprints the worker's memory gate
+ *      (src/engine.ts) admits against — hostBytes being the IR closure
+ *      sum the host path needs for a root.
  *
  * The JSON-IR assets (maps/<code>.json) are unchanged: the REST map
- * endpoint serves them and the host engine (INTERSCRIPT_ENGINE=host)
- * executes them. This script adds the ISC channel the wasm engine needs.
+ * endpoint serves them and the host engine (INTERSCRIPT_ENGINE=host, and
+ * the per-request fallback) executes them. This script adds the ISC
+ * channel the wasm engine needs.
  *
  * Re-run whenever maps/ is rebuilt from a new maps release, then redeploy
  * (the footprint table is inlined into the bundle at build time).
@@ -28,14 +36,20 @@ import { dirname, join, resolve } from "node:path"
 import { availableParallelism, platform, arch, release } from "node:os"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
+import { getHeapStatistics } from "node:v8"
 
 const execFileP = promisify(execFile)
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const OUT = join(ROOT, "maps", "isc")
 
-// The per-system measurement runs in a FRESH process: the engine's arena
-// never shrinks, so a shared process would report the previous systems'
-// high-water mark instead of this closure's.
+const gc2 = () => {
+  global.gc()
+  global.gc()
+  return Math.max(getHeapStatistics().used_heap_size, process.memoryUsage().heapUsed)
+}
+
+// The per-system measurement runs in a FRESH process (spawned with
+// --expose-gc for the heap reading).
 if (process.argv[2] === "--child") {
   const systemCode = process.argv[3]
   const { WasmEngine, iscBundledStrategy } = await import("interscript")
@@ -60,7 +74,24 @@ if (process.argv[2] === "--child") {
   } catch (e) {
     error = String(e?.message ?? e).slice(0, 200)
   }
-  process.stdout.write(JSON.stringify({ systemCode, loadMs, linearBytes, loaded, error }) + "\n")
+  // The host engine's resident cost for this map: its normalised JSON IR
+  // (what src/maps.ts caches and the host loader keeps), measured after a
+  // warm-up call — the first normaliseMap initialises ~2 MiB of runtime
+  // state that belongs to the isolate, not to any map. Reading the max of
+  // V8's used heap and heapUsed; reproducible to 0.01 MiB per process.
+  const { normaliseMap } = await import("interscript")
+  normaliseMap(
+    await new Response(readFileSync(join(ROOT, "maps", "alalc-kat-Geor-Latn-1997.json"))).json(),
+  )
+  const before = gc2()
+  const keep = normaliseMap(
+    await new Response(readFileSync(join(ROOT, "maps", `${systemCode}.json`))).json(),
+  )
+  const irBytes = Math.max(0, gc2() - before)
+  if (!keep) throw new Error("unreachable")
+  process.stdout.write(
+    JSON.stringify({ systemCode, loadMs, linearBytes, loaded, error, irBytes }) + "\n",
+  )
   process.exit(0)
 }
 
@@ -133,7 +164,8 @@ while (queue.length) {
     }
   } catch (e) {
     // A source the engine cannot even walk (a 2.5.2 typo, fixed upstream)
-    // ships anyway — the footprint records the failure, the gate reports it.
+    // ships anyway — the footprint records the failure, the gate falls
+    // back to the host engine for it.
     console.warn(`dependency walk failed for ${code}: ${String(e?.message ?? e).slice(0, 120)}`)
   }
 }
@@ -165,25 +197,57 @@ async function worker() {
     const code = systemCodes[next++]
     const { stdout } = await execFileP(
       process.execPath,
-      [fileURLToPath(import.meta.url), "--child", code],
+      ["--expose-gc", fileURLToPath(import.meta.url), "--child", code],
       { encoding: "utf8", maxBuffer: 1 << 24 },
     )
     const row = JSON.parse(stdout.trim().split("\n").pop())
     footprint[code] = row.error
-      ? { error: row.error }
-      : { linearBytes: row.linearBytes, maps: row.loaded }
+      ? { error: row.error, irBytes: row.irBytes }
+      : { linearBytes: row.linearBytes, maps: row.loaded, irBytes: row.irBytes }
   }
 }
 await Promise.all(Array.from({ length: Math.min(6, availableParallelism()) }, worker))
+
+// hostBytes: what the HOST engine keeps resident for a root — its IR
+// dependency closure (the host loader follows the IR's `dependencies`),
+// summed over the per-map irBytes just measured.
+const irDependencies = (code) => {
+  const ir = JSON.parse(readFileSync(join(ROOT, "maps", `${code}.json`), "utf8"))
+  return Array.isArray(ir.dependencies) ? ir.dependencies : []
+}
+for (const code of systemCodes) {
+  const seen = new Set()
+  const todo = [code]
+  let sum = 0
+  while (todo.length) {
+    const member = todo.pop()
+    if (seen.has(member)) continue
+    seen.add(member)
+    const irBytes = footprint[member]?.irBytes
+    if (irBytes === undefined) throw new Error(`no irBytes for ${member} (closure of ${code})`)
+    sum += irBytes
+    for (const dep of irDependencies(member)) todo.push(dep)
+  }
+  footprint[code].hostBytes = sum
+}
 
 const refused = Object.values(footprint).filter((f) => f.error).length
 const sizes = Object.values(footprint)
   .map((f) => f.linearBytes ?? 0)
   .sort((a, b) => b - a)
+const hostSizes = Object.values(footprint)
+  .map((f) => f.hostBytes)
+  .sort((a, b) => b - a)
 console.log(
-  `footprint: ${systemCodes.length} systems, ${refused} unloadable, max ${(
+  `footprint: ${systemCodes.length} systems, ${refused} unloadable, wasm max ${(
     sizes[0] / 1048576
-  ).toFixed(1)} MiB, median ${(sizes[Math.floor(sizes.length / 2)] / 1048576).toFixed(1)} MiB`,
+  ).toFixed(
+    1,
+  )} MiB, median ${(sizes[Math.floor(sizes.length / 2)] / 1048576).toFixed(1)} MiB; host IR max ${(
+    hostSizes[0] / 1048576
+  ).toFixed(
+    1,
+  )} MiB, median ${(hostSizes[Math.floor(hostSizes.length / 2)] / 1048576).toFixed(1)} MiB`,
 )
 
 const manifest = {
@@ -193,7 +257,7 @@ const manifest = {
   maps_commit: commit,
   engine: glue.version(),
   measured,
-  note: "linearBytes: wasm linear memory after loading the system's closure into a fresh engine (the high-water mark the worker's memory gate admits against). loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
+  note: "linearBytes: wasm linear memory after loading the system's closure into a fresh engine. irBytes: JS heap the host engine keeps resident for the system's normalised JSON IR (warm process, fresh per system); hostBytes: the same summed over its IR dependency closure (what the host path needs for a root). The worker's memory gate (src/engine.ts) admits against all three. loadMs is machine-dependent and lives in docs/WASM-ENGINE.md, not here.",
   footprint,
   files,
 }
