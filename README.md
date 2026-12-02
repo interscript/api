@@ -15,35 +15,49 @@ Field-for-field identical to the long-running Ruby API:
 
 | field                                | behavior                        |
 | ------------------------------------ | ------------------------------- |
-| `info`                               | version JSON                    |
+| `info`                               | version + engine JSON           |
 | `systemCodes`                        | all 289 bundled transliteration systems |
 | `transliterate(systemCode!, input!)` | transliterate (1MB input cap)   |
 | `detect(input!, output!)`            | ranked `[{mapName, distance}]`  |
 
-Error strings match byte-for-byte (`Couldn't locate <code>`).
+Error strings match byte-for-byte (`Couldn't locate <code>`). By default
+the wasm engine serves 278 of the 289 systems; the nine whose maps exceed
+the runtime's memory budget answer with a named error, and
+`INTERSCRIPT_ENGINE=host` serves all 289 through the host interpreter
+([docs/WASM-ENGINE.md](docs/WASM-ENGINE.md)).
 
 ## Architecture
 
-- **Engine**: the native async interpreter from
-  [`interscript-ts`](https://github.com/interscript/interscript-ts) —
-  no regex compilation.
-- **Maps**: the full corpus (289 systems + 4 dependency libraries,
-  compiled to schema-versioned JSON IR from interscript-maps) is a
-  deploy-time asset, not part of this npm package. Deployment repos fetch
-  a pinned map artifact from `interscript/maps`, verify it, and expose it
-  through the Workers Assets binding. Immutable per release, edge-cached,
-  zero runtime third-party fetches.
+- **Engine**: the wasm engine — the
+  [`interscript-rs`](https://github.com/interscript/interscript-rs) core
+  behind `@interscript/engine-wasm`, through
+  [`interscript-ts`](https://github.com/interscript/interscript-ts)'s
+  engine contract — no regex compilation. The host interpreter over JSON
+  IR stays selectable per deployment (`INTERSCRIPT_ENGINE=host`). A
+  measured memory gate keeps the wasm arena under Workers' 128 MB
+  isolate cap: per-closure footprints are committed with the assets and
+  over-budget systems are refused, never OOM'd.
+- **Maps**: the full corpus (289 systems + 4 dependency libraries from
+  interscript-maps, at one pinned release) is a deploy-time asset in two
+  forms — JSON IR (`maps/<code>.json`, served by `GET /v1/maps/:code`
+  and run by the host engine) and ISC source (`maps/isc/<code>.isc`,
+  run by the wasm engine) — not part of this npm package. Deployment
+  repos fetch a pinned map artifact from `interscript/maps`, verify it,
+  and expose it through the Workers Assets binding. Immutable per
+  release, edge-cached, zero runtime third-party fetches.
 - **Server**: Hono + GraphQL Yoga.
 
 ## Deploy your own
 
 ```bash
 npm install @interscript/api-worker
-# Then fetch/extract a pinned interscript/maps JSON-IR artifact into ./maps.
-# Do not copy maps from this npm package; the package is code-only.
+# Then fetch/extract a pinned interscript/maps artifact into ./maps:
+# the JSON IR at the root, the ISC sources under ./maps/isc — from the
+# SAME release. Do not copy maps from this npm package; it is code-only.
 ```
 
-Minimal `wrangler.jsonc`:
+Minimal `wrangler.jsonc` (the `rules` entry is required: workerd only
+instantiates pre-compiled wasm):
 
 ```jsonc
 {
@@ -54,6 +68,7 @@ Minimal `wrangler.jsonc`:
     "directory": "./maps",
     "binding": "ASSETS",
   },
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
   "routes": [{ "pattern": "api.example.org/*" }],
 }
 ```
@@ -67,10 +82,15 @@ hits a "No loader is configured for \".node\" files" error, add the same
 alias. If you edit the config, regenerate the ambient runtime types
 with `npm run gen:types` (writes `worker-configuration.d.ts`).
 Deployment-supplied bindings that `wrangler types` cannot see — the
-`ML_ENDPOINT` var and the `ML_TOKEN` secret — are typed in
-`src/env.d.ts` (declaration merging into the generated `Env`); point
-`ML_ENDPOINT` at your inference service and set the token as a secret.
-See the [deployment repo](https://github.com/interscript/api.interscript.org)
+`ML_ENDPOINT` var, the `ML_TOKEN` secret and the optional
+`INTERSCRIPT_ENGINE` var (`"host"` selects the host interpreter; unset
+means the wasm engine) — are typed in `src/env.d.ts` (declaration merging
+into the generated `Env`); point `ML_ENDPOINT` at your inference service
+and set the token as a secret. The v2.5.2 maps release predates the ISC
+release artifact (3.x on ships one), so a deployment at 2.5.2 lays the
+ISC sources down from this repo's `maps/isc/` at the pinned commit —
+see docs/WASM-ENGINE.md §6. See the
+[deployment repo](https://github.com/interscript/api.interscript.org)
 for a complete, working example (it pins this package and fetches a
 release map artifact — the deploy commands there stay owner-run).
 
@@ -83,6 +103,7 @@ npm test               # vitest (incl. the production parity gate)
 npm run typecheck
 npm run lint
 npm run gen:types      # regenerate worker-configuration.d.ts after wrangler.jsonc edits
+npm run measure        # workerd budgets under wrangler dev (docs/WASM-ENGINE.md)
 ```
 
 Regenerating the map corpus (requires the interscript/maps and
@@ -91,6 +112,7 @@ interscript/maps release artifact):
 
 ```bash
 node scripts/build-maps.mjs /path/to/interscript/maps /path/to/interscript-ts
+npm run gen:isc -- /path/to/interscript/maps v2.5.2   # ISC sources + footprint table
 ```
 
 For production deploys, prefer a pinned release artifact from
@@ -100,8 +122,15 @@ before `wrangler deploy`.
 ## Parity
 
 `test/fixtures/parity.json` holds queries recorded from the production
-Ruby API; CI replays them against this implementation. Zero-diff is the
-release gate.
+Ruby API; CI replays them against this implementation on both engines.
+Zero-diff is the release gate. A second gate runs every embedded map
+test (8,150 rows, 267 systems) through both engines and requires
+byte-equal output.
+
+The runtime dependency is temporarily pinned to vendored tarballs of
+`interscript` 6.0.0 and `@interscript/engine-wasm` 0.4.2 at
+`interscript-ts@39a5e38` (`vendor/PROVENANCE.md` has the provenance and
+the two-line swap to published ranges).
 
 ## REST v1 (OpenAPI)
 

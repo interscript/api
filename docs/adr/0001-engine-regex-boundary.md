@@ -22,11 +22,20 @@ debated.
    (`/^\/v1\/assets\//`-shaped patterns in `src/rest.ts`) and HTML
    escaping in `src/docs.ts`. These operate on request/output shape with
    bounded, static patterns — not on map data.
-3. The vendored `interscript` engine (npm `interscript@5.x`) compiles
-   per-rule `RegExp` objects for the subset of ISC rule forms whose
-   semantics are regex-expressible. This is identical to the blessed
-   snapshot; it is the engine's dependency-pinned architecture, outside
-   this package's code.
+3. The `interscript` package carries two engines behind one contract.
+   The **wasm engine** — the interscript-rs core compiled to
+   WebAssembly (`@interscript/engine-wasm`), the worker's default since
+   the flip of 2026-12-02 (docs/WASM-ENGINE.md) — parses ISC source and
+   executes compiled rules in its own VM; **it constructs no `RegExp`
+   at all**, in this package or in its own code. The **host engine** —
+   the package's TypeScript interpreter over JSON IR, still selected by
+   the `interscript` default and by this worker behind
+   `INTERSCRIPT_ENGINE=host` — compiles per-rule `RegExp` objects for
+   the subset of ISC rule forms whose semantics are regex-expressible.
+   That compilation is the engine's dependency-pinned architecture,
+   outside this package's code, and is slated for removal upstream
+   (interscript-ts#168, which names this worker's flip as a
+   precondition); until it lands the host engine remains in the package.
 4. Workers' V8 supports `RegExp` natively; per-rule engine patterns are
    small and bounded by the map IR. Unbounded-input hazards are handled
    separately (streaming/windowing; detect under the paid CPU limit).
@@ -40,9 +49,12 @@ by `no-restricted-syntax` in `eslint.config.js`.
 
 The two named exceptions (`src/rest.ts`, `src/docs.ts`) are the blessed
 request handlers; adding a file to that exception list is an ADR decision,
-not a lint suppression. The vendored engine's internal per-rule regex
-compilation is exempt: it is the engine's architecture, and changing it is
-a dependency-pin decision, never an API-layer one.
+not a lint suppression. The engine-internal regex exemption now points at
+the wasm core, which needs none; what it still covers is the host
+engine's per-rule regex compilation — the engine's architecture, and
+changing it is a dependency-pin decision, never an API-layer one. It
+expires when interscript-ts#168 removes the host executor: after that,
+no regex compilation of map rules exists anywhere in the org.
 
 ## Consequences
 
@@ -51,4 +63,9 @@ a dependency-pin decision, never an API-layer one.
 - The engine dependency can be bumped freely for engine-internal changes;
   this ADR requires no re-litigation per release.
 - If the engine ever grows an alternative no-regex back end, adopting it
-  is a dependency-pin change recorded in a new ADR.
+  is a dependency-pin change recorded in a new ADR. The wasm engine was
+  such a back end; its adoption as the worker's default (2026-12-02,
+  docs/WASM-ENGINE.md) is recorded here rather than in a new ADR because
+  it narrows the exemption instead of widening it: the default path
+  constructs no regex, and the exempt host path is now opt-in per
+  deployment.

@@ -21,6 +21,13 @@
     "directory": "./maps",
     "binding": "ASSETS"
   },
+  // The wasm engine's binary (the interscript-rs core vendored in
+  // @interscript/engine-wasm) must reach the runtime PRE-COMPILED:
+  // workerd disallows all runtime wasm code generation, so the engine
+  // imports it as a module (src/wasm-module.ts) and this rule makes
+  // wrangler hand it over as a WebAssembly.Module. Instantiation is
+  // ~1 ms / 1.7 MiB at first use (docs/WASM-ENGINE.md).
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
   // ML_ENDPOINT and ML_TOKEN are deployment-supplied, NOT declared
   // here: this software's config carries no placeholder endpoint, and
   // `vars` would pin ML_ENDPOINT to a compile-time literal type in the

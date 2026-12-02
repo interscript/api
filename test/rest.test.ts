@@ -2,28 +2,13 @@
  * REST v1 behavior tests — same fetch-interface harness as the GraphQL
  * suite (maps served from the local maps/ directory).
  */
-import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { app } from "../src/server.js"
+import { assetsDouble } from "./support/assets.js"
 
-// Shaped like the real binding's Fetcher (fetch + connect); the tests
-// exercise fetch only.
-const assets = {
-  fetch: async (url: RequestInfo): Promise<Response> => {
-    const path = typeof url === "string" ? url : url.url
-    const name = path.substring(path.lastIndexOf("/") + 1)
-    const code = name.replace(".json", "")
-    try {
-      const body = readFileSync(`maps/${code}.json`)
-      return new Response(body, { status: 200 })
-    } catch {
-      return new Response(null, { status: 404 })
-    }
-  },
-  connect: (): Socket => {
-    throw new Error("connect is unsupported by the filesystem ASSETS double")
-  },
-}
+// The Workers ASSETS binding, doubled over the maps/ directory
+// (test/support/assets.ts).
+const assets = assetsDouble()
 const env = { ASSETS: assets }
 const JSON_HEADERS = { "content-type": "application/json" }
 

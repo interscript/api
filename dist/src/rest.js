@@ -18,9 +18,9 @@
  */
 import { Hono } from "hono";
 import { API_VERSION, detectResolver, setAssets, transliterateResolver } from "./resolvers.js";
-import { InputTooLongError, MapNotFoundError } from "./errors.js";
+import { EngineMemoryBudgetError, InputTooLongError, MapNotFoundError } from "./errors.js";
 import { INFER_TIMEOUT_MS, LIMITS } from "./limits.js";
-import { bundledSystemCodes } from "./engine.js";
+import { bundledSystemCodes, engineName } from "./engine.js";
 import { getModel, listModels, MODELS_INDEX_VERSION } from "./models.js";
 import { isEdgeIneligible, MlError, runModel } from "./ml.js";
 import { OPENAPI } from "./openapi.js";
@@ -55,7 +55,7 @@ rest.get("/openapi.json", (c) => c.json(OPENAPI));
 rest.get("/v1/info", (c) => c.json({
     api_version: "1.0.0",
     engine_version: API_VERSION,
-    engine: "interscript-ts@native-interpreter",
+    engine: engineName(),
     maps: bundledSystemCodes().length,
     models: listModels().length,
     models_index_version: MODELS_INDEX_VERSION,
@@ -103,6 +103,12 @@ rest.post("/v1/transliterate", async (c) => {
         }
         if (e instanceof MapNotFoundError) {
             return errorResponse(404, "map_not_found", e.message);
+        }
+        if (e instanceof EngineMemoryBudgetError) {
+            // Deterministic for the deployment (docs/WASM-ENGINE.md): the
+            // system's maps do not fit the wasm memory budget; a retry
+            // changes nothing.
+            return errorResponse(500, "engine_memory_budget", e.message);
         }
         return errorResponse(500, "engine_error", String(e));
     }

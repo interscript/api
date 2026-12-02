@@ -3,7 +3,7 @@
  * arrives via the Yoga context (yoga.fetch(request, env, ctx)).
  */
 import { MapNotFoundError as EngineMapNotFoundError } from "interscript";
-import { detect, transliterate, bundledSystemCodes } from "./engine.js";
+import { detect, engineName, transliterate, bundledSystemCodes } from "./engine.js";
 import { InputTooLongError, MapNotFoundError } from "./errors.js";
 import { INFER_TIMEOUT_MS, LIMITS } from "./limits.js";
 export const API_VERSION = "3.0.0-cloudflare.1";
@@ -57,7 +57,7 @@ export function requireAssets() {
 export async function info() {
     return JSON.stringify({
         version: API_VERSION,
-        engine: "interscript-ts@native-interpreter",
+        engine: engineName(),
     });
 }
 export function systemCodesResolver() {

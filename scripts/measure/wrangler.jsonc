@@ -1,0 +1,18 @@
+// Measurement harness config (scripts/measure-workerd.mjs): the real
+// worker with the probe entry, same assets, same wasm rule. Never
+// deployed.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "interscript-api-measure",
+  "main": "worker.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../../maps",
+    "binding": "ASSETS",
+  },
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
+  "alias": {
+    "onnxruntime-node": "../../stubs/onnxruntime-node.js",
+  },
+}
