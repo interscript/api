@@ -28,6 +28,8 @@ export interface ModelEntry {
 
 interface ModelIndex {
   version: number
+  /** models.yaml's rename table: old id -> current id. */
+  aliases?: Record<string, string>
   models: ModelEntry[]
 }
 
@@ -37,8 +39,14 @@ export function listModels(): ModelEntry[] {
   return data.models
 }
 
+/** The current id for `id`: itself, or its rename target. */
+export function resolveModelId(id: string): string {
+  return data.aliases?.[id] ?? id
+}
+
 export function getModel(id: string): ModelEntry | undefined {
-  return data.models.find((m) => m.id === id)
+  const current = resolveModelId(id)
+  return data.models.find((m) => m.id === current)
 }
 
 export const MODELS_INDEX_VERSION = data.version
