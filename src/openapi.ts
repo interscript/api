@@ -171,11 +171,11 @@ export const OPENAPI = {
               schema: { $ref: "#/components/schemas/InferRequest" },
               examples: {
                 hebrew: {
-                  value: { model: "heb-diac-1.0", input: "שלום עליכם" },
+                  value: { model: "heb-vocalized-1.0", input: "שלום עליכם" },
                   summary: "Hebrew nikud restoration",
                 },
                 urdu: {
-                  value: { model: "urd-g2p-1.0", input: "اردو" },
+                  value: { model: "urd-ipa-1.0", input: "اردو" },
                   summary: "Urdu grapheme-to-phoneme",
                 },
               },
@@ -247,7 +247,7 @@ export const OPENAPI = {
           model: {
             type: "string",
             description: "A model id from GET /v1/models",
-            examples: ["heb-diac-1.0"],
+            examples: ["heb-vocalized-1.0"],
           },
           input: { type: "string", maxLength: 4000 },
         },

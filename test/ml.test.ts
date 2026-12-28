@@ -97,11 +97,11 @@ describe("POST /v1/infer edge-first dispatch", () => {
 
   it("falls back to the proxy (503 unconfigured) for oversized plane artifacts", async () => {
     const { rest } = await import("../src/rest.js")
-    // heb-diac-plane-2.0 is 416MB — over the in-worker budget, no
+    // heb-vocalized-plane-2.0 is 416MB — over the in-worker budget, no
     // ML_ENDPOINT configured in tests -> proxy path -> 503
     const res = await rest.request("/v1/infer", {
       method: "POST",
-      body: JSON.stringify({ model: "heb-diac-plane-2.0", input: "שלום" }),
+      body: JSON.stringify({ model: "heb-vocalized-plane-2.0", input: "שלום" }),
     })
     expect(res.status).toBe(503)
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe(

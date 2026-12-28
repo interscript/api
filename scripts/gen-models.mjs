@@ -23,6 +23,9 @@ const fields = [
 ]
 const projection = {
   version: data.version ?? 1,
+  // models.yaml's rename table (old id -> current id) — old ids stay
+  // resolvable (index-alias semantics, zero breakage).
+  aliases: data.renames ?? {},
   models: Object.entries(data.models).map(([id, m]) =>
     Object.fromEntries([
       ["id", id],
