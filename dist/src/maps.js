@@ -21,9 +21,19 @@
 import { MapNotFoundError, normaliseMap, } from "interscript";
 import iscManifest from "../maps/isc/manifest.json";
 import { systemCodes } from "../maps/manifest.js";
-// These four are dependency libraries, not user-addressable systems —
-// the Ruby API lists maps only (var-* FAMILY maps are real systems).
-const LIBRARIES = new Set(["unicode", "posix", "var-Cyrl", "var-kor"]);
+// These are dependency libraries (the release's libs/ directory), not
+// user-addressable systems — the Ruby API lists maps only (var-* FAMILY
+// maps are real systems).
+const LIBRARIES = new Set([
+    "ara-latn-233-2026",
+    "hebr-latn",
+    "jawi-latn",
+    "posix",
+    "thai-latn",
+    "unicode",
+    "var-Cyrl",
+    "var-kor",
+]);
 // ML-backed systems: the Ruby API's detection skips them per-map when no
 // model runtime is configured (the deployed Lambda has none); detection
 // here matches that behavior. transliterate() on them reports the same

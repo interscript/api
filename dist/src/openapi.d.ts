@@ -7,7 +7,7 @@ export declare const OPENAPI: {
     readonly info: {
         readonly title: "Interscript API";
         readonly version: "1.0.0";
-        readonly description: "Transliteration and neural text processing. All 289 maps run in-edge: 278 on the interscript wasm engine (the interscript-rs core), the other 11 on the interscript-ts host interpreter as a per-request fallback (x-interscript-engine / x-interscript-engine-reason on every response say which served it; GET /v1/info lists the fallback set). Neural models (diacritization, grapheme-to-phoneme) run on Interscript's inference service. GraphQL remains available at POST /graphql.";
+        readonly description: "Transliteration and neural text processing. All 457 maps run in-edge: 446 on the interscript wasm engine (the interscript-rs core), the other 11 on the interscript-ts host interpreter as a per-request fallback (x-interscript-engine / x-interscript-engine-reason on every response say which served it; GET /v1/info lists the fallback set). Neural models (diacritization, grapheme-to-phoneme) run on Interscript's inference service. GraphQL remains available at POST /graphql.";
         readonly license: {
             readonly name: "BSD-3-Clause";
         };
@@ -264,14 +264,14 @@ export declare const OPENAPI: {
                             readonly examples: {
                                 readonly hebrew: {
                                     readonly value: {
-                                        readonly model: "heb-diac-1.0";
+                                        readonly model: "heb-vocalized-1.0";
                                         readonly input: "שלום עליכם";
                                     };
                                     readonly summary: "Hebrew nikud restoration";
                                 };
                                 readonly urdu: {
                                     readonly value: {
-                                        readonly model: "urd-g2p-1.0";
+                                        readonly model: "urd-ipa-1.0";
                                         readonly input: "اردو";
                                     };
                                     readonly summary: "Urdu grapheme-to-phoneme";
@@ -370,7 +370,7 @@ export declare const OPENAPI: {
                     readonly model: {
                         readonly type: "string";
                         readonly description: "A model id from GET /v1/models";
-                        readonly examples: readonly ["heb-diac-1.0"];
+                        readonly examples: readonly ["heb-vocalized-1.0"];
                     };
                     readonly input: {
                         readonly type: "string";

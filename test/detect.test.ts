@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { detect, engineStatus, setEngineKind } from "../src/engine.js"
-import { detectInputScript } from "../src/scripts.js"
+import { FAMILIES, SCRIPT_RANGES, detectInputScript } from "../src/scripts.js"
+import { mapScripts } from "../maps/scripts.js"
 import { assetsDouble } from "./support/assets.js"
 
 const assets = assetsDouble()
@@ -12,6 +13,23 @@ describe("detectInputScript", () => {
     expect(detectInputScript("한국")).toBe("Hang")
     expect(detectInputScript("Привет")).toBe("Cyrl")
     expect(detectInputScript(" தமிழ் ")).toBe("Taml")
+  })
+
+  it("detects the scripts the v3.3.2 corpus adds", () => {
+    expect(detectInputScript("ខ្មែរ")).toBe("Khmr")
+    expect(detectInputScript("ລາວ")).toBe("Laoo")
+    expect(detectInputScript("မြန်မာ")).toBe("Mymr")
+    expect(detectInputScript("བོད་")).toBe("Tibt")
+    expect(detectInputScript("ܣܘܪܝܝܐ")).toBe("Syrc")
+    expect(detectInputScript("ꦗꦮ")).toBe("Java")
+    expect(detectInputScript("ᏣᎳᎩ")).toBe("Cher")
+    expect(detectInputScript("ᐃᓄᒃ")).toBe("Cans")
+    expect(detectInputScript("ᬩᬮᬶ")).toBe("Bali")
+    expect(detectInputScript("ⵜⴰⵎⴰⵣⵉⵖⵜ")).toBe("Tfng")
+    expect(detectInputScript("ⲧⲙⲛⲧⲣⲙⲛⲕⲏⲙⲉ")).toBe("Copt")
+    expect(detectInputScript("𐐷")).toBe("Dsrt")
+    expect(detectInputScript("ꕙꔤ")).toBe("Vaii")
+    expect(detectInputScript("ⴀⴁⴂ")).toBe("Geok")
   })
 
   it("prefers the non-Latin script in mixed input", () => {
@@ -29,13 +47,26 @@ describe("detectInputScript", () => {
   })
 })
 
+describe("corpus script coverage", () => {
+  it("every declared source script is reachable from a detected script", () => {
+    const declared = new Set(Object.values(mapScripts).filter((s): s is string => !!s))
+    const reachable = new Set<string>(Object.values(FAMILIES).flat())
+    expect([...declared].filter((s) => !reachable.has(s))).toEqual([])
+  })
+
+  it("every family's detected script carries a range", () => {
+    const ranged = new Set(SCRIPT_RANGES.map(([name]) => name))
+    expect(Object.keys(FAMILIES).filter((d) => !ranged.has(d))).toEqual([])
+  })
+})
+
 describe("detect prefilter", () => {
   it("only loads maps whose source script matches the input", async () => {
     assets.fetched.length = 0
     const results = await detect(assets, "ქართული", "kʻartʻuli")
-    // 8 Georgian-source systems, not the full 288-map walk. The wasm
+    // 9 Georgian-source systems, not the full corpus walk. The wasm
     // engine reads one ISC source per system (no dependencies here).
-    expect(assets.fetched.length).toBeLessThanOrEqual(10)
+    expect(assets.fetched.length).toBeLessThanOrEqual(12)
     expect(assets.fetched.every((path) => path.startsWith("/isc/"))).toBe(true)
     expect(results[0]).toMatchObject({ mapName: "alalc-kat-Geor-Latn-1997", distance: 0 })
   })

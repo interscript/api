@@ -1,6 +1,100 @@
 {
     "version": 1,
+    "aliases": {
+        "ara-diac-1.0": "ara-vocalized-1.0",
+        "ara-diac-2.0": "ara-vocalized-2.0",
+        "ara-diac-2.0-int8": "ara-vocalized-2.0-int8",
+        "ara-diac-layerdrop-1.0": "ara-vocalized-layerdrop-1.0",
+        "ara-diac-layerdrop-1.0-int4": "ara-vocalized-layerdrop-1.0-int4",
+        "ara-diac-layerdrop-1.0-int8": "ara-vocalized-layerdrop-1.0-int8",
+        "ara-diac-news-1.0": "ara-vocalized-news-1.0",
+        "ara-diac-plane-1.0": "ara-vocalized-plane-1.0",
+        "ara-diac-plane-large-1.0": "ara-vocalized-plane-large-1.0",
+        "ara-diac-small-1.0": "ara-vocalized-small-1.0",
+        "ara-diac-small-1.0-int8": "ara-vocalized-small-1.0-int8",
+        "ara-diac-small-2.0": "ara-vocalized-small-2.0",
+        "ara-diac-small-2.0-int8": "ara-vocalized-small-2.0-int8",
+        "ara-diac-small-2.1": "ara-vocalized-small-2.1",
+        "ara-diac-small-2.1-fp16": "ara-vocalized-small-2.1-fp16",
+        "ara-diac-small-2.1-int8": "ara-vocalized-small-2.1-int8",
+        "ara-diac-small-int8static-2.1": "ara-vocalized-small-int8static-2.1",
+        "fas-diac-base-1.0": "fas-vocalized-base-1.0",
+        "fas-g2p-1.0": "fas-phonemic-1.0",
+        "heb-diac-1.0": "heb-vocalized-1.0",
+        "heb-diac-1.1": "heb-vocalized-1.1",
+        "heb-diac-plane-1.0": "heb-vocalized-plane-1.0",
+        "heb-diac-plane-2.0": "heb-vocalized-plane-2.0",
+        "heb-diac-small-1.0": "heb-vocalized-small-1.0",
+        "tha-g2p-base-1.0": "tha-phonemic-base-1.0",
+        "tha-g2p-small-1.0": "tha-phonemic-small-1.0",
+        "tha-g2p-small-1.0-int4": "tha-phonemic-small-1.0-int4",
+        "urd-diac-1.0": "urd-vocalized-1.0",
+        "urd-diac-2.0": "urd-vocalized-2.0",
+        "urd-diac-base-1.0": "urd-vocalized-base-1.0",
+        "urd-g2p-1.0": "urd-ipa-1.0",
+        "urd-g2p-base-1.0": "urd-ipa-base-1.0"
+    },
     "models": [
+        {
+            "id": "khm-phonemic-1.0",
+            "kind": null,
+            "task": "g2p",
+            "scripts": null,
+            "precision": "fp32",
+            "filename": "khm-phonemic-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/khm-phonemic-1.0/khm-phonemic-1.0.zip",
+            "parts": null,
+            "sha256": "b1eb0cd613fbd06a33f4ec15902f6e425469be89606f629f5e10bd45ac6d4283",
+            "size": 1112390964,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 24.5,
+                    "protocol": "dev CER, multi-task test split (997 rows), single-row greedy",
+                    "source": "run-090-khm-multi oepoch-2 eval (WO88; like-for-like vs legacy 27.57%)"
+                },
+                {
+                    "name": "cer_legacy_split",
+                    "value": 24.16,
+                    "protocol": "dev CER after the accidental resume-extend (oepoch-7)",
+                    "source": "run-090-khm-multi oepoch-7 eval"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0032,
+                "row_exact_match": 0.9867,
+                "note": "torch vs shipped zip, single-row greedy, 600 secryst-split rows (run-090-khm-parity, 2026-10-27)"
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "tha-phonemic-1.0",
+            "kind": null,
+            "task": "g2p",
+            "scripts": null,
+            "precision": "fp32",
+            "filename": "tha-phonemic-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/tha-phonemic-1.0/tha-phonemic-1.0.zip",
+            "parts": null,
+            "sha256": "cbee359e3d7ac4be05800044463ea4d3bdcb4bdd8dcb5a6545aaeca1e2aa6993",
+            "size": 1111068394,
+            "metrics": [
+                {
+                    "name": "per",
+                    "value": 19.29,
+                    "protocol": "phoneme-token PER, clean v1 test split (3,210 rows), single-row greedy",
+                    "source": "interscript/interscript-train run-080-thai-lex-v6a eval (run-080-thai-lex-v6a/eval-verdict.json lineage; WO67)"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0001,
+                "row_exact_match": 0.9917,
+                "note": "torch vs shipped zip, single-row greedy, 600 clean-split rows (run-080-thai-v6a-parity-3, 2026-10-24). The two earlier red runs tested a mislabeled wrong-model export (the R8_RUN env trap); the corrected artifact is proven exact — encoder hidden 0.000000, step-1 logits 0.0000 (run-080-thai-parity-dbg-2)."
+            },
+            "license": "BSD-3-Clause"
+        },
         {
             "id": "khm-latn-1.0",
             "kind": null,
@@ -31,7 +125,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "urd-g2p-1.0",
+            "id": "urd-ipa-1.0",
             "kind": null,
             "task": "g2p",
             "scripts": ["Arab", "IPA"],
@@ -60,7 +154,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "urd-diac-1.0",
+            "id": "urd-vocalized-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -84,7 +178,57 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "heb-diac-1.0",
+            "id": "urd-vocalized-2.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "urd-vocalized-2.0-int8-dynamic.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/urd-vocalized-2.0/urd-vocalized-2.0-int8-dynamic.zip",
+            "parts": null,
+            "sha256": "02fa02d9bab70d044bf294e5e721ffe61df2e5cb7510fec582f60bef48671722",
+            "size": 261064847,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 3.641,
+                    "protocol": "greedy decode; 11,940 held-out; full-split raw CER, WO37 protocol (gate 0.0377, champion urd-vocalized-1.0 3.74); ByT5-small clean-room distill student (run-096), 3 epochs",
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-096-urd-vocalized-20-quality-gate-pass-and-clean-room-clause-16e-2026-11-24"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0062
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "urd-vocalized-2.1",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "urd-vocalized-2.1-int8-dynamic.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/urd-vocalized-2.1/urd-vocalized-2.1-int8-dynamic.zip",
+            "parts": null,
+            "sha256": "993a441144342db400f9db912f133cb992f9c593710d1e78d111729c6c8f5525",
+            "size": 261179496,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 3.632,
+                    "protocol": "greedy decode; 11,940 held-out; full-split raw CER, WO37 protocol (gate 0.0377, champion urd-vocalized-1.0 3.74, distilled urd-vocalized-2.0 3.641); ByT5-small direct-gold student (run-097), 3 epochs",
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-097-urd-vocalized-21-direct-gold-quality-gate-pass-and-calibrated-clause-16e-2026-11-25"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0671
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "heb-vocalized-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Hebr", "Hebr"],
@@ -124,7 +268,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "tha-g2p-base-1.0",
+            "id": "tha-phonemic-base-1.0",
             "kind": null,
             "task": "g2p",
             "scripts": ["Thai", "IPA"],
@@ -164,7 +308,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "tha-g2p-small-1.0",
+            "id": "tha-phonemic-small-1.0",
             "kind": null,
             "task": "g2p",
             "scripts": ["Thai", "IPA"],
@@ -198,13 +342,13 @@
             "license": null
         },
         {
-            "id": "tha-g2p-small-1.0-int4",
+            "id": "tha-phonemic-small-1.0-int4",
             "kind": null,
             "task": "g2p",
             "scripts": ["Thai", "IPA"],
             "precision": "int4",
-            "filename": "tha-g2p-small-1.0-int4.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/tha-g2p-small-1.0/tha-g2p-small-1.0-int4.zip",
+            "filename": "tha-phonemic-small-1.0-int4.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/tha-g2p-small-1.0/tha-phonemic-small-1.0-int4.zip",
             "parts": null,
             "sha256": "e5d12a3d65c6ac39fa08f52c975c99ff7a51c3e7b7aca7fbb461d2de2345e4cb",
             "size": 201958073,
@@ -232,7 +376,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "heb-diac-small-1.0",
+            "id": "heb-vocalized-small-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Hebr", "Hebr"],
@@ -261,7 +405,7 @@
             "license": null
         },
         {
-            "id": "fas-g2p-1.0",
+            "id": "fas-phonemic-1.0",
             "kind": null,
             "task": "g2p",
             "scripts": ["Arab", "Latn"],
@@ -301,7 +445,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-1.0",
+            "id": "ara-vocalized-small-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -340,7 +484,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "heb-diac-1.1",
+            "id": "heb-vocalized-1.1",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Hebr", "Hebr"],
@@ -380,7 +524,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-1.0",
+            "id": "ara-vocalized-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -420,13 +564,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-1.0-int8",
+            "id": "ara-vocalized-small-1.0-int8",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-small-1.0-int8.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-1.0/ara-diac-small-1.0-int8.zip",
+            "filename": "ara-vocalized-small-1.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-1.0/ara-vocalized-small-1.0-int8.zip",
             "parts": null,
             "sha256": "af247d837bee7e755b5287102cfb715c48dc90c2cf41ec1c41e7238e1a72b678",
             "size": 256959713,
@@ -459,7 +603,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-2.0",
+            "id": "ara-vocalized-small-2.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -488,13 +632,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-2.0-int8",
+            "id": "ara-vocalized-small-2.0-int8",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-small-2.0-int8.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.0/ara-diac-small-2.0-int8.zip",
+            "filename": "ara-vocalized-small-2.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.0/ara-vocalized-small-2.0-int8.zip",
             "parts": null,
             "sha256": "f4d07acdaf9c18cded97e15e0c5636e6cee90de2fa32c5a373a44c0cc912bf50",
             "size": 264043016,
@@ -517,7 +661,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-2.0",
+            "id": "ara-vocalized-2.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -567,13 +711,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-2.0-int8",
+            "id": "ara-vocalized-2.0-int8",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-2.0-int8.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-2.0/ara-diac-2.0-int8.zip",
+            "filename": "ara-vocalized-2.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-2.0/ara-vocalized-2.0-int8.zip",
             "parts": null,
             "sha256": "7f1d55d43f97564ad62fc14a7e0cabe52c01d8298b747677a75900de748bb6c6",
             "size": 519207340,
@@ -606,7 +750,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-2.1",
+            "id": "ara-vocalized-small-2.1",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -635,13 +779,13 @@
             "license": null
         },
         {
-            "id": "ara-diac-small-2.1-int8",
+            "id": "ara-vocalized-small-2.1-int8",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-small-2.1-int8.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.1/ara-diac-small-2.1-int8.zip",
+            "filename": "ara-vocalized-small-2.1-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.1/ara-vocalized-small-2.1-int8.zip",
             "parts": null,
             "sha256": "9b4e4aad2ab53a8cfbec432a78e27b409376627243aec3fd043f06574552a32b",
             "size": 267965657,
@@ -664,7 +808,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-layerdrop-1.0",
+            "id": "ara-vocalized-layerdrop-1.0",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -693,13 +837,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-layerdrop-1.0-int8",
+            "id": "ara-vocalized-layerdrop-1.0-int8",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-layerdrop-1.0-int8.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-layerdrop-1.0/ara-diac-layerdrop-1.0-int8.zip",
+            "filename": "ara-vocalized-layerdrop-1.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-layerdrop-1.0/ara-vocalized-layerdrop-1.0-int8.zip",
             "parts": null,
             "sha256": "68dcc06cd8861e017c4d4912ce3e1fe057d78b79b0a7b6246ae8603c99930963",
             "size": 191603048,
@@ -722,13 +866,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-layerdrop-1.0-int4",
+            "id": "ara-vocalized-layerdrop-1.0-int4",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int4",
-            "filename": "ara-diac-layerdrop-1.0-int4.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-layerdrop-1.0/ara-diac-layerdrop-1.0-int4.zip",
+            "filename": "ara-vocalized-layerdrop-1.0-int4.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-layerdrop-1.0/ara-vocalized-layerdrop-1.0-int4.zip",
             "parts": null,
             "sha256": "352e02105645a6e283e2c3602505bea0e90085b741666fd863e478e4835e7bc9",
             "size": 145195702,
@@ -751,13 +895,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-2.1-fp16",
+            "id": "ara-vocalized-small-2.1-fp16",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "fp16",
-            "filename": "ara-diac-small-2.1-fp16.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.1/ara-diac-small-2.1-fp16.zip",
+            "filename": "ara-vocalized-small-2.1-fp16.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-small-2.1/ara-vocalized-small-2.1-fp16.zip",
             "parts": null,
             "sha256": "395ee72137d1cdfa9cd53bf167ad0d2f5fe5cbf9a5b62f118e0c9e0fa63c972d",
             "size": 706351903,
@@ -780,7 +924,7 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-small-int8static-2.1",
+            "id": "ara-vocalized-small-int8static-2.1",
             "kind": null,
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
@@ -809,13 +953,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-plane-1.0",
+            "id": "ara-vocalized-plane-1.0",
             "kind": "plane",
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-plane-1.0.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-plane-1.0/ara-diac-plane-1.0.zip",
+            "filename": "ara-vocalized-plane-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-plane-1.0/ara-vocalized-plane-1.0.zip",
             "parts": null,
             "sha256": "1310204e36acc4fcbb988e9f9c46cf6422e7ea3860bd467fb469ea0ad4d39ef3",
             "size": 219076965,
@@ -835,13 +979,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "ara-diac-plane-large-1.0",
+            "id": "ara-vocalized-plane-large-1.0",
             "kind": "plane",
             "task": "diacritization",
             "scripts": ["Arab", "Arab"],
             "precision": "int8",
-            "filename": "ara-diac-plane-large-1.0.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-plane-large-1.0/ara-diac-plane-large-1.0.zip",
+            "filename": "ara-vocalized-plane-large-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-plane-large-1.0/ara-vocalized-plane-large-1.0.zip",
             "parts": null,
             "sha256": "a66df2e12ddc935e8ab59836fd45486f17ac40b764c1619c03b2b0e191608a52",
             "size": 866052488,
@@ -866,13 +1010,44 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "heb-diac-plane-1.0",
+            "id": "ara-vocalized-news-1.0",
+            "kind": "imf-v1",
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "ara-vocalized-news-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-news-1.0/ara-vocalized-news-1.0.zip",
+            "parts": null,
+            "sha256": "e5a52b1530dfa6d6c7ef8970443206ce33af865d0337a58d145945adab33484e",
+            "size": 399018923,
+            "metrics": [
+                {
+                    "name": "wer_wikinews2024_multiref",
+                    "value": 4.0976,
+                    "source": "interscript/interscript-models docs/RESULTS.md#wo35--the-alternate-format-scoring-artifact-ood-corrects-1003--410156-2026-10-10"
+                },
+                {
+                    "name": "der_wikinews2024_multiref",
+                    "value": 1.5606,
+                    "source": "interscript/interscript-models docs/RESULTS.md#wo35--the-alternate-format-scoring-artifact-ood-corrects-1003--410156-2026-10-10"
+                },
+                {
+                    "name": "der_total_greedy",
+                    "value": 5.4814,
+                    "source": "interscript/interscript-models docs/RESULTS.md#wo35--the-alternate-format-scoring-artifact-ood-corrects-1003--410156-2026-10-10"
+                }
+            ],
+            "parity": null,
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "heb-vocalized-plane-1.0",
             "kind": "plane",
             "task": "diacritization",
             "scripts": ["Hebr", "Hebr"],
             "precision": "int8",
-            "filename": "heb-diac-plane-1.0.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/heb-diac-plane-1.0/heb-diac-plane-1.0.zip",
+            "filename": "heb-vocalized-plane-1.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/heb-diac-plane-1.0/heb-vocalized-plane-1.0.zip",
             "parts": null,
             "sha256": "dd9ae811c60c38f28ead57bdefa022b281867401ee13e38563b990eaf7f81f95",
             "size": 219322007,
@@ -887,13 +1062,13 @@
             "license": "BSD-3-Clause"
         },
         {
-            "id": "heb-diac-plane-2.0",
+            "id": "heb-vocalized-plane-2.0",
             "kind": "plane",
             "task": "diacritization",
             "scripts": ["Hebr", "Hebr"],
             "precision": "int8",
-            "filename": "heb-diac-plane-2.0.zip",
-            "url": "https://github.com/interscript/interscript-models/releases/download/heb-diac-plane-2.0/heb-diac-plane-2.0.zip",
+            "filename": "heb-vocalized-plane-2.0.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/heb-diac-plane-2.0/heb-vocalized-plane-2.0.zip",
             "parts": null,
             "sha256": "9c8f0432294ebae6abc847ddb79572c1ab979f4851f03d44a9bb6495ba767a9e",
             "size": 415901226,
@@ -905,6 +1080,305 @@
                 }
             ],
             "parity": null,
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "heb-vocalized-plane-3.0",
+            "kind": "plane",
+            "task": "diacritization",
+            "scripts": ["Hebr", "Hebr"],
+            "precision": "int8",
+            "filename": "heb-vocalized-plane-3.0-int8-dynamic.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/heb-vocalized-plane-3.0/heb-vocalized-plane-3.0-int8-dynamic.zip",
+            "parts": null,
+            "sha256": "d6833fc79751ad39ee6a6a7d45632038997ec060955e46f77d39c1fdb848959a",
+            "size": 416041780,
+            "metrics": [
+                {
+                    "name": "der_total_greedy",
+                    "value": 6.6078,
+                    "source": "interscript/interscript-models docs/RESULTS.md#wo92-stage-2-cleared--run-094-gold-sft-der-66078-vs-crown-818-157pp-the-curriculum-verdict-confirms-on-the-plane-lineage-2026-11-20"
+                },
+                {
+                    "name": "der_crown_baseline",
+                    "value": 8.18,
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-022-heb-plane-base--818-der-at-the-artifact-level-gate-cleared-hebrew--430pp-2026-10-07"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "der_delta": 0.0549,
+                "cer_delta": 0.3629
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "urd-ipa-base-1.0",
+            "kind": null,
+            "task": "g2p",
+            "scripts": ["Arab", "IPA"],
+            "precision": "fp32",
+            "filename": "urd-g2p-base-1.0-fp32.zip",
+            "url": null,
+            "parts": [
+                {
+                    "url": "https://github.com/interscript/interscript-models/releases/download/urd-g2p-base-1.0/urd-g2p-base-1.0-fp32.zip.part-00",
+                    "sha256": "e2ffe9bf8114e26b731d4469a262b2d17d0a8f6ceced611c641e7d69bca804de",
+                    "size": 1500000000
+                },
+                {
+                    "url": "https://github.com/interscript/interscript-models/releases/download/urd-g2p-base-1.0/urd-g2p-base-1.0-fp32.zip.part-01",
+                    "sha256": "72695f23f42f8eef9d81c8284d02cbf743986fd836aa1568cf11a08fc75acd36",
+                    "size": 659598918
+                }
+            ],
+            "sha256": "d3e35dd435bf18fedec03d4a15bba097fca743737b729312fa08f4fdcac24282",
+            "size": 2159598918,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 15.65,
+                    "protocol": "greedy decode, full 12699-row test split, row-mean",
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-059-urd-g2p-base-gate-pass"
+                },
+                {
+                    "name": "cer_normalized",
+                    "value": 10.75,
+                    "protocol": "greedy decode, full 12699-row test split, row-mean",
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-059-urd-g2p-base-gate-pass"
+                }
+            ],
+            "parity": {
+                "samples": 500,
+                "cer_delta": 0
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "ara-diac-news-1.1",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "fp32",
+            "filename": "ara-diac-news-1.1.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/ara-diac-news-1.1/ara-diac-news-1.1.zip",
+            "parts": null,
+            "sha256": "2f55e2a3c9e97da3666ef236e8ba31a24399257c9cc448363cc19f96541eb3ba",
+            "size": 2160091218,
+            "metrics": [
+                {
+                    "name": "wer_wikinews2024_multiref",
+                    "value": 8.85,
+                    "protocol": "greedy decode, first-alternate protocol, WikiNews-2024 multiref (WO35)",
+                    "source": "interscript/interscript-models docs/RESULTS.md"
+                },
+                {
+                    "name": "der_total_greedy",
+                    "value": 2.84,
+                    "protocol": "greedy decode, first-alternate protocol, WikiNews-2024 multiref (WO35)",
+                    "source": "interscript/interscript-models docs/RESULTS.md"
+                }
+            ],
+            "parity": null,
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "urd-vocalized-base-1.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "fp16",
+            "filename": "urd-diac-base-1.0-fp16.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/urd-diac-base-1.0/urd-diac-base-1.0-fp16.zip",
+            "parts": null,
+            "sha256": "6818469cbeeb58b822279c06e921669e4e79dc174d0b54c37a1be34687068252",
+            "size": 1347488093,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 3.57,
+                    "source": "interscript/interscript-models docs/RESULTS.md#run-066-urd-diac-base-gate-pass-and-artifact-parity-2026-10-19"
+                }
+            ],
+            "parity": {
+                "samples": 500,
+                "cer_delta": 0.07
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "fas-vocalized-base-1.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "fas-vocalized-base-1.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/fas-vocalized-base-1.0/fas-vocalized-base-1.0-int8.zip",
+            "parts": null,
+            "sha256": "7c7946a96f20796f3196c912979434909e1f504442536a64e6d1be7015760d73",
+            "size": 1770153205,
+            "metrics": [
+                {
+                    "name": "docs_cer_row_mean_clean",
+                    "value": 0.6527,
+                    "source": "isx-training:/run-078-fas-diac-base-best-clean-eval/eval-verdict.json (WO94 ledger models#496)"
+                },
+                {
+                    "name": "docs_cer_row_mean_historical",
+                    "value": 0.603,
+                    "source": "interscript-models models.yaml fas-vocalized-base-1.0 entry (instrument finding in WO94 ledger models#496)"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0769
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "urd-vocalized-int8static-1.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "urd-vocalized-int8static-1.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/urd-vocalized-int8static-1.0/urd-vocalized-int8static-1.0-int8.zip",
+            "parts": null,
+            "sha256": "ec9f7ba71a1f46ae8a676c49b2372e99e5edf7b0e5d5831702be3deee29d42a3",
+            "size": 509376958,
+            "metrics": [
+                {
+                    "name": "cer",
+                    "value": 3.74,
+                    "source": "rababa-urdu/docs/RESULTS.md#diacritization-urdu-text--text--haraqat"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0046
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "heb-vocalized-int8static-1.1",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Hebr", "Hebr"],
+            "precision": "int8",
+            "filename": "heb-vocalized-int8static-1.1-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/heb-vocalized-int8static-1.1/heb-vocalized-int8static-1.1-int8.zip",
+            "parts": null,
+            "sha256": "6de2af11fd1c178844ad42d017003085369c197af9b03e39ee968b2775249178",
+            "size": 1024275398,
+            "metrics": [
+                {
+                    "name": "der_greedy",
+                    "value": 16.44,
+                    "source": "rababa/docs/RESULTS.md#hebrew-diacritization"
+                },
+                {
+                    "name": "der_beam4",
+                    "value": 16.43,
+                    "source": "rababa/docs/RESULTS.md#hebrew-diacritization"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.4796
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "multi-vocalized-base-1.0-ur",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "multi-vocalized-base-1.0-ur-int8-r2.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/multi-vocalized-base-1.0/multi-vocalized-base-1.0-ur-int8-r2.zip",
+            "parts": null,
+            "sha256": "a6a76d74cf12fdefba179d4d61d06198a7a8a6de9f39f9b290f0700f455594b9",
+            "size": 1770872863,
+            "metrics": [
+                {
+                    "name": "ur_cer_row_mean",
+                    "value": 0.03604,
+                    "source": "isx-training:/run-098-multi-vocalized/verdict.json (WO95 ledger models#495)"
+                },
+                {
+                    "name": "he_der_corpus",
+                    "value": 5.3075,
+                    "source": "isx-training:/run-098-multi-vocalized/verdict.json (WO95 ledger models#495)"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0348
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "multi-vocalized-base-1.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Hebr", "Hebr"],
+            "precision": "int8",
+            "filename": "multi-vocalized-base-1.0-int8-r2.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/multi-vocalized-base-1.0/multi-vocalized-base-1.0-int8-r2.zip",
+            "parts": null,
+            "sha256": "35e8bea25e72d7c87b1ab3b8af40f248862d2afd249c3d2bcf00a80fb78ee659",
+            "size": 1770872877,
+            "metrics": [
+                {
+                    "name": "ur_cer_row_mean",
+                    "value": 0.03604,
+                    "source": "isx-training:/run-098-multi-vocalized/verdict.json (WO95 ledger models#495)"
+                },
+                {
+                    "name": "he_der_corpus",
+                    "value": 5.3075,
+                    "source": "isx-training:/run-098-multi-vocalized/verdict.json (WO95 ledger models#495)"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 2.9621,
+                "cer_delta_limit_pp": 3.5
+            },
+            "license": "BSD-3-Clause"
+        },
+        {
+            "id": "fas-vocalized-poetry-1.0",
+            "kind": null,
+            "task": "diacritization",
+            "scripts": ["Arab", "Arab"],
+            "precision": "int8",
+            "filename": "fas-vocalized-poetry-1.0-int8.zip",
+            "url": "https://github.com/interscript/interscript-models/releases/download/fas-vocalized-poetry-1.0/fas-vocalized-poetry-1.0-int8.zip",
+            "parts": null,
+            "sha256": "ab48dc8b4597d645d025a45d630aa4333a9524cc1907582ad008b00b002b8999",
+            "size": 1770324142,
+            "metrics": [
+                {
+                    "name": "poetry_cer_row_mean",
+                    "value": 0.148401,
+                    "source": "isx-training:/run-101-fas-poetry-specialist/verdict.json sha256 498d11df6e38640a87b17716e08ee32325a3957421c77f7cdb15de4493049700 (WO99) (interscript-models docs/RESULTS.md#wo99-fas-vocalized-poetry-10-ship-poetry-register-specialist-beside-the-crown-2026-12-22)"
+                },
+                {
+                    "name": "docs_cer_row_mean_informational",
+                    "value": 0.199303,
+                    "source": "isx-training:/run-101-fas-poetry-specialist/verdict.json (WO99) (interscript-models docs/RESULTS.md#wo99-fas-vocalized-poetry-10-ship-poetry-register-specialist-beside-the-crown-2026-12-22)"
+                },
+                {
+                    "name": "ganjoor_val_cer_row_mean",
+                    "value": 0.037071,
+                    "source": "isx-training:/run-101-fas-poetry-specialist/verdict.json (WO99) (interscript-models docs/RESULTS.md#wo99-fas-vocalized-poetry-10-ship-poetry-register-specialist-beside-the-crown-2026-12-22)"
+                }
+            ],
+            "parity": {
+                "samples": 600,
+                "cer_delta": 0.0184
+            },
             "license": "BSD-3-Clause"
         }
     ]
