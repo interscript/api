@@ -3,10 +3,17 @@
  * Generate the wasm engine's map assets from an interscript/maps checkout:
  *
  *   node scripts/gen-isc.mjs <maps-checkout> <tag>
+ *   node scripts/gen-isc.mjs --artifacts <extracted-isc-dir> <tag> <commit>
+ *
+ * The --artifacts form reads the sources from the extracted
+ * interscript-maps-isc-<tag>.tar.gz release artifact instead of a git
+ * checkout (verify the tarball's .sha256 sidecar before extracting, and
+ * pass the tag's commit — `git ls-remote ... refs/tags/<tag>^{}`).
  *
  *   1. extracts the ISC sources of the deployed map set's dependency
  *      closure (maps + libraries) AT THE TAG, straight from git — never
- *      from the working tree — into maps/isc/<name>.isc;
+ *      from the working tree — (or from the extracted artifact) into
+ *      maps/isc/<name>.isc;
  *   2. measures every system's memory footprint in FRESH node processes
  *      (one per system; the wasm arena never shrinks, so a shared
  *      process would report the previous systems' high-water mark):
@@ -95,26 +102,51 @@ if (process.argv[2] === "--child") {
   process.exit(0)
 }
 
-const [checkout, tag] = process.argv.slice(2)
-if (!checkout || !tag) {
-  console.error("usage: node scripts/gen-isc.mjs <maps-checkout> <tag>")
-  process.exit(2)
+const argv = process.argv.slice(2)
+let tag
+let commit
+let listed
+let readSource
+if (argv[0] === "--artifacts") {
+  const [iscDir, tagArg, commitArg] = argv.slice(1)
+  if (!iscDir || !tagArg || !commitArg) {
+    console.error(
+      "usage: node scripts/gen-isc.mjs --artifacts <extracted interscript-maps-isc-<tag>.tar.gz dir> <tag> <commit>",
+    )
+    process.exit(2)
+  }
+  tag = tagArg
+  commit = commitArg
+  const isc = (dir) =>
+    readdirSync(join(iscDir, dir))
+      .filter((n) => n.endsWith(".isc"))
+      .map((n) => `${dir}/${n}`)
+  listed = [...isc("maps"), ...isc("libs")].sort()
+  readSource = async (path) => readFileSync(join(iscDir, path), "utf8")
+} else {
+  const [checkout, tagArg] = argv
+  if (!checkout || !tagArg) {
+    console.error(
+      "usage: node scripts/gen-isc.mjs <maps-checkout> <tag> | --artifacts <extracted-isc-dir> <tag> <commit>",
+    )
+    process.exit(2)
+  }
+  tag = tagArg
+  async function git(args) {
+    const { stdout } = await execFileP("git", ["-C", checkout, ...args], {
+      encoding: "utf8",
+      maxBuffer: 1 << 26,
+    })
+    return stdout
+  }
+  commit = (await git(["rev-parse", `${tag}^{commit}`])).trim()
+  listed = (await git(["ls-tree", "--name-only", tag, "maps/", "libs/"]))
+    .split("\n")
+    .filter((p) => p.endsWith(".isc"))
+    .sort()
+  readSource = async (path) => git(["show", `${tag}:${path}`])
 }
-
-async function git(args) {
-  const { stdout } = await execFileP("git", ["-C", checkout, ...args], {
-    encoding: "utf8",
-    maxBuffer: 1 << 26,
-  })
-  return stdout
-}
-
-const commit = (await git(["rev-parse", `${tag}^{commit}`])).trim()
-const listed = (await git(["ls-tree", "--name-only", tag, "maps/", "libs/"]))
-  .split("\n")
-  .filter((p) => p.endsWith(".isc"))
-  .sort()
-console.log(`${tag} = ${commit}; ${listed.length} ISC files at the tag`)
+console.log(`${tag} = ${commit}; ${listed.length} ISC files`)
 
 // The deployed set (maps/manifest.js) decides what ships: every map in
 // it plus the libraries its closure reaches.
@@ -137,7 +169,7 @@ if (missing.length) {
 const tagSources = new Map()
 for (const [name, path] of atTag) {
   if (!systemCodes.includes(name)) continue
-  tagSources.set(name, await git(["show", `${tag}:${path}`]))
+  tagSources.set(name, await readSource(path))
 }
 
 // Closure walk with the engine's own dependency reader, so libraries the
@@ -157,7 +189,7 @@ while (queue.length) {
   closure.add(code)
   const path = atTag.get(code)
   if (!path) throw new Error(`dependency ${code} of the deployed set is not in ${tag}`)
-  if (!tagSources.has(code)) tagSources.set(code, await git(["show", `${tag}:${path}`]))
+  if (!tagSources.has(code)) tagSources.set(code, await readSource(path))
   try {
     for (const dep of glue.mapDependencies(tagSources.get(code))) {
       if (!closure.has(dep)) queue.push(dep)

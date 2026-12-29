@@ -21,5 +21,7 @@ export interface ModelEntry {
     license: string;
 }
 export declare function listModels(): ModelEntry[];
+/** The current id for `id`: itself, or its rename target. */
+export declare function resolveModelId(id: string): string;
 export declare function getModel(id: string): ModelEntry | undefined;
 export declare const MODELS_INDEX_VERSION: number;

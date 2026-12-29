@@ -5,34 +5,67 @@
 //
 // Usage (from the api repo root):
 //   node scripts/build-maps.mjs <interscript-maps-dir> <interscript-ts-dir>
+//   node scripts/build-maps.mjs --artifact <extracted interscript-maps-ir-<tag>.tar.gz dir>
 //
-// Writes maps/<system>.json (289 systems) and regenerates
-// maps/manifest.js. The corpus is committed: tests replay parity
-// fixtures against it, and the deploy fetches the byte-identical
-// release artifact (scripts/fetch-maps-artifact.mjs lives in the
-// deploy repo).
+// The --artifact form takes a release artifact directly (the preferred
+// path for a version bump): it verifies the artifact's SHA256SUMS and
+// lays down the JSON IR plus manifest.js/scripts.js — no maps or
+// interscript-ts checkout needed.
+//
+// Writes maps/<system>.json and regenerates maps/manifest.js. The
+// corpus is committed: tests replay parity fixtures against it, and the
+// deploy fetches the byte-identical release artifact (the deploy repo's
+// fetch script).
 
 import { execFileSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import { copyFileSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { basename, join, resolve } from "node:path"
 
-const [mapsDir, tsDir] = process.argv.slice(2)
-if (!mapsDir || !tsDir) {
-  console.error("usage: build-maps.mjs <interscript-maps-dir> <interscript-ts-dir>")
-  process.exit(2)
-}
-
 const repoRoot = resolve(import.meta.dirname, "..")
-const outDir = resolve(repoRoot, ".maps-artifact")
-const outMaps = join(outDir, "maps")
+const args = process.argv.slice(2)
+let outDir = null
+let outMaps
+let manifest
 
-rmSync(outDir, { recursive: true, force: true })
-execFileSync("npx", ["-y", "tsx", "scripts/build-json-ir-artifact.mjs", resolve(tsDir), outDir], {
-  cwd: resolve(mapsDir),
-  stdio: "inherit",
-})
+if (args[0] === "--artifact") {
+  const irDir = args[1] ? resolve(args[1]) : null
+  if (!irDir) {
+    console.error(
+      "usage: build-maps.mjs --artifact <extracted interscript-maps-ir-<tag>.tar.gz dir>",
+    )
+    process.exit(2)
+  }
+  // The artifact's own SHA256SUMS (manifest.json + every maps/*.json)
+  // is the verification: refuse anything that does not match.
+  for (const line of readFileSync(join(irDir, "SHA256SUMS"), "utf8").split("\n")) {
+    if (!line.trim()) continue
+    const [expected, path] = line.split(/\s+/)
+    const actual = createHash("sha256")
+      .update(readFileSync(join(irDir, path)))
+      .digest("hex")
+    if (actual !== expected) throw new Error(`SHA256SUMS mismatch for ${path}: ${actual}`)
+  }
+  manifest = JSON.parse(readFileSync(join(irDir, "manifest.json"), "utf8"))
+  outMaps = join(irDir, "maps")
+} else {
+  const [mapsDir, tsDir] = args
+  if (!mapsDir || !tsDir) {
+    console.error("usage: build-maps.mjs <interscript-maps-dir> <interscript-ts-dir>")
+    process.exit(2)
+  }
 
-const manifest = JSON.parse(readFileSync(join(outDir, "manifest.json"), "utf8"))
+  outDir = resolve(repoRoot, ".maps-artifact")
+  outMaps = join(outDir, "maps")
+
+  rmSync(outDir, { recursive: true, force: true })
+  execFileSync("npx", ["-y", "tsx", "scripts/build-json-ir-artifact.mjs", resolve(tsDir), outDir], {
+    cwd: resolve(mapsDir),
+    stdio: "inherit",
+  })
+
+  manifest = JSON.parse(readFileSync(join(outDir, "manifest.json"), "utf8"))
+}
 if (manifest.schema !== "interscript.maps.ir.v1") {
   throw new Error(`unexpected artifact schema ${manifest.schema}`)
 }
@@ -67,5 +100,5 @@ writeFileSync(
   "export const mapScripts: Record<string, string | undefined>\n",
 )
 
-rmSync(outDir, { recursive: true, force: true })
+if (outDir) rmSync(outDir, { recursive: true, force: true })
 console.log(`bundled ${manifest.count} maps into maps/`)

@@ -104,14 +104,29 @@ describe("host fallback", () => {
         expect(assets.fetched).not.toContain(`/isc/${fixture.code}.isc`);
     });
     it("a wasm load error runs on the host engine with the host engine's bytes", async () => {
-        const code = "odni-prs-Arab-Latn-2004";
-        expect(wasmFootprint(code)?.error).toBeTruthy();
+        // odni-prs-Arab-Latn-2004 (the 2.5.2 stray character) is fixed in
+        // 3.3.2 and loads on the wasm engine; exercise the load-error
+        // fallback with a corrupt ISC asset instead.
+        const fixed = "odni-prs-Arab-Latn-2004";
+        expect(wasmFootprint(fixed)?.error).toBeUndefined();
         const trace = {};
-        const output = await transliterate(assets, code, "عبد الله", trace);
-        expect(trace).toEqual({ engine: "host", reason: "load-error" });
+        await transliterate(assets, fixed, "عبد الله", trace);
+        expect(trace).toEqual({ engine: "wasm" });
+        const code = "un-tam-Taml-Latn-1972";
+        const broken = assetsDouble();
+        const realFetch = broken.fetch;
+        broken.fetch = async (url) => {
+            const href = typeof url === "string" ? url : url instanceof URL ? url.href : url.url;
+            if (href.includes(`/isc/${code}.isc`))
+                return new Response("this is not a map {", { status: 200 });
+            return realFetch(url);
+        };
+        const trace2 = {};
+        const output = await transliterate(broken, code, "தமிழ்", trace2);
+        expect(trace2).toEqual({ engine: "host", reason: "load-error" });
         expect(engineStatus().fallbacks.get(code)).toBe("load-error");
         setEngineKind("host");
-        expect(await transliterate(assets, code, "عبد الله")).toBe(output);
+        expect(await transliterate(broken, code, "தமிழ்")).toBe(output);
     });
     it("REST and GraphQL answer 200 with the engine headers", async () => {
         const refused = await run("acadsin-zho-Hani-Latn-2002", "阜康");
@@ -137,8 +152,9 @@ describe("host fallback", () => {
         const systems = hostFallbackSystems();
         expect(systems).toHaveLength(11);
         expect(systems).toContain("acadsin-zho-Hani-Latn-2002");
-        expect(systems).toContain("odni-prs-Arab-Latn-2004");
+        expect(systems).toContain("alalc-cjm-Cham-Latn-2015");
         expect(systems).toContain("var-ara-Arab-Arab-rababa");
+        expect(systems).not.toContain("odni-prs-Arab-Latn-2004");
         const res = await app.request("https://example.org/v1/info", undefined, { ASSETS: assets });
         const body = (await res.json());
         expect(body.engine).toMatch(/^interscript-ts@wasm\//);
@@ -243,6 +259,6 @@ describe("memory gate", () => {
             return footprint === undefined || (footprint.linearBytes === undefined && !footprint.error);
         });
         expect(missing).toEqual([]);
-        expect(detectableSystemCodes().length).toBe(288);
+        expect(detectableSystemCodes().length).toBe(456);
     });
 });

@@ -116,11 +116,15 @@ describe("REST models + inference", () => {
         const res = await get("/v1/models");
         const body = (await res.json());
         expect(body.count).toBeGreaterThanOrEqual(9);
-        expect(body.models.map((m) => m.id)).toContain("heb-diac-1.0");
+        expect(body.models.map((m) => m.id)).toContain("heb-vocalized-1.0");
     });
     it("GET /v1/models/:id returns the entry; unknown 404", async () => {
-        const ok = await get("/v1/models/heb-diac-1.0");
+        const ok = await get("/v1/models/heb-vocalized-1.0");
         expect(ok.status).toBe(200);
+        // models.yaml's rename table: an old id resolves to its current entry
+        const aliased = await get("/v1/models/heb-diac-1.0");
+        expect(aliased.status).toBe(200);
+        expect((await aliased.json()).id).toBe("heb-vocalized-1.0");
         const missing = await get("/v1/models/nope-9.9");
         expect(missing.status).toBe(404);
     });

@@ -16,12 +16,12 @@ Field-for-field identical to the long-running Ruby API:
 | field                                | behavior                        |
 | ------------------------------------ | ------------------------------- |
 | `info`                               | version + engine JSON           |
-| `systemCodes`                        | all 289 bundled transliteration systems |
+| `systemCodes`                        | all 457 bundled transliteration systems |
 | `transliterate(systemCode!, input!)` | transliterate (1MB input cap)   |
 | `detect(input!, output!)`            | ranked `[{mapName, distance}]`  |
 
-Error strings match byte-for-byte (`Couldn't locate <code>`). All 289
-systems are served: 278 run on the wasm engine and 11 on the host
+Error strings match byte-for-byte (`Couldn't locate <code>`). All 457
+systems are served: 446 run on the wasm engine and 11 on the host
 interpreter as a per-request fallback (every response says which served
 it in `x-interscript-engine`; `GET /v1/info` lists the set).
 `INTERSCRIPT_ENGINE=host` serves everything through the interpreter
@@ -41,7 +41,7 @@ it in `x-interscript-engine`; `GET /v1/info` lists the set).
   cap: per-closure footprints are committed with the assets, a closure
   that does not fit falls back to the host engine, and nothing is
   ever OOM'd for a map the host engine serves.
-- **Maps**: the full corpus (289 systems + 4 dependency libraries from
+- **Maps**: the full corpus (457 systems + 8 dependency libraries from
   interscript-maps, at one pinned release) is a deploy-time asset in two
   forms — JSON IR (`maps/<code>.json`, served by `GET /v1/maps/:code`
   and run by the host engine) and ISC source (`maps/isc/<code>.isc`,
@@ -91,10 +91,10 @@ Deployment-supplied bindings that `wrangler types` cannot see — the
 every request; unset or `"wasm"` is the wasm engine first with the host
 fallback) — are typed in `src/env.d.ts` (declaration merging
 into the generated `Env`); point `ML_ENDPOINT` at your inference service
-and set the token as a secret. The v2.5.2 maps release predates the ISC
-release artifact (3.x on ships one), so a deployment at 2.5.2 lays the
-ISC sources down from this repo's `maps/isc/` at the pinned commit —
-see docs/WASM-ENGINE.md §6. See the
+and set the token as a secret. The maps release ships both artifacts —
+`interscript-maps-ir-<tag>.tar.gz` and `interscript-maps-isc-<tag>.tar.gz`
+with sha256 sidecars: lay the JSON IR at the assets root and the ISC
+sources under `isc/` (see docs/WASM-ENGINE.md §6). See the
 [deployment repo](https://github.com/interscript/api.interscript.org)
 for a complete, working example (it pins this package and fetches a
 release map artifact — the deploy commands there stay owner-run).
@@ -111,13 +111,16 @@ npm run gen:types      # regenerate worker-configuration.d.ts after wrangler.jso
 npm run measure        # workerd budgets under wrangler dev (docs/WASM-ENGINE.md)
 ```
 
-Regenerating the map corpus (requires the interscript/maps and
-interscript-ts checkouts — the same TS converter that builds the
-interscript/maps release artifact):
+Regenerating the map corpus (at the pinned maps release — both forms come
+from the same release artifacts, fetched with sha256 verification):
 
 ```bash
+# From the release artifacts (the preferred path — no checkouts):
+node scripts/build-maps.mjs --artifact <extracted interscript-maps-ir-<tag>.tar.gz>
+node scripts/gen-isc.mjs --artifacts <extracted interscript-maps-isc-<tag>.tar.gz> <tag> <commit>
+# Or from checkouts (the same TS converter that builds the release artifact):
 node scripts/build-maps.mjs /path/to/interscript/maps /path/to/interscript-ts
-npm run gen:isc -- /path/to/interscript/maps v2.5.2   # ISC sources + footprint table
+npm run gen:isc -- /path/to/interscript/maps v3.3.2   # ISC sources + footprint table
 ```
 
 For production deploys, prefer a pinned release artifact from
@@ -129,7 +132,7 @@ before `wrangler deploy`.
 `test/fixtures/parity.json` holds queries recorded from the production
 Ruby API; CI replays them against this implementation on both engines.
 Zero-diff is the release gate. A second gate runs every embedded map
-test (8,150 rows, 267 systems) through both engines and requires
+test (16,234 rows, 446 systems) through both engines and requires
 byte-equal output.
 
 The runtime dependency is temporarily pinned to vendored tarballs of

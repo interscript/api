@@ -8,7 +8,12 @@ const data = index;
 export function listModels() {
     return data.models;
 }
+/** The current id for `id`: itself, or its rename target. */
+export function resolveModelId(id) {
+    return data.aliases?.[id] ?? id;
+}
 export function getModel(id) {
-    return data.models.find((m) => m.id === id);
+    const current = resolveModelId(id);
+    return data.models.find((m) => m.id === current);
 }
 export const MODELS_INDEX_VERSION = data.version;
