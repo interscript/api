@@ -83,7 +83,7 @@ console.log(`E2E against ${BASE}\n`)
 {
   const res = await get("/v1/info")
   check("GET /v1/info 200", res.status === 200)
-  check("287 map systems", res.body.maps === 287, `got ${res.body.maps}`)
+  check("481 map systems", res.body.maps === 481, `got ${res.body.maps}`)
   check("model index served", res.body.models >= 9, `got ${res.body.models}`)
 }
 
@@ -142,8 +142,8 @@ console.log(`E2E against ${BASE}\n`)
   check("GET /v1/models 200", res.status === 200)
   check("models count consistent", res.body.count === res.body.models.length)
   const ids = res.body.models.map((m) => m.id)
-  check("hebrew model listed", ids.includes("heb-diac-1.0"))
-  check("urdu g2p listed", ids.includes("urd-g2p-1.0"))
+  check("hebrew model listed", ids.includes("heb-vocalized-1.0"))
+  check("urdu ipa model listed", ids.includes("urd-ipa-1.0"))
 }
 {
   const ok = await get("/v1/models/heb-diac-1.0")
@@ -195,8 +195,8 @@ console.log(`E2E against ${BASE}\n`)
   check("graphql info", JSON.parse(info.data.info).version.startsWith("3."))
   const codes = await q("{ systemCodes }")
   check(
-    "graphql systemCodes 287",
-    codes.data.systemCodes.length === 287,
+    "graphql systemCodes 481",
+    codes.data.systemCodes.length === 481,
     `got ${codes.data.systemCodes.length}`,
   )
   const tr = await q('{ transliterate(systemCode: "alalc-kat-Geor-Latn-1997", input: "ქართული") }')
