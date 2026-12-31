@@ -174,12 +174,9 @@ for (const [name, path] of atTag) {
 
 // Closure walk with the engine's own dependency reader, so libraries the
 // deployed maps reach ship too (and nothing else does).
-const glue = await import("@interscript/engine-wasm")
+const glue = await import("interscript/engine-wasm")
 const { createRequire } = await import("node:module")
-const wasmPath = join(
-  dirname(createRequire(import.meta.url).resolve("@interscript/engine-wasm/package.json")),
-  "engine_bg.wasm",
-)
+const wasmPath = createRequire(import.meta.url).resolve("interscript/engine-wasm/engine_bg.wasm")
 glue.initSync({ module: readFileSync(wasmPath) })
 const queue = [...systemCodes]
 const closure = new Set()

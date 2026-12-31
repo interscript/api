@@ -41,7 +41,7 @@ describe("systemCodes", () => {
   it("lists the bundled corpus", async () => {
     const result = await gql("{ systemCodes }")
     const codes = result["systemCodes"] as string[]
-    expect(codes.length).toBe(457)
+    expect(codes.length).toBe(481)
     expect(codes).toContain("bgnpcgn-kat-Geor-Latn-2009")
     // Dependency libraries ship as assets but are not user-addressable.
     expect(codes).not.toContain("posix")

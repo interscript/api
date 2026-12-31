@@ -259,6 +259,6 @@ describe("memory gate", () => {
             return footprint === undefined || (footprint.linearBytes === undefined && !footprint.error);
         });
         expect(missing).toEqual([]);
-        expect(detectableSystemCodes().length).toBe(456);
+        expect(detectableSystemCodes().length).toBe(480);
     });
 });
