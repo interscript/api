@@ -7,7 +7,7 @@ export declare const OPENAPI: {
     readonly info: {
         readonly title: "Interscript API";
         readonly version: "1.0.0";
-        readonly description: "Transliteration and neural text processing. All 457 maps run in-edge: 446 on the interscript wasm engine (the interscript-rs core), the other 11 on the interscript-ts host interpreter as a per-request fallback (x-interscript-engine / x-interscript-engine-reason on every response say which served it; GET /v1/info lists the fallback set). Neural models (diacritization, grapheme-to-phoneme) run on Interscript's inference service. GraphQL remains available at POST /graphql.";
+        readonly description: "Transliteration and neural text processing. All 481 maps run in-edge: 470 on the interscript wasm engine (the interscript-rs core), the other 11 on the interscript-ts host interpreter as a per-request fallback (x-interscript-engine / x-interscript-engine-reason on every response say which served it; GET /v1/info lists the fallback set). Neural models (diacritization, grapheme-to-phoneme) run on Interscript's inference service. GraphQL remains available at POST /graphql.";
         readonly license: {
             readonly name: "BSD-3-Clause";
         };

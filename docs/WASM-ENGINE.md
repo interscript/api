@@ -71,18 +71,18 @@ engine's real error (REST `404 map_not_found` for a map neither engine
 can locate, `500 engine_memory_budget` when neither can hold it,
 `500 engine_error` otherwise).
 
-**457 of 457 systems are served: 446 on wasm, 11 on the host fallback**
-(maps v3.3.2, `@interscript/engine-wasm` 0.4.2, budget §2):
+**481 of 481 systems are served: 470 on wasm, 11 on the host fallback**
+(maps v3.3.5, `interscript/engine-wasm` 0.4.2, budget §2):
 
 | system | wasm closure | why not wasm | host IR |
 | --- | ---: | --- | ---: |
+| `bgn-kor-Kore-Latn-1943` | 282.0 MiB | over budget | 16.9 MiB |
 | `var-kor-Kore-Hang-2013` | 229.8 MiB | over budget | 14.0 MiB |
 | `bgnpcgn-kor-Kore-Latn-rok-2011` | 223.6 MiB | over budget | 16.8 MiB |
-| `bgn-kor-Kore-Latn-1943` | 223.4 MiB | over budget | 16.9 MiB |
 | `var-kor-Kore-Latn-mr-1939` | 223.4 MiB | over budget | 16.9 MiB |
 | `lshk-yue-Hani-Latn-jyutping-1993` | 145.0 MiB | over budget | 8.7 MiB |
 | `var-zho-Hani-Latn-wd-1979` | 127.8 MiB | over budget | 7.9 MiB |
-| `hk-yue-Hani-Latn-1888` | 123.7 MiB | over budget | 8.1 MiB |
+| `hk-yue-Hani-Latn-1888` | 123.7 MiB | over budget | 8.0 MiB |
 | `acadsin-zho-Hani-Latn-2002` | 122.8 MiB | over budget | 7.9 MiB |
 | `alalc-cjm-Cham-Latn-2015` | 104.1 MiB | over budget | 4.4 MiB |
 | `sac-zho-Hans-Latn-1979` | 99.9 MiB | over budget | 5.5 MiB |
@@ -91,9 +91,10 @@ can locate, `500 engine_memory_budget` when neither can hold it,
 "host IR" is the system's IR dependency closure as the host engine keeps
 it resident (§2). The Korean romanization closures share the
 `var-kor-Kore-Hang-2013` library. `odni-prs-Arab-Latn-2004` — the stray
-character in the 2.5.2 source — is fixed in 3.3.2 and loads on the wasm
-engine; `alalc-cjm-Cham-Latn-2015` (104.1 MiB) is the one new
-over-budget closure.
+character in the 2.5.2 source — remains fixed and loads on the wasm
+engine; the fallback set is unchanged in membership since v3.3.2, with
+`bgn-kor-Kore-Latn-1943`'s wasm closure rising from 223.4 to 282.0 MiB
+at v3.3.5.
 
 ### Bundle granularity: per-closure assets, not a bundle
 
@@ -101,7 +102,7 @@ A single pre-packed `iscrs bundle` of the corpus was rejected on the
 numbers: the whole corpus needs ~380 MiB of linear memory (the ts
 package's measurement), and the heaviest closures exceed the 128 MiB
 isolate cap on their own. So the granularity is **one ISC source per map
-as a static asset** (465 files, 10.0 MB, the deployed set's closure at the
+as a static asset** (489 files, 11.2 MiB, the deployed set's closure at the
 pinned maps release) and the engine assembles each closure's bundle at
 load time. No closure is ever held that was not asked for.
 
@@ -128,18 +129,18 @@ Two resident sets share one isolate, and Workers cap the isolate at
 
 ### Measured footprint per closure (both engines)
 
-Fresh process per system, at maps v3.3.2 / engine 0.4.2
-(`maps/isc/manifest.json`; 465 systems):
+Fresh process per system, at maps v3.3.5 / engine 0.4.2
+(`maps/isc/manifest.json`; 489 closures = 481 systems + 8 libraries):
 
 | wasm closure footprint | systems |                                   |
 | --------------------- | ------: | --------------------------------- |
-| 2–5 MiB               |     203 |                                   |
-| 5–10 MiB              |     227 |                                   |
-| 10–40 MiB             |      11 |                                   |
+| 2–5 MiB               |     166 |                                   |
+| 5–10 MiB              |     283 |                                   |
+| 10–40 MiB             |      16 |                                   |
 | 40–60 MiB             |       9 | Korean Hangul→Latin family, small |
 | 60–80 MiB             |       4 | the jamo family (72.0 MiB)        |
 | 80–100 MiB            |       1 | `sac-zho-Hans-Latn-1979` 99.9     |
-| ≥ 100 MiB             |       9 | up to 229.8 MiB                   |
+| ≥ 100 MiB             |       9 | up to 282.0 MiB                   |
 
 `var-ara-Arab-Arab-rababa` has no wasm load (the ML funcall).
 
@@ -147,8 +148,8 @@ Median 5.1 MiB. The wasm footprint is ~150–250 B of arena per byte of the
 largest source in the closure, plus the grammar (~2 MiB once) — mostly a
 fixed base: 45 of the smallest closures coexist in one arena at 8.5 MiB.
 
-The host side is the opposite shape: under 0.2 MiB for 421 of the 457
-addressable systems, 2.8–3.9 MiB for the admitted Korean Hangul closures
+The host side is the opposite shape: under 0.2 MiB for 447 of the 489
+measured closures, 2.8–3.9 MiB for the admitted Korean Hangul closures
 (the shared jamo library), and 4.4–16.9 MiB for exactly the systems wasm
 cannot take (the table in §1) — the big Han, Korean and Cham tables.
 Those eleven closures are 16 IR maps summing to ~59 MiB, all resident at
@@ -208,7 +209,7 @@ Reproduce with `npm run measure` (`scripts/measure-workerd.mjs`: the
 real app under `wrangler dev` through a probe entry,
 `scripts/measure/worker.ts`; every scenario a fresh isolate). Recorded
 2026-12-03, `wrangler dev` (local workerd), Apple M-series laptop, maps
-v2.5.2, engine 0.4.2 — re-measure at maps v3.3.2 after deploy (`npm run
+v2.5.2, engine 0.4.2 — re-measure at the deployed maps release after deploy (`npm run
 measure`); the candidate counts move with the corpus and the `odni-prs`
 load-error row was fixed upstream:
 
@@ -316,18 +317,18 @@ table means the two were generated from different releases.
 
 **Maps release pin.** The committed JSON IR (`maps/*.json`), the
 vendored ISC sources (`maps/isc/`) and the footprint table are all at
-maps **v3.3.2** (2026-11-20, commit
-`32d39209f91b1c45ab5e01be62988d2835e76e02`), laid down from the two
+maps **v3.3.5** (commit
+`42b93d98afecda6d3c307d6466ed11cd3f75de36`), laid down from the two
 release artifacts:
 
 | artifact | sha256 | contents |
 | --- | --- | --- |
-| `interscript-maps-ir-3.3.2.tar.gz` | `c71aafc512cf4777c054cbdc310a17b898c7279264c2101ec4b294cdb885b924` | 465 JSON-IR systems + manifest + SHA256SUMS |
-| `interscript-maps-isc-3.3.2.tar.gz` | `0e932164710ca990870f0101b1ab060a9dd790fa19127dd506d3bf984af3ad1b` | 465 ISC sources (457 maps + 8 libraries) |
+| `interscript-maps-ir-3.3.5.tar.gz` | `d95a426cc38b1f29204a90b5d714c4430cf8d93b646419b7a885fca0f9fa2b3f` | 489 JSON-IR systems + manifest + SHA256SUMS |
+| `interscript-maps-isc-3.3.5.tar.gz` | `4e5ce00f707fe4a8f40cc485bdd1938ec132c833b802d29278b6ef8743593f85` | 489 ISC sources (481 maps + 8 libraries) |
 
-The previous pin was v2.5.2 (2026-09-28, commit `126b56f5`, 293
-systems); the added and removed systems versus it are listed in the PR
-that made the upgrade. The production parity fixtures
+The previous pin was v3.3.2 (2026-11-20, commit `32d39209`, 465 maps =
+457 systems + 8 libraries); the added and removed systems versus it are
+listed in the PR that made the upgrade. The production parity fixtures
 (`test/fixtures/parity.json`) replay byte-identically.
 
 ## 6. Deploying (owner-held)
@@ -340,8 +341,8 @@ JSON-IR artifact it already fetches:
    the SAME maps release as the IR and as the footprint table inlined in
    the package bundle. From v3.x on the release ships both artifacts —
    `interscript-maps-ir-<tag>.tar.gz` at the assets root and
-   `interscript-maps-isc-<tag>.tar.gz` under `isc/` (465 files at
-   v3.3.2; `maps/isc/manifest.json` carries the per-file sha256s to
+   `interscript-maps-isc-<tag>.tar.gz` under `isc/` (489 files at
+   v3.3.5; `maps/isc/manifest.json` carries the per-file sha256s to
    verify against). Without them the wasm engine cannot load anything
    and every request takes the host fallback with `load-error` —
    `/v1/info`'s `host_fallback_observed` shows it.
@@ -352,7 +353,7 @@ JSON-IR artifact it already fetches:
    Without it the deploy fails at runtime with "Wasm code generation
    disallowed by embedder".
 3. **`INTERSCRIPT_ENGINE`** (optional var): unset or `wasm` is
-   wasm-first with the host fallback (457/457 systems served); `host`
+   wasm-first with the host fallback (481/481 systems served); `host`
    serves everything through the interpreter at a higher CPU cost per
    request.
 

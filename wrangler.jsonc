@@ -22,7 +22,7 @@
     "binding": "ASSETS"
   },
   // The wasm engine's binary (the interscript-rs core vendored in
-  // @interscript/engine-wasm) must reach the runtime PRE-COMPILED:
+  // interscript/engine-wasm) must reach the runtime PRE-COMPILED:
   // workerd disallows all runtime wasm code generation, so the engine
   // imports it as a module (src/wasm-module.ts) and this rule makes
   // wrangler hand it over as a WebAssembly.Module. Instantiation is

@@ -3,7 +3,7 @@
  * tests (the ISC `test` blocks): for every system the wasm engine
  * admits, its output must be byte-equal to the host engine's. The
  * recorded fixtures (parity.test.ts) pin the public API; this pins the
- * engine swap across the whole served corpus (16,234 rows over 446
+ * engine swap across the whole served corpus (27,781 rows over 470
  * systems at maps v3.3.2 — docs/WASM-ENGINE.md).
  */
 import { readFileSync } from "node:fs";

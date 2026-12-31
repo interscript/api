@@ -12,8 +12,8 @@
  * `Engine` class, the pure dependency reader, the crate version, and
  * the linear-memory high-water mark the memory gate reads.
  */
-import engineWasm from "@interscript/engine-wasm/engine_bg.wasm"
-import * as glue from "@interscript/engine-wasm"
+import engineWasm from "interscript/engine-wasm/engine_bg.wasm"
+import * as glue from "interscript/engine-wasm"
 import type { WasmEngineModule } from "interscript"
 
 let booted: WasmEngineModule | undefined

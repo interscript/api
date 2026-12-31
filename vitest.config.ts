@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "@interscript/engine-wasm/engine_bg.wasm",
+        find: "interscript/engine-wasm/engine_bg.wasm",
         replacement: fileURLToPath(new URL("./test/support/compiled-wasm.ts", import.meta.url)),
       },
     ],

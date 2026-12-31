@@ -4,14 +4,14 @@
  * (maps/<code>.json) for the host engine — the TypeScript interpreter —
  * and its `.source` channel serves the ISC sources (maps/isc/<code>.isc)
  * to the wasm engine, the interscript-rs core behind
- * `@interscript/engine-wasm`.
+ * `interscript/engine-wasm`.
  *
  * The wasm engine is FIRST; the host engine is the per-request
  * fallback. When the wasm engine cannot take a system — its closure does
  * not fit the memory budget (admission refuses before anything is
  * parsed), or the maps fail to load or run there — that request runs on
- * the host engine instead. Every bundled system is served (457 of 457
- * at the committed budget: 446 on wasm, 11 on the host fallback); the
+ * the host engine instead. Every bundled system is served (481 of 481
+ * at the committed budget: 470 on wasm, 11 on the host fallback); the
  * fallback is per system, deterministic, and recorded
  * (`engineReport()`, the `x-interscript-engine*` response headers, one
  * log line per system per isolate). Only when BOTH engines fail does
@@ -128,7 +128,7 @@ let hostAssets: MapAssets | undefined
 
 function ensureHostEngine(assets: MapAssets): void {
   if (runtimeOwner === "host" && hostAssets === assets) return
-  configure({ strategies: [strategyFor(assets)] })
+  configure({ strategies: [strategyFor(assets)], engine: "host" })
   hostAssets = assets
   runtimeOwner = "host"
 }
@@ -146,7 +146,7 @@ let hostEvictions = 0
  */
 function evictHost(assets: MapAssets): void {
   clearMapCache()
-  configure({ strategies: [strategyFor(assets)] })
+  configure({ strategies: [strategyFor(assets)], engine: "host" })
   hostAssets = assets
   runtimeOwner = "host"
   hostEvictions++

@@ -16,12 +16,12 @@ Field-for-field identical to the long-running Ruby API:
 | field                                | behavior                        |
 | ------------------------------------ | ------------------------------- |
 | `info`                               | version + engine JSON           |
-| `systemCodes`                        | all 457 bundled transliteration systems |
+| `systemCodes`                        | all 481 bundled transliteration systems |
 | `transliterate(systemCode!, input!)` | transliterate (1MB input cap)   |
 | `detect(input!, output!)`            | ranked `[{mapName, distance}]`  |
 
-Error strings match byte-for-byte (`Couldn't locate <code>`). All 457
-systems are served: 446 run on the wasm engine and 11 on the host
+Error strings match byte-for-byte (`Couldn't locate <code>`). All 481
+systems are served: 470 run on the wasm engine and 11 on the host
 interpreter as a per-request fallback (every response says which served
 it in `x-interscript-engine`; `GET /v1/info` lists the set).
 `INTERSCRIPT_ENGINE=host` serves everything through the interpreter
@@ -41,7 +41,7 @@ it in `x-interscript-engine`; `GET /v1/info` lists the set).
   cap: per-closure footprints are committed with the assets, a closure
   that does not fit falls back to the host engine, and nothing is
   ever OOM'd for a map the host engine serves.
-- **Maps**: the full corpus (457 systems + 8 dependency libraries from
+- **Maps**: the full corpus (481 systems + 8 dependency libraries from
   interscript-maps, at one pinned release) is a deploy-time asset in two
   forms — JSON IR (`maps/<code>.json`, served by `GET /v1/maps/:code`
   and run by the host engine) and ISC source (`maps/isc/<code>.isc`,
@@ -120,7 +120,7 @@ node scripts/build-maps.mjs --artifact <extracted interscript-maps-ir-<tag>.tar.
 node scripts/gen-isc.mjs --artifacts <extracted interscript-maps-isc-<tag>.tar.gz> <tag> <commit>
 # Or from checkouts (the same TS converter that builds the release artifact):
 node scripts/build-maps.mjs /path/to/interscript/maps /path/to/interscript-ts
-npm run gen:isc -- /path/to/interscript/maps v3.3.2   # ISC sources + footprint table
+npm run gen:isc -- /path/to/interscript/maps v3.3.5   # ISC sources + footprint table
 ```
 
 For production deploys, prefer a pinned release artifact from
@@ -132,7 +132,7 @@ before `wrangler deploy`.
 `test/fixtures/parity.json` holds queries recorded from the production
 Ruby API; CI replays them against this implementation on both engines.
 Zero-diff is the release gate. A second gate runs every embedded map
-test (16,234 rows, 446 systems) through both engines and requires
+test (27,781 rows, 470 systems) through both engines and requires
 byte-equal output.
 
 The runtime dependency is temporarily pinned to vendored tarballs of
